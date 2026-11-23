@@ -1,0 +1,11 @@
+flowchart LR
+  U[User / Browser] -->|HTTP| W[React Web]
+  W -->|HTTP| G[Go API Gateway]
+  G -->|HTTP| A[Main Go API]
+  A -->|SQL primary data| DB[(MariaDB server)]
+  A -->|AMQP publish| MQ[RabbitMQ topic exchange]
+  MQ -->|durable queue| R[Reporting Service]
+  MQ -->|durable queue| N[Notifications Service]
+  R -->|projection schema| DB
+  A -->|authenticated REST proxy| R
+  N -->|JSONL volume| F[(Notification records)]

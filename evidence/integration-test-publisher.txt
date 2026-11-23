@@ -1,6 +1,0 @@
-=== RUN   TestPublisherPublishesEventToRabbitMQ
-    events_integration_test.go:21: connect to RabbitMQ: dial tcp 127.0.0.1:5672: connectex: No connection could be made because the target machine actively refused it.
---- FAIL: TestPublisherPublishesEventToRabbitMQ (0.01s)
-FAIL
-FAIL	timetracker/internal/api	0.944s
-FAIL

@@ -107,7 +107,6 @@ Every color is a token in [frontend/src/index.css](frontend/src/index.css). Surf
 | **API** | Go: chi, database/sql, golang-jwt, bcrypt, embedded SQL migrations |
 | **DB** | MariaDB 11+ |
 | **Web** | React 19 + TypeScript + Vite, Tailwind CSS v4, TanStack Query, dnd-kit, Recharts, Framer Motion, jsPDF |
-| **Distributed reporting** | Separate Go Reporting Service, RabbitMQ topic events, separate MariaDB reporting database |
 
 ```
 backend/
@@ -121,7 +120,6 @@ frontend/
   src/pages/             Today, Projects, Board, Timesheet, Calendar, Reports, Team, Billing, Settings, Admin, public pages
   src/components/        Pulse bar, Day Ring, Time River, command palette, modals, UI kit
 docs/screenshots/        images used in this README
-reporting/               RabbitMQ consumer + independent reporting API
 ```
 
 ---
@@ -151,54 +149,6 @@ npm run dev                   # http://localhost:5173 (proxies /api to :8080)
 ```
 
 Then sign in with **`demo@timetracker.dev` / `demo12345`** to explore the seeded *Northwind Studio* workspace.
-
-### Run the distributed demo with Docker Compose
-
-The Compose stack starts the web app, gateway, main API, MariaDB, RabbitMQ, Notifications Service, and Reporting Service. On a fresh checkout, create the backend environment file first:
-
-```powershell
-Copy-Item backend/.env.example backend/.env
-```
-
-Edit `backend/.env` and set `JWT_SECRET` to a random value with at least 32 characters. Then run `docker compose up -d --build` from the repository root and open <http://localhost:5173>.
-
-MariaDB initializes the `timetracker_reporting` database from `reporting/init.sql` when its data volume is first created. If you already have a MariaDB volume from an older checkout, run the SQL in `reporting/init.sql` once with a MariaDB administrator account before starting the Reporting Service. Keep your existing data volume if it contains data you need.
-
-The Reports page includes a **Distributed report projection** card. It is populated asynchronously after the Reporting Service consumes `time_entry.created` and `timer.stopped` events. The authenticated main API checks workspace membership and proxies the report request; the browser cannot choose another workspace's report ID.
-
-Host ports: web `5173`, main API `8080`, gateway `9090`, MariaDB `3306`, RabbitMQ `5672` (management UI `15672`), Notifications Service `9100`, and Reporting Service `9200`. Database and service ports are bound to localhost for this development setup.
-
-### Distributed-system diagrams and failure demo
-
-See [docs/distributed-systems.md](docs/distributed-systems.md) for component, deployment, and sequence diagrams; the event contract; failure risks; and the experiment checklist. Run the broker outage walkthrough from PowerShell:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\demo-broker-outage.ps1
-```
-
-While RabbitMQ is stopped, create and stop a timer in the UI when prompted. Keep the API running because its event buffer is in memory; queued events may be lost if the API restarts before publishing them. The Reporting Service handles duplicate event delivery idempotently using an event type and entry ID key.
-
-Run `go test ./...` from each of `backend/`, `gateway/`, `notifications/`, and `reporting/`. The recorded package-test runs passed; see `evidence/go-test-results.json` and the per-module logs. The RabbitMQ and MariaDB integration tests require live services and the `TEST_AMQP_URL` / `TEST_REPORTING_DSN` variables below. They were attempted here but failed with connection refused because the Docker Engine was unavailable; see the evidence folder. The backend API integration suite needs a disposable `_test` database through `TEST_DB_DSN` and drops its tables before migration. Never point it at real or demo data.
-
-#### Reproducible distributed tests
-
-Use PowerShell from the project root while the Compose stack is healthy. The end-to-end script signs up a temporary account, starts and stops a timer, then checks that its event reached both the Reporting Service projection and Notifications Service. It saves a JSON evidence file:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\integration-chain.ps1
-```
-
-Measure the event-to-report delay for at least 20 timers and save the raw samples and median/p95 summary:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\measure-event-latency.ps1 -SampleCount 20
-```
-
-Both scripts accept `-BaseUrl` (default `http://localhost:9090`) and `-EvidencePath`. The integration script also accepts `-NotificationsUrl` (default `http://localhost:9100`) and reads `http://localhost:9100/api/notifications` directly. The attempts in this package could not reach the gateway because no Compose services were running, and the latency attempt collected no samples. Repeat them with Docker Engine running; report latency only from a successful run. The API integration tests that wipe a database require a dedicated database whose name includes `_test`.
-
-See [the completed report](docs/report-final.md) for archived k6 measurements, experiment scope, limitations, references, and the runtime evidence checklist. Team members and contribution areas are listed in the report.
-
-The report and presentation PDFs are included under `docs/`. To rebuild them from the editable Markdown sources with Python and ReportLab available, run `python docs/build_pdfs.py` from the repository root. The evidence folder contains the passing Go test logs and the unavailable-service attempts; no successful outage screenshots or recovery logs exist because the Docker Engine could not start.
 
 The demo data is dated from the day you run it: tasks are planned from today through the next three months, with two weeks of tracked time behind today. Run `seed -reset` whenever you want fresh dates (it deletes and recreates only the four `@timetracker.dev` demo users and their workspaces).
 
@@ -286,3 +236,101 @@ The integration suite covers CSRF enforcement, attempts to self-assign admin, ad
 - Attachments and avatars are stored on disk under `UPLOAD_DIR` (default `backend/uploads`). Back this folder up together with the database. Only PNG/JPEG/GIF/WebP files are shown inline; every other file type is served as a download.
 - No mail server is wired up: an invite produces a link you copy and share (it's also logged in development). Each link works only for the invited email address, for 7 days.
 - Times are stored in UTC. Dashboards and reports bucket by the browser's time zone.
+
+---
+
+## Distributed System Architecture
+
+TimeTracker also includes a distributed deployment composed of seven Docker services.
+
+### Services
+
+| Service | Technology | Responsibility |
+|---|---|---|
+| Web | React, TypeScript, Nginx | User interface |
+| Gateway | Go | HTTP reverse proxy and request routing |
+| API | Go, Chi | Business logic and REST API |
+| MariaDB | MariaDB 11.4 | Persistent application database |
+| RabbitMQ | RabbitMQ 3.13 | Asynchronous event messaging |
+| Notifications | Go | Event consumption and notification storage |
+| Reporting | Go | Consumes time-entry events and builds an asynchronous report projection |
+
+### Communication
+
+- **HTTP/REST:** Frontend → API Gateway → Backend API.
+- **SQL:** Backend API → MariaDB.
+- **AMQP:** Backend API → RabbitMQ → Notification Service.
+- **AMQP + REST:** Backend API → RabbitMQ → Reporting Service; the authenticated API proxies workspace-scoped report queries to the Reporting Service.
+
+RabbitMQ uses the `timetracker.events` topic exchange and durable `notifications` and `reporting` queues. Events are published as persistent messages. The Reporting Service owns a `report_events` projection table in the existing MariaDB database, so the extension works with an existing data volume and does not require a destructive database change.
+
+### Run the Distributed Deployment
+
+Prerequisites: Docker Desktop with Docker Compose.
+
+From the project root:
+
+```bash
+# Build and start all services
+docker compose up -d --build
+
+# Check service status
+docker compose ps
+
+# View logs
+docker compose logs -f
+
+# Stop services
+docker compose down
+```
+
+### Health Checks
+
+| Component | URL |
+|---|---|
+| Frontend | http://127.0.0.1:5173 |
+| Backend API | http://127.0.0.1:8080/api/health |
+| API Gateway | http://127.0.0.1:9090/gateway/health |
+| Notification Service | http://127.0.0.1:9100/api/notifications/health |
+| Notification Events | http://127.0.0.1:9100/api/notifications |
+| Reporting Service | http://127.0.0.1:9200/api/health |
+| RabbitMQ Management | http://127.0.0.1:15672 |
+
+### Architecture Documentation
+
+Detailed architecture and deployment documentation:
+
+- [Logical Architecture](docs/architecture.md)
+- [Deployment Architecture](docs/deployment.md)
+- [Testing and Evaluation](docs/testing.md)
+- [Distributed Reporting flow, diagrams, and outage demonstration](docs/distributed-systems.md)
+- [Presentation outline](docs/presentation-outline.md)
+
+### Integration Test
+
+The backend includes a RabbitMQ publisher integration test.
+
+```bash
+cd backend
+set TEST_AMQP_URL=amqp://guest:guest@127.0.0.1:5672/
+go test -run "^TestPublisherPublishesEventToRabbitMQ$" -v ./internal/api
+```
+
+The distributed deployment uses Docker Compose named volumes for persistent database, broker and notification data.
+
+The **Reports** page also shows a **Distributed report projection** card. Create a manual entry or stop a timer, wait a few seconds, and refresh Reports. The total is built asynchronously from RabbitMQ events. Members see their own entries; workspace admins and owners see team totals.
+
+Run the Reporting Service unit tests with `cd reporting && go test ./...`. The optional RabbitMQ-to-database integration test uses `TEST_REPORTING_DSN` and `TEST_AMQP_URL`; see [reporting/README.md](reporting/README.md). The RabbitMQ outage walkthrough is [scripts/demo-broker-outage.ps1](scripts/demo-broker-outage.ps1). Keep the API running during that test because its pending event buffer is in memory.
+
+
+## Final submission bundle
+
+The final academic deliverables and audit are in [`docs/`](docs/):
+
+- [Final technical report (Markdown)](docs/report-final.md) and [PDF](docs/TimeTracker_Final_Technical_Report.pdf).
+- [Final presentation source (PPTX)](docs/TimeTracker_Final_Presentation.pptx), [PDF](docs/TimeTracker_Final_Presentation.pdf), and [Markdown outline](docs/presentation-final.md).
+- [Project audit](docs/FINAL_PROJECT_AUDIT.md), [delivery checklist](docs/FINAL_DELIVERY_CHECKLIST.md), and [handover/demo instructions](docs/FINAL_HANDOVER.md).
+- Architecture diagrams: [logical architecture PNG](docs/architecture-final.png) / [SVG](docs/architecture-final.svg) / [Mermaid source](docs/architecture-final.mmd); [deployment PNG](docs/deployment-final.png) / [SVG](docs/deployment-final.svg) / [Mermaid source](docs/deployment-final.mmd).
+- Historical verification and test artifacts are organized under [`docs/evidence/`](docs/evidence/). Results are labeled by their recorded status; they are not presented as new test runs.
+
+For a clean Compose startup, copy `backend/.env.example` to `backend/.env`, replace the JWT placeholder with a development-only random secret, then follow the Docker Compose instructions above.

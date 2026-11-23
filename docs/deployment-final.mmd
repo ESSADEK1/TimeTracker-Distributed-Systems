@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph Compose[Docker Compose — single host]
+    W[web :5173] --> G[gateway :9090] --> A[api :8080]
+    A --> DB[(mariadb :3306)]
+    A --> MQ[rabbitmq :5672]
+    MQ --> R[reporting :9200]
+    MQ --> N[notifications :9100]
+    R --> DB
+    DB --- V1[(mariadb-data)]
+    MQ --- V2[(rabbitmq-data)]
+    N --- V3[(notifications-data)]
+  end

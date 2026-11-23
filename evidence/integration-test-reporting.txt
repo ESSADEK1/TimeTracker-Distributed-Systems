@@ -1,6 +1,0 @@
-=== RUN   TestRabbitMQEventProjectsIntoReportingDatabase
-    main_test.go:38: dial tcp 127.0.0.1:3306: connectex: No connection could be made because the target machine actively refused it.
---- FAIL: TestRabbitMQEventProjectsIntoReportingDatabase (0.01s)
-FAIL
-exit status 1
-FAIL	timetracker-reporting	3.056s

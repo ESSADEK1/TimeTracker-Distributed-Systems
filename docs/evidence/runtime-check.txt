@@ -1,0 +1,113 @@
+===== DOCKER STATUS =====
+NAME                          IMAGE                       COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+timetracker-api-1             timetracker-api             "/bin/sh /app/docker…"   api             18 minutes ago   Up 18 minutes (healthy)   127.0.0.1:8080->8080/tcp
+timetracker-gateway-1         timetracker-gateway         "/app/gateway"           gateway         55 minutes ago   Up 55 minutes (healthy)   127.0.0.1:9090->9090/tcp
+timetracker-mariadb-1         mariadb:11.4                "docker-entrypoint.s…"   mariadb         55 minutes ago   Up 55 minutes (healthy)   127.0.0.1:3306->3306/tcp
+timetracker-notifications-1   timetracker-notifications   "/app/notifications"     notifications   39 minutes ago   Up 37 minutes (healthy)   127.0.0.1:9100->9100/tcp
+timetracker-rabbitmq-1        rabbitmq:3.13-management    "docker-entrypoint.s…"   rabbitmq        47 minutes ago   Up 14 minutes (healthy)   127.0.0.1:5672->5672/tcp, 127.0.0.1:15672->15672/tcp
+timetracker-web-1             timetracker-web             "/docker-entrypoint.…"   web             55 minutes ago   Up 55 minutes             127.0.0.1:5173->80/tcp
+
+===== API LOGS =====
+api-1  | 2026/11/23 13:11:35 TimeTracker API listening on http://localhost:8080
+api-1  | 2026/11/23 13:11:35 events: connected to broker
+api-1  | 2026/11/23 13:14:19 events: connection closed: Exception (320) Reason: "CONNECTION_FORCED - broker forced connection closure with reason 'shutdown'"; retrying in 5s
+api-1  | 2026/11/23 13:14:28 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:14:33 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:14:38 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:14:43 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:14:48 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:14:53 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:15:02 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:11 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:20 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:29 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:38 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:47 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:15:56 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:16:05 events: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+api-1  | 2026/11/23 13:16:10 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:16:15 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:16:20 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:16:25 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:16:30 events: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+api-1  | 2026/11/23 13:16:35 events: connected to broker
+
+===== RABBITMQ LOGS =====
+rabbitmq-1  | 2026-11-23 13:16:21.968783+00:00 [info] <0.254.0> Running boot step rabbit_core_metrics_gc defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.969237+00:00 [info] <0.254.0> Running boot step background_gc defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.969591+00:00 [info] <0.254.0> Running boot step routing_ready defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.969705+00:00 [info] <0.254.0> Running boot step pre_flight defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.969799+00:00 [info] <0.254.0> Running boot step notify_cluster defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.969885+00:00 [info] <0.254.0> Running boot step networking defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.970278+00:00 [info] <0.254.0> Running boot step rabbit_quorum_queue_periodic_membership_reconciliation defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.970506+00:00 [info] <0.254.0> Running boot step definition_import_worker_pool defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.970682+00:00 [info] <0.343.0> Starting worker pool 'definition_import_pool' with 8 processes in it[0m
+rabbitmq-1  | 2026-11-23 13:16:21.972141+00:00 [info] <0.254.0> Running boot step cluster_name defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.972274+00:00 [info] <0.254.0> Running boot step virtual_host_reconciliation defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.972974+00:00 [info] <0.254.0> Running boot step direct_client defined by app rabbit[0m
+rabbitmq-1  | 2026-11-23 13:16:21.973307+00:00 [info] <0.254.0> Running boot step rabbit_federation_exchange defined by app rabbitmq_federation[0m
+rabbitmq-1  | 2026-11-23 13:16:21.973793+00:00 [info] <0.254.0> Running boot step rabbit_management_load_definitions defined by app rabbitmq_management[0m
+rabbitmq-1  | 2026-11-23 13:16:21.974090+00:00 [info] <0.541.0> Resetting node maintenance status[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0> Deprecated features: `management_metrics_collection`: Feature `management_metrics_collection` is deprecated.[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0> By default, this feature can still be used for now.[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0> Its use will not be permitted by default in a future minor RabbitMQ version and the feature will be removed from a future major RabbitMQ version; actual versions to be determined.[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0> To continue using this feature when it is not permitted by default, set the following parameter in your configuration:[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0>     "deprecated_features.permit.management_metrics_collection = true"[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0> To test RabbitMQ as if the feature was removed, set this in your configuration:[0m
+rabbitmq-1  | [38;5;214m2026-11-23 13:16:22.596132+00:00 [warning] <0.570.0>     "deprecated_features.permit.management_metrics_collection = false"[0m
+rabbitmq-1  | 2026-11-23 13:16:32.693905+00:00 [info] <0.607.0> Management plugin: HTTP (non-TLS) listener started on port 15672[0m
+rabbitmq-1  | 2026-11-23 13:16:32.694243+00:00 [info] <0.639.0> Statistics database started.[0m
+rabbitmq-1  | 2026-11-23 13:16:32.694475+00:00 [info] <0.638.0> Starting worker pool 'management_worker_pool' with 3 processes in it[0m
+rabbitmq-1  | 2026-11-23 13:16:32.724978+00:00 [info] <0.657.0> Prometheus metrics: HTTP (non-TLS) listener started on port 15692[0m
+rabbitmq-1  | 2026-11-23 13:16:32.725723+00:00 [info] <0.541.0> Ready to start client connection listeners[0m
+rabbitmq-1  | 2026-11-23 13:16:32.731420+00:00 [info] <0.701.0> started TCP listener on [::]:5672[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0> Server startup complete; 5 plugins started.[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0>  * rabbitmq_prometheus[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0>  * rabbitmq_federation[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0>  * rabbitmq_management[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0>  * rabbitmq_management_agent[0m
+rabbitmq-1  | 2026-11-23 13:16:33.088646+00:00 [info] <0.541.0>  * rabbitmq_web_dispatch[0m
+rabbitmq-1  |  completed with 5 plugins.
+rabbitmq-1  | 2026-11-23 13:16:33.286754+00:00 [info] <0.9.0> Time to start RabbitMQ: 25670 ms[0m
+rabbitmq-1  | 2026-11-23 13:16:35.059318+00:00 [info] <0.706.0> accepting AMQP connection <0.706.0> (172.18.0.3:38122 -> 172.18.0.6:5672)[0m
+rabbitmq-1  | 2026-11-23 13:16:35.064411+00:00 [info] <0.710.0> accepting AMQP connection <0.710.0> (172.18.0.7:41830 -> 172.18.0.6:5672)[0m
+rabbitmq-1  | 2026-11-23 13:16:35.064782+00:00 [info] <0.706.0> connection <0.706.0> (172.18.0.3:38122 -> 172.18.0.6:5672): user 'guest' authenticated and granted access to vhost '/'[0m
+rabbitmq-1  | 2026-11-23 13:16:35.071234+00:00 [info] <0.710.0> connection <0.710.0> (172.18.0.7:41830 -> 172.18.0.6:5672): user 'guest' authenticated and granted access to vhost '/'[0m
+
+===== NOTIFICATION LOGS =====
+notifications-1  | 2026/11/23 12:50:36 loaded 0 stored notifications
+notifications-1  | 2026/11/23 12:50:36 notifications listening on :9100
+notifications-1  | 2026/11/23 12:50:36 consumer connected: queue "notifications" bound to exchange "timetracker.events"
+notifications-1  | 2026/11/23 12:51:33 event stored: timer.stopped
+notifications-1  | 2026/11/23 12:53:03 loaded 1 stored notifications
+notifications-1  | 2026/11/23 12:53:03 notifications listening on :9100
+notifications-1  | 2026/11/23 12:53:03 consumer connected: queue "notifications" bound to exchange "timetracker.events"
+notifications-1  | 2026/11/23 12:53:03 event stored: timer.stopped
+notifications-1  | 2026/11/23 13:12:39 event stored: time_entry.created
+notifications-1  | 2026/11/23 13:12:59 event stored: timer.stopped
+notifications-1  | 2026/11/23 13:13:18 event stored: time_entry.created
+notifications-1  | 2026/11/23 13:14:19 consumer: channel closed; retrying in 5s
+notifications-1  | 2026/11/23 13:14:28 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:14:33 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:14:38 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:14:43 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:14:48 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:14:53 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:15:02 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:11 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:20 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:29 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:38 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:47 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:15:56 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:16:05 consumer: dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host; retrying in 5s
+notifications-1  | 2026/11/23 13:16:10 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:16:15 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:16:20 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:16:25 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:16:30 consumer: dial tcp 172.18.0.6:5672: connect: connection refused; retrying in 5s
+notifications-1  | 2026/11/23 13:16:35 consumer connected: queue "notifications" bound to exchange "timetracker.events"
+notifications-1  | 2026/11/23 13:16:35 event stored: timer.stopped
+notifications-1  | 2026/11/23 13:16:35 event stored: time_entry.created
+notifications-1  | 2026/11/23 13:16:35 event stored: time_entry.created
+notifications-1  | 2026/11/23 13:16:35 event stored: timer.stopped

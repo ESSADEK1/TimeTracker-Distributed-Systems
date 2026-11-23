@@ -148,7 +148,14 @@ func consume(st *store, url string) {
 	}
 }
 
-func newHandler(st *store) http.Handler {
+func main() {
+	port := env("PORT", "9100")
+	url := env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")
+	st := newStore(env("DATA_FILE", "/data/notifications.jsonl"))
+	log.Printf("loaded %d stored notifications", len(st.items))
+
+	go consume(st, url)
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/notifications/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -164,17 +171,7 @@ func newHandler(st *store) http.Handler {
 		_ = json.NewEncoder(w).Encode(map[string]any{"total": total, "items": items})
 	})
 
-	return mux
-}
-
-func main() {
-	port := env("PORT", "9100")
-	url := env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")
-	st := newStore(env("DATA_FILE", "/data/notifications.jsonl"))
-	log.Printf("loaded %d stored notifications", len(st.items))
-	go consume(st, url)
-
-	srv := &http.Server{Addr: ":" + port, Handler: newHandler(st), ReadHeaderTimeout: 10 * time.Second}
+	srv := &http.Server{Addr: ":" + port, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 	log.Printf("notifications listening on :%s", port)
 	log.Fatal(srv.ListenAndServe())
 }

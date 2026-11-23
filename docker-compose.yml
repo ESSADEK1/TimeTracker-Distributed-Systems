@@ -1,4 +1,4 @@
-# TimeTracker: database + API + gateway + web page + message broker + reporting + notification services,
+# TimeTracker: database + API + gateway + web page + message broker + notification service,
 # started together with one command:
 #   docker compose up -d --build
 services:
@@ -14,7 +14,6 @@ services:
       - "127.0.0.1:3306:3306"
     volumes:
       - mariadb-data:/var/lib/mysql
-      - ./reporting/init.sql:/docker-entrypoint-initdb.d/02-reporting.sql:ro
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
@@ -115,7 +114,7 @@ services:
     restart: unless-stopped
     environment:
       PORT: "9200"
-      DB_DSN: timetracker:timetracker@tcp(mariadb:3306)/timetracker_reporting?parseTime=true&loc=UTC&charset=utf8mb4
+      DB_DSN: timetracker:timetracker@tcp(mariadb:3306)/timetracker?parseTime=true&loc=UTC&charset=utf8mb4
       AMQP_URL: amqp://guest:guest@rabbitmq:5672/
     depends_on:
       mariadb:

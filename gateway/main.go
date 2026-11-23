@@ -42,10 +42,14 @@ func (w *statusWriter) Flush() {
 	}
 }
 
-func newHandler(upstream string, accessLog bool) (http.Handler, error) {
+func main() {
+	upstream := env("UPSTREAM_URL", "http://api:8080")
+	port := env("PORT", "9090")
+	accessLog := env("ACCESS_LOG", "on") != "off"
+
 	target, err := url.Parse(upstream)
 	if err != nil {
-		return nil, err
+		log.Fatalf("bad UPSTREAM_URL: %v", err)
 	}
 
 	proxy := httputil.NewSingleHostReverseProxy(target)
@@ -106,17 +110,6 @@ func newHandler(upstream string, accessLog bool) (http.Handler, error) {
 		}
 	})
 
-	return handler, nil
-}
-
-func main() {
-	upstream := env("UPSTREAM_URL", "http://api:8080")
-	port := env("PORT", "9090")
-	accessLog := env("ACCESS_LOG", "on") != "off"
-	handler, err := newHandler(upstream, accessLog)
-	if err != nil {
-		log.Fatalf("bad UPSTREAM_URL: %v", err)
-	}
 	srv := &http.Server{
 		Addr:              ":" + port,
 		Handler:           handler,

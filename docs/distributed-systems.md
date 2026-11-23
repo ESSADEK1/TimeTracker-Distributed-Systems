@@ -2,7 +2,7 @@
 
 ## Project scope
 
-TimeTracker is demonstrated as a distributed time-tracking system. The existing Go API owns user-facing business operations and the primary application database. The Reporting Service is an independently deployed Go service with a separate `timetracker_reporting` database. RabbitMQ distributes time-entry events from the API to both the Reporting Service and Notifications Service. The gateway routes synchronous HTTP traffic.
+TimeTracker is demonstrated as a distributed time-tracking system. The existing Go API owns user-facing business operations and the primary application database. The Reporting Service is an independently deployed Go service with a dedicated `report_events` projection table in the existing MariaDB database. RabbitMQ distributes time-entry events from the API to both the Reporting Service and Notifications Service. The gateway routes synchronous HTTP traffic.
 
 ## Component architecture
 
@@ -13,7 +13,7 @@ flowchart LR
   API -->|SQL| MainDB[(MariaDB timetracker)]
   API -->|AMQP topic events| MQ[(RabbitMQ timetracker.events)]
   MQ -->|time_entry.created / timer.stopped| Reporting[Reporting Service]
-  Reporting -->|SQL projection| ReportDB[(MariaDB timetracker_reporting)]
+  Reporting -->|SQL projection| ReportDB[(MariaDB report_events table)]
   MQ -->|all events| Notify[Notifications Service]
   Notify -->|append JSONL| NotifyStore[(Notification file)]
   Browser -->|authenticated REST through API| Gateway
@@ -31,7 +31,7 @@ flowchart TB
     Web[web :80]
     Gateway[gateway :9090]
     API[api :8080]
-    DB[(mariadb :3306)]
+    DB[(mariadb :3306, app and report tables)]
     MQ[(rabbitmq :5672)]
     Report[reporting :9200]
     Notify[notifications :9100]
@@ -88,7 +88,7 @@ Routing keys are `time_entry.created` and `timer.stopped`. Both payloads contain
 | Duplicate RabbitMQ delivery | Unique `(event_type, entry_id)` and `INSERT IGNORE` make the projection idempotent | A manual time-entry edit is not yet represented as an update event |
 | Main API unavailable | Gateway returns 502; UI cannot complete normal application requests | Demonstrate with `docker compose stop api`, then `docker compose start api` |
 
-This is a teaching prototype, not a claim of exactly-once delivery. The main API currently uses an in-memory publisher buffer rather than a transactional outbox.
+This is a teaching prototype, not a claim of exactly-once delivery. The main API currently uses an in-memory publisher buffer rather than a transactional outbox. Main application data and the report projection share a MariaDB server; the service and table have separate ownership, while database-server isolation remains future work.
 
 ## Reproducible outage demonstration
 

@@ -1,0 +1,83 @@
+========== BACKEND API STRUCTURE ==========
+Folder PATH listing
+Volume serial number is 4849-E8EE
+C:\USERS\ESSADEK\DESKTOP\TIMETRACKER\BACKEND\INTERNAL\API
+    account.go
+    admin.go
+    api_test.go
+    auth_handlers.go
+    billing.go
+    contact.go
+    dashboard.go
+    events.go
+    files.go
+    health.go
+    middleware.go
+    projects.go
+    reports.go
+    server.go
+    tasks.go
+    time_entries.go
+    util.go
+    workspace.go
+    
+No subfolders exist 
+
+
+========== NOTIFICATION STRUCTURE ==========
+Folder PATH listing
+Volume serial number is 4849-E8EE
+C:\USERS\ESSADEK\DESKTOP\TIMETRACKER\NOTIFICATIONS
+    Dockerfile
+    go.mod
+    go.sum
+    main.go
+    
+No subfolders exist 
+
+
+========== BACKEND GO MODULE ==========
+module timetracker
+
+go 1.27.0
+
+require (
+	github.com/go-chi/chi/v5 v5.5.0
+	github.com/go-sql-driver/mysql v1.10.1
+	github.com/golang-jwt/jwt/v5 v5.3.1
+	golang.org/x/crypto v0.58.0
+)
+
+require (
+	filippo.io/edwards25519 v1.2.0 // indirect
+	github.com/rabbitmq/amqp091-go v1.10.0 // indirect
+)
+
+========== NOTIFICATION DOCKERFILE ==========
+FROM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod ./
+COPY . .
+RUN go mod tidy && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/notifications .
+
+FROM alpine:3.20
+RUN adduser -D -H app && mkdir /data && chown app /data
+COPY --from=build /out/notifications /app/notifications
+USER app
+EXPOSE 9100
+ENTRYPOINT ["/app/notifications"]
+========== BACKEND EVENT REFERENCES ==========
+backend\internal\api\events.go:20:// Publisher sends events to RabbitMQ in the background.
+backend\internal\api\events.go:21:// A nil *Publisher is valid and does nothing, so the API works without a broker.
+backend\internal\api\events.go:22:type Publisher struct {
+backend\internal\api\events.go:27:func NewPublisher(url string) *Publisher {
+backend\internal\api\events.go:31:	p := &Publisher{url: url, ch: make(chan eventMsg, 1000)}
+backend\internal\api\events.go:36:// Publish never blocks and never fails the caller.
+backend\internal\api\events.go:37:func (p *Publisher) Publish(routingKey string, payload any) {
+backend\internal\api\events.go:53:func (p *Publisher) run() {
+backend\internal\api\events.go:62:func (p *Publisher) session() error {
+backend\internal\api\events.go:82:			err := ch.PublishWithContext(ctx, eventsExchange, m.key, false, false, amqp.Publishing{
+backend\internal\api\server.go:24:	Events *Publisher
+backend\internal\api\server.go:35:		Events:       NewPublisher(os.Getenv("AMQP_URL")),
+backend\internal\api\time_entries.go:241:	s.Events.Publish("time_entry.created", map[string]any{"entryId": id, "workspaceId": wsFrom(r).ID, "userId": userFrom(r).ID, "minutes": int(end.Sub(*start).Minutes())})
+backend\internal\api\time_entries.go:447:	s.Events.Publish("timer.stopped", map[string]any{"entryId": id, "userId": u.ID, "stoppedAt": stopAt})
