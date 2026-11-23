@@ -1,0 +1,8 @@
+{
+  "startedAt": "2026-11-23T17:11:02.0374459Z",
+  "baseUrl": "http://localhost:9090",
+  "checks": [],
+  "passed": false,
+  "error": "No connection could be made because the target machine actively refused it. (localhost:9090)",
+  "completedAt": "2026-11-23T17:11:06.3898538Z"
+}

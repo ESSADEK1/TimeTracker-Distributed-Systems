@@ -1,0 +1,1 @@
+{"properties":{"delivery_mode":2},"routing_key":"timer.stopped","payload":"{\"user\":\"demo\",\"minutes\":25}","payload_encoding":"string"}

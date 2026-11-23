@@ -1,0 +1,138 @@
+# TimeTracker: database + API + gateway + web page + message broker + reporting + notification services,
+# started together with one command:
+#   docker compose up -d --build
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: timetracker
+      MARIADB_USER: timetracker
+      MARIADB_PASSWORD: timetracker
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./reporting/init.sql:/docker-entrypoint-initdb.d/02-reporting.sql:ro
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      PORT: "8080"
+      UPLOAD_DIR: /app/uploads
+      DB_DSN: timetracker:timetracker@tcp(mariadb:3306)/timetracker?parseTime=true&loc=UTC&charset=utf8mb4&multiStatements=true
+      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+      REPORTING_URL: http://reporting:9200
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - uploads-data:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    environment:
+      PORT: "9090"
+      UPSTREAM_URL: http://api:8080
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9090:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/gateway/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:80"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  notifications:
+    build: ./notifications
+    restart: unless-stopped
+    environment:
+      PORT: "9100"
+      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+      DATA_FILE: /data/notifications.jsonl
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9100:9100"
+    volumes:
+      - notifications-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9100/api/notifications/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  reporting:
+    build: ./reporting
+    restart: unless-stopped
+    environment:
+      PORT: "9200"
+      DB_DSN: timetracker:timetracker@tcp(mariadb:3306)/timetracker_reporting?parseTime=true&loc=UTC&charset=utf8mb4
+      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9200:9200"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9200/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mariadb-data:
+  uploads-data:
+  rabbitmq-data:
+  notifications-data:

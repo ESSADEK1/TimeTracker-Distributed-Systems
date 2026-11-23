@@ -1,0 +1,16 @@
+# Secrets & local config
+.env
+*.local
+
+# Build output
+backend/bin/
+frontend/dist/
+frontend/node_modules/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+uploads/

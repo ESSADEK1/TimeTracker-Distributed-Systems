@@ -1,0 +1,8 @@
+{
+  "os": "Microsoft Windows 10.0.26340",
+  "osVersion": "Microsoft Windows NT 10.0.26340.0",
+  "go": "go1.27.4 windows/amd64",
+  "dockerCli": "29.9.3",
+  "dockerCompose": "v5.7.0",
+  "dockerEngine": "unavailable: Linux engine named pipe missing"
+}

@@ -1,0 +1,7 @@
+{
+  "experiment": "timer.stopped to reporting projection visible",
+  "sampleCountRequested": 20,
+  "collectedSamples": [],
+  "error": "No connection could be made because the target machine actively refused it. (localhost:9090)",
+  "collectedAt": "2026-11-23T17:11:11.0557789Z"
+}

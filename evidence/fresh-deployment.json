@@ -1,0 +1,10 @@
+{
+  "validationType": "fresh extracted copy (source archive has no .git directory)",
+  "envCopied": true,
+  "composeConfigExitCode": 0,
+  "composeUpExitCode": 1,
+  "composeUpOutput": [
+    "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+  ],
+  "testedAt": "2026-11-23T17:11:38.5135169Z"
+}
