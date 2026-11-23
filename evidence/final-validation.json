@@ -1,0 +1,94 @@
+﻿{
+    "Project":  "TimeTracker Distributed Systems",
+    "GeneratedAt":  "2026-11-23 19:03:59",
+    "OverallStatus":  "PASS",
+    "PassedChecks":  16,
+    "FailedChecks":  0,
+    "Performance":  {
+                        "AuthenticatedP95Ms":  30.766114999999974,
+                        "HttpFailureRate":  0,
+                        "FailedK6Checks":  0
+                    },
+    "Checks":  [
+                   {
+                       "Check":  "Docker Engine",
+                       "Status":  "PASS",
+                       "Details":  "Docker is running."
+                   },
+                   {
+                       "Check":  "Container: rabbitmq",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Container: mariadb",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Container: reporting",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Container: api",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Container: gateway",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Container: web",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=no-healthcheck"
+                   },
+                   {
+                       "Check":  "Container: notifications",
+                       "Status":  "PASS",
+                       "Details":  "State=running; Health=healthy"
+                   },
+                   {
+                       "Check":  "Gateway API",
+                       "Status":  "PASS",
+                       "Details":  "API status: ok"
+                   },
+                   {
+                       "Check":  "Database connectivity",
+                       "Status":  "PASS",
+                       "Details":  "Database status: up"
+                   },
+                   {
+                       "Check":  "Integration chain",
+                       "Status":  "PASS",
+                       "Details":  "Valid JSON evidence: integration-chain.json"
+                   },
+                   {
+                       "Check":  "Event latency",
+                       "Status":  "PASS",
+                       "Details":  "Valid JSON evidence: event-latency.json"
+                   },
+                   {
+                       "Check":  "Authenticated k6 load test",
+                       "Status":  "PASS",
+                       "Details":  "Valid JSON evidence: authenticated-load-summary.json"
+                   },
+                   {
+                       "Check":  "Authenticated P95 latency",
+                       "Status":  "PASS",
+                       "Details":  "30.77 ms; target \u003c 1000 ms"
+                   },
+                   {
+                       "Check":  "HTTP failure rate",
+                       "Status":  "PASS",
+                       "Details":  "0%; target \u003c 5%"
+                   },
+                   {
+                       "Check":  "k6 failed checks",
+                       "Status":  "PASS",
+                       "Details":  "0 failed checks"
+                   }
+               ]
+}
