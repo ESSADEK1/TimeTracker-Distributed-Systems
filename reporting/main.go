@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -19,13 +20,48 @@ import (
 const exchange = "timetracker.events"
 
 type event struct {
-	EntryID     int64     `json:"entryId"`
-	WorkspaceID int64     `json:"workspaceId"`
-	UserID      int64     `json:"userId"`
-	ProjectID   *int64    `json:"projectId"`
-	Minutes     int       `json:"minutes"`
-	StartAt     time.Time `json:"startAt"`
-	EndAt       time.Time `json:"endAt"`
+	EventID    string    `json:"event_id"`
+	EventType  string    `json:"event_type"`
+	OccurredAt time.Time `json:"occurred_at"`
+	RequestID  string    `json:"request_id"`
+	Data       eventData `json:"data"`
+}
+
+type eventData struct {
+	EntryID     int64      `json:"entryId"`
+	WorkspaceID int64      `json:"workspaceId"`
+	UserID      int64      `json:"userId"`
+	ProjectID   *int64     `json:"projectId"`
+	TaskID      *int64     `json:"taskId"`
+	Description string     `json:"description"`
+	Billable    bool       `json:"billable"`
+	Tags        []string   `json:"tags"`
+	Minutes     int        `json:"minutes"`
+	StartAt     time.Time  `json:"startAt"`
+	EndAt       *time.Time `json:"endAt"`
+}
+
+type reportTransaction interface {
+	Exec(string, ...any) (sql.Result, error)
+	Commit() error
+	Rollback() error
+}
+
+func persistReportEvent(tx reportTransaction, routingKey string, e event) error {
+	result, err := tx.Exec(`INSERT IGNORE INTO report_events (event_id,event_type,entry_id,workspace_id,user_id,project_id,minutes,started_at,ended_at) VALUES (?,?,?,?,?,?,?,?,?)`, e.EventID, routingKey, e.Data.EntryID, e.Data.WorkspaceID, e.Data.UserID, e.Data.ProjectID, e.Data.Minutes, e.Data.StartAt.UTC(), e.Data.EndAt)
+	if err != nil {
+		return err
+	}
+	inserted, err := result.RowsAffected()
+	if err != nil || inserted == 0 {
+		return err
+	}
+	if routingKey == "time_entry.deleted" {
+		_, err = tx.Exec(`UPDATE time_entry_projection SET deleted=1 WHERE entry_id=?`, e.Data.EntryID)
+		return err
+	}
+	_, err = tx.Exec(`INSERT INTO time_entry_projection(entry_id,workspace_id,user_id,project_id,minutes,started_at,ended_at,deleted) VALUES(?,?,?,?,?,?,?,0) ON DUPLICATE KEY UPDATE workspace_id=VALUES(workspace_id),user_id=VALUES(user_id),project_id=VALUES(project_id),minutes=VALUES(minutes),started_at=VALUES(started_at),ended_at=VALUES(ended_at),deleted=0`, e.Data.EntryID, e.Data.WorkspaceID, e.Data.UserID, e.Data.ProjectID, e.Data.Minutes, e.Data.StartAt.UTC(), e.Data.EndAt)
+	return err
 }
 
 type app struct{ db *sql.DB }
@@ -51,22 +87,25 @@ func main() {
 	if err != nil {
 		log.Fatal("database unavailable: ", err)
 	}
-	if _, err := db.Exec(`CREATE TABLE IF NOT EXISTS report_events (
-		id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-		event_type VARCHAR(80) NOT NULL,
-		entry_id BIGINT NOT NULL,
-		workspace_id BIGINT NOT NULL,
-		user_id BIGINT NOT NULL,
-		project_id BIGINT NULL,
-		minutes INT NOT NULL,
-		started_at DATETIME(6) NOT NULL,
-		ended_at DATETIME(6) NOT NULL,
-		received_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-		UNIQUE KEY uq_report_event (event_type, entry_id),
-		KEY idx_report_workspace_project (workspace_id, project_id),
-		KEY idx_report_workspace_date (workspace_id, started_at)
-	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`); err != nil {
-		log.Fatal("create report schema: ", err)
+	migrationDir := "/app/migrations"
+	if _, err := os.Stat(migrationDir); err != nil {
+		migrationDir = "migrations"
+	}
+	migrations, err := os.ReadDir(migrationDir)
+	if err != nil {
+		log.Fatal("read report migrations: ", err)
+	}
+	for _, migration := range migrations {
+		if migration.IsDir() || !strings.HasSuffix(migration.Name(), ".sql") {
+			continue
+		}
+		schema, err := os.ReadFile(migrationDir + "/" + migration.Name())
+		if err != nil {
+			log.Fatal("read report migration: ", err)
+		}
+		if _, err := db.Exec(string(schema)); err != nil {
+			log.Fatal("apply report migration: ", err)
+		}
 	}
 
 	service := &app{db: db}
@@ -109,11 +148,11 @@ func (s *app) consumeQueue(url, queueName string, ready chan<- struct{}) error {
 	if err := ch.ExchangeDeclare(exchange, "topic", true, false, false, false, nil); err != nil {
 		return err
 	}
-	q, err := ch.QueueDeclare(queueName, true, false, false, false, nil)
+	q, err := ch.QueueDeclare(queueName, true, false, false, false, amqp.Table{"x-dead-letter-exchange": exchange + ".dlx", "x-dead-letter-routing-key": queueName})
 	if err != nil {
 		return err
 	}
-	for _, key := range []string{"time_entry.created", "timer.stopped"} {
+	for _, key := range []string{"time_entry.created", "timer.stopped", "time_entry.deleted"} {
 		if err := ch.QueueBind(q.Name, key, exchange, false, nil); err != nil {
 			return err
 		}
@@ -131,19 +170,34 @@ func (s *app) consumeQueue(url, queueName string, ready chan<- struct{}) error {
 	log.Printf("reporting consumer connected; queue=%s", q.Name)
 	for delivery := range messages {
 		var e event
-		if err := json.Unmarshal(delivery.Body, &e); err != nil || e.EntryID <= 0 || e.WorkspaceID <= 0 || e.Minutes < 0 {
+		if err := json.Unmarshal(delivery.Body, &e); err != nil || e.EventID == "" || e.Data.EntryID <= 0 || e.Data.WorkspaceID <= 0 || e.Data.Minutes < 0 || e.EventType != delivery.RoutingKey {
 			log.Printf("rejecting invalid %s event", delivery.RoutingKey)
 			_ = delivery.Nack(false, false)
 			continue
 		}
-		_, err := s.db.Exec(`INSERT IGNORE INTO report_events (event_type,entry_id,workspace_id,user_id,project_id,minutes,started_at,ended_at) VALUES (?,?,?,?,?,?,?,?)`, delivery.RoutingKey, e.EntryID, e.WorkspaceID, e.UserID, e.ProjectID, e.Minutes, e.StartAt.UTC(), e.EndAt.UTC())
+		if !validReportEvent(e) {
+			_ = delivery.Nack(false, false)
+			continue
+		}
+		tx, err := s.db.BeginTx(context.Background(), nil)
 		if err != nil {
-			log.Printf("store %s entry %d: %v", delivery.RoutingKey, e.EntryID, err)
+			log.Printf("begin store %s event %s: %v", delivery.RoutingKey, e.EventID, err)
+			_ = delivery.Nack(false, true)
+			continue
+		}
+		err = persistReportEvent(tx, delivery.RoutingKey, e)
+		if err == nil {
+			err = tx.Commit()
+		} else {
+			_ = tx.Rollback()
+		}
+		if err != nil {
+			log.Printf("store %s event %s: %v", delivery.RoutingKey, e.EventID, err)
 			_ = delivery.Nack(false, true)
 			continue
 		}
 		_ = delivery.Ack(false)
-		log.Printf("stored %s entry=%d", delivery.RoutingKey, e.EntryID)
+		log.Printf("stored %s event=%s entry=%d", delivery.RoutingKey, e.EventID, e.Data.EntryID)
 	}
 	return errors.New("RabbitMQ delivery channel closed")
 }
@@ -167,7 +221,7 @@ func (s *app) summary(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	query := `SELECT COALESCE(project_id,0),SUM(minutes),COUNT(*) FROM report_events WHERE workspace_id=? AND started_at>=? AND started_at<?`
+	query := `SELECT COALESCE(project_id,0),SUM(minutes),COUNT(*) FROM time_entry_projection WHERE deleted=0 AND ended_at IS NOT NULL AND workspace_id=? AND started_at>=? AND started_at<?`
 	args := []any{workspaceID, from, to}
 	if userID > 0 {
 		query += ` AND user_id=?`
@@ -199,6 +253,19 @@ func (s *app) summary(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(map[string]any{"workspaceId": workspaceID, "from": from, "to": to, "totalMinutes": total, "entryCount": entries, "byProject": items, "source": "rabbitmq_projection"})
+}
+
+func validReportEvent(e event) bool {
+	switch e.EventType {
+	case "time_entry.created":
+		return e.Data.EndAt == nil || e.Data.EndAt.After(e.Data.StartAt)
+	case "timer.stopped":
+		return e.Data.EndAt != nil && e.Data.EndAt.After(e.Data.StartAt)
+	case "time_entry.deleted":
+		return true
+	default:
+		return false
+	}
 }
 
 func rangeQuery(r *http.Request) (time.Time, time.Time, error) {

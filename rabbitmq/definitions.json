@@ -1,0 +1,19 @@
+{
+  "exchanges": [
+    {"name":"timetracker.events","vhost":"/","type":"topic","durable":true,"auto_delete":false,"internal":false,"arguments":{}},
+    {"name":"timetracker.events.dlx","vhost":"/","type":"direct","durable":true,"auto_delete":false,"internal":false,"arguments":{}}
+  ],
+  "queues": [
+    {"name":"reporting","vhost":"/","durable":true,"auto_delete":false,"arguments":{"x-dead-letter-exchange":"timetracker.events.dlx","x-dead-letter-routing-key":"reporting"}},
+    {"name":"notifications","vhost":"/","durable":true,"auto_delete":false,"arguments":{"x-dead-letter-exchange":"timetracker.events.dlx","x-dead-letter-routing-key":"notifications"}},
+    {"name":"dead-letter","vhost":"/","durable":true,"auto_delete":false,"arguments":{}}
+  ],
+  "bindings": [
+    {"source":"timetracker.events","vhost":"/","destination":"reporting","destination_type":"queue","routing_key":"time_entry.created","arguments":{}},
+    {"source":"timetracker.events","vhost":"/","destination":"reporting","destination_type":"queue","routing_key":"timer.stopped","arguments":{}},
+    {"source":"timetracker.events","vhost":"/","destination":"reporting","destination_type":"queue","routing_key":"time_entry.deleted","arguments":{}},
+    {"source":"timetracker.events","vhost":"/","destination":"notifications","destination_type":"queue","routing_key":"#","arguments":{}},
+    {"source":"timetracker.events.dlx","vhost":"/","destination":"dead-letter","destination_type":"queue","routing_key":"reporting","arguments":{}},
+    {"source":"timetracker.events.dlx","vhost":"/","destination":"dead-letter","destination_type":"queue","routing_key":"notifications","arguments":{}}
+  ]
+}

@@ -21,6 +21,7 @@ const (
 
 // Notification is one stored event.
 type Notification struct {
+	EventID    string          `json:"event_id"`
 	ReceivedAt time.Time       `json:"received_at"`
 	RoutingKey string          `json:"routing_key"`
 	Event      json.RawMessage `json:"event"`
@@ -31,10 +32,11 @@ type store struct {
 	mu    sync.Mutex
 	path  string
 	items []Notification
+	seen  map[string]struct{}
 }
 
 func newStore(path string) *store {
-	s := &store{path: path}
+	s := &store{path: path, seen: make(map[string]struct{})}
 	f, err := os.Open(path)
 	if err != nil {
 		return s
@@ -45,6 +47,12 @@ func newStore(path string) *store {
 	for sc.Scan() {
 		var n Notification
 		if json.Unmarshal(sc.Bytes(), &n) == nil {
+			if n.EventID != "" {
+				if _, exists := s.seen[n.EventID]; exists {
+					continue
+				}
+				s.seen[n.EventID] = struct{}{}
+			}
 			s.items = append(s.items, n)
 		}
 	}
@@ -58,6 +66,11 @@ func (s *store) add(n Notification) error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if n.EventID != "" {
+		if _, exists := s.seen[n.EventID]; exists {
+			return nil
+		}
+	}
 	f, err := os.OpenFile(s.path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		return err
@@ -66,7 +79,13 @@ func (s *store) add(n Notification) error {
 	if _, err := f.Write(append(line, '\n')); err != nil {
 		return err
 	}
+	if err := f.Sync(); err != nil {
+		return err
+	}
 	s.items = append(s.items, n)
+	if n.EventID != "" {
+		s.seen[n.EventID] = struct{}{}
+	}
 	return nil
 }
 
@@ -88,6 +107,17 @@ func env(key, fallback string) string {
 	return fallback
 }
 
+func notificationFromEvent(routingKey string, body []byte, receivedAt time.Time) (Notification, bool) {
+	var envelope struct {
+		EventID   string `json:"event_id"`
+		EventType string `json:"event_type"`
+	}
+	if json.Unmarshal(body, &envelope) != nil || envelope.EventID == "" || envelope.EventType != routingKey {
+		return Notification{}, false
+	}
+	return Notification{EventID: envelope.EventID, ReceivedAt: receivedAt.UTC(), RoutingKey: routingKey, Event: append(json.RawMessage(nil), body...)}, true
+}
+
 var brokerUp atomic.Bool
 
 func consumeOnce(st *store, url string) error {
@@ -104,7 +134,7 @@ func consumeOnce(st *store, url string) error {
 	if err := ch.ExchangeDeclare(exchangeName, "topic", true, false, false, false, nil); err != nil {
 		return err
 	}
-	if _, err := ch.QueueDeclare(queueName, true, false, false, false, nil); err != nil {
+	if _, err := ch.QueueDeclare(queueName, true, false, false, false, amqp.Table{"x-dead-letter-exchange": exchangeName + ".dlx", "x-dead-letter-routing-key": queueName}); err != nil {
 		return err
 	}
 	if err := ch.QueueBind(queueName, "#", exchangeName, false, nil); err != nil {
@@ -122,11 +152,11 @@ func consumeOnce(st *store, url string) error {
 	log.Printf("consumer connected: queue %q bound to exchange %q", queueName, exchangeName)
 
 	for d := range msgs {
-		body := d.Body
-		if !json.Valid(body) {
-			body, _ = json.Marshal(string(d.Body))
+		n, valid := notificationFromEvent(d.RoutingKey, d.Body, time.Now())
+		if !valid {
+			_ = d.Nack(false, false)
+			continue
 		}
-		n := Notification{ReceivedAt: time.Now().UTC(), RoutingKey: d.RoutingKey, Event: body}
 		if err := st.add(n); err != nil {
 			log.Printf("store error, message requeued: %v", err)
 			_ = d.Nack(false, true)
@@ -148,14 +178,7 @@ func consume(st *store, url string) {
 	}
 }
 
-func main() {
-	port := env("PORT", "9100")
-	url := env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")
-	st := newStore(env("DATA_FILE", "/data/notifications.jsonl"))
-	log.Printf("loaded %d stored notifications", len(st.items))
-
-	go consume(st, url)
-
+func newHandler(st *store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/notifications/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -171,7 +194,17 @@ func main() {
 		_ = json.NewEncoder(w).Encode(map[string]any{"total": total, "items": items})
 	})
 
-	srv := &http.Server{Addr: ":" + port, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
+	return mux
+}
+
+func main() {
+	port := env("PORT", "9100")
+	url := env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")
+	st := newStore(env("DATA_FILE", "/data/notifications.jsonl"))
+	log.Printf("loaded %d stored notifications", len(st.items))
+	go consume(st, url)
+
+	srv := &http.Server{Addr: ":" + port, Handler: newHandler(st), ReadHeaderTimeout: 10 * time.Second}
 	log.Printf("notifications listening on :%s", port)
 	log.Fatal(srv.ListenAndServe())
 }
