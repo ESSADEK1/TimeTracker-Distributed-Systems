@@ -1,0 +1,40 @@
+**********************
+PowerShell transcript start
+Start time: 20261128160235
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: pwsh -File scripts\run-failure-experiments.ps1 -BaseUrl http://127.0.0.1:9090 -NotificationsUrl http://127.0.0.1:9100 -RabbitManagementUrl http://127.0.0.1:15672 -ProjectionTimeoutSeconds 180
+Process ID: 18060
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+ ✔ Container tt-final-rabbitmq-1 Stopped                                                                            2.8s
+ ✔ Container tt-final-rabbitmq-1 Started                                                                            0.6s
+ ✔ Container tt-final-reporting-1 Stopped                                                                           0.4s
+ ✔ Container tt-final-reporting-1 Started                                                                           0.4s
+ ✔ Container tt-final-core-service-1 Stopped                                                                        0.3s
+ ✔ Container tt-final-core-service-1 Started                                                                        0.5s
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "gateway": "up",
+  "upstream": "down"
+}"
+ ✔ Container tt-final-time-service-1 Killed                                                                         0.6s
+
+
+ ✔ Container tt-final-report-db-1 Healthy                                                                           0.0s
+
+
+**********************
+PowerShell transcript end
+End time: 20261128160455
+**********************

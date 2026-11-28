@@ -23,28 +23,21 @@ $account = $null
 $workspaceId = 0L
 
 function Invoke-Api([string]$Method, [string]$Path, $Body = $null) {
-    $request = @{ Uri = "$BaseUrl$Path"; Method = $Method; WebSession = $session; ContentType = 'application/json'; ErrorAction = 'Stop' }
+    $request = @{ Uri = "$BaseUrl$Path"; Method = $Method; WebSession = $session; ContentType = 'application/json'; ErrorAction = 'Stop'; SkipHttpErrorCheck = $true }
     if ($null -ne $Body) { $request.Body = ($Body | ConvertTo-Json -Depth 16 -Compress) }
     $timer = [Diagnostics.Stopwatch]::StartNew()
     try {
-        $responseBody = Invoke-RestMethod @request
-        $elapsedMs = [Math]::Round($timer.Elapsed.TotalMilliseconds, 1)
-        $httpCalls.Add([ordered]@{ method = $Method; path = $Path; statusCode = 200; elapsedMs = $elapsedMs })
-        return [ordered]@{ status = 200; body = $responseBody; elapsedMs = $elapsedMs }
-    } catch {
-        $status = 0
-        $bodyText = $_.Exception.Message
-        if ($_.Exception.Response) {
-            $status = [int]$_.Exception.Response.StatusCode
-            try {
-                $reader = New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())
-                $bodyText = $reader.ReadToEnd()
-                $reader.Dispose()
-            } catch {}
-        }
+        $response = Invoke-WebRequest @request
+        $status = [int]$response.StatusCode
+        $parsed = $response.Content
+        if ($response.Content) { try { $parsed = $response.Content | ConvertFrom-Json } catch {} }
         $elapsedMs = [Math]::Round($timer.Elapsed.TotalMilliseconds, 1)
         $httpCalls.Add([ordered]@{ method = $Method; path = $Path; statusCode = $status; elapsedMs = $elapsedMs })
-        return [ordered]@{ status = $status; body = $bodyText; elapsedMs = $elapsedMs }
+        return [ordered]@{ status = $status; body = $parsed; elapsedMs = $elapsedMs }
+    } catch {
+        $elapsedMs = [Math]::Round($timer.Elapsed.TotalMilliseconds, 1)
+        $httpCalls.Add([ordered]@{ method = $Method; path = $Path; statusCode = 0; elapsedMs = $elapsedMs; error = $_.Exception.Message })
+        return [ordered]@{ status = 0; body = $_.Exception.Message; elapsedMs = $elapsedMs }
     }
 }
 
@@ -129,7 +122,7 @@ try {
     $session.Headers['X-CSRF-Token'] = $csrf.body.csrfToken
     $email = "failure-$RunStamp@example.test"
     $register = Invoke-Api POST '/api/auth/register' @{ name = 'Failure Experiment'; email = $email; password = 'Temporary-Run-Password-9342'; company = "failure-$RunStamp" }
-    if ($register.status -ne 201) { throw "registration returned $($register.status): $($register.body | ConvertTo-Json -Compress -Depth 8)" }
+    if ($register.status -ne 200 -and $register.status -ne 201) { throw "registration returned $($register.status): $($register.body | ConvertTo-Json -Compress -Depth 8)" }
     $account = $email
     $workspaces = Invoke-Api GET '/api/workspaces'
     $firstWorkspace = @($workspaces.body.workspaces)[0]

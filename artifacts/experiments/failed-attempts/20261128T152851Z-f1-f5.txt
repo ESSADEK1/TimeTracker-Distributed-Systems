@@ -1,0 +1,28 @@
+**********************
+PowerShell transcript start
+Start time: 20261128152851
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: pwsh -File scripts\run-failure-experiments.ps1
+Process ID: 18196
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Experiment failed: registration returned 200: {"user":{"id":2,"email":"failure-20261128t152851z@example.test","name":"Failure Experiment","avatarColor":"#2563EB","theme":"system","weeklyGoalMinutes":2400,"isPlatformAdmin":false,"createdAt":"2026-11-28T15:28:54Z","avatarUrl":null,"preferences":{}},"workspaces":[{"id":2,"name":"failure-20261128T152851Z","role":"owner","ownerId":2,"planId":"free","planName":"Free"}]}
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261128152857
+**********************

@@ -1,0 +1,26 @@
+{
+  "runId": "20261128T152851Z",
+  "startedAt": "2026-11-28T15:28:51.5393330Z",
+  "completedAt": "2026-11-28T15:28:57.7697932Z",
+  "baseUrl": "http://localhost:9090",
+  "account": null,
+  "workspaceId": 0,
+  "projectionTimeoutSeconds": 60,
+  "httpRequests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "statusCode": 200,
+      "elapsedMs": 2183.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "statusCode": 200,
+      "elapsedMs": 794.1
+    }
+  ],
+  "scenarios": [],
+  "passed": false,
+  "error": "registration returned 200: {\"user\":{\"id\":2,\"email\":\"failure-20261128t152851z@example.test\",\"name\":\"Failure Experiment\",\"avatarColor\":\"#2563EB\",\"theme\":\"system\",\"weeklyGoalMinutes\":2400,\"isPlatformAdmin\":false,\"createdAt\":\"2026-11-28T15:28:54Z\",\"avatarUrl\":null,\"preferences\":{}},\"workspaces\":[{\"id\":2,\"name\":\"failure-20261128T152851Z\",\"role\":\"owner\",\"ownerId\":2,\"planId\":\"free\",\"planName\":\"Free\"}]}"
+}
