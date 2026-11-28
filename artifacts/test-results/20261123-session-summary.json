@@ -1,0 +1,14 @@
+{
+ "timestampUtc":"2026-11-23T23:17:44Z",
+ "environment":{"os":"Windows 11 x64","dockerCli":"29.9.3","dockerContext":"desktop-linux","dockerApi":"permission denied on dockerDesktopLinuxEngine"},
+ "checks":[
+  {"name":"core-service go test ./...","status":"PASS","details":{"apiSeconds":1.054,"authSeconds":4.071,"plansSeconds":1.220,"otherPackages":"compiled"}},
+  {"name":"time-service go test ./...","status":"PASS","details":"compiled; no package test files"},
+  {"name":"gateway go test ./...","status":"PASS","seconds":1.755},
+  {"name":"reporting go test ./...","status":"PASS","seconds":3.080},
+  {"name":"notifications go test ./...","status":"PASS","seconds":2.334},
+  {"name":"docker compose config --quiet","status":"PASS","details":"default substitutions; no containers launched"},
+  {"name":"docker compose up, authenticated integration, RabbitMQ, F1-F5, performance","status":"NOT EXECUTED","reason":"Docker API named pipe permission denied; outbox relay, TTL cache, and event_id deduplication incomplete"}
+ ],
+ "command":"scripts/run-all-tests.ps1 -SkipDocker; docker compose config --quiet"
+}

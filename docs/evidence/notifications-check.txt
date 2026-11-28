@@ -1,21 +1,0 @@
-===== NOTIFICATION HEALTH =====
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100     38 100     38   0      0   5669      0                              0100     38 100     38   0      0   5258      0                              0100     38 100     38   0      0   4827      0                              0
-HTTP/1.1 200 OK
-Content-Type: application/json
-Date: Mon, 23 Nov 2026 13:31:01 GMT
-Content-Length: 38
-
-{"broker":"connected","service":"up"}
-
-===== STORED NOTIFICATIONS =====
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100   1292 100   1292   0      0 142.6k      0                              0100   1292 100   1292   0      0 139.5k      0                              0100   1292 100   1292   0      0 137.2k      0                              0
-HTTP/1.1 200 OK
-Content-Type: application/json
-Date: Mon, 23 Nov 2026 13:31:01 GMT
-Content-Length: 1292
-
-{"items":[{"received_at":"2026-11-23T13:16:35.082419877Z","routing_key":"timer.stopped","event":{"entryId":114,"stoppedAt":"2026-11-23T13:15:44Z","userId":1}},{"received_at":"2026-11-23T13:16:35.082277477Z","routing_key":"time_entry.created","event":{"entryId":111,"minutes":60,"userId":1,"workspaceId":1}},{"received_at":"2026-11-23T13:16:35.082054877Z","routing_key":"time_entry.created","event":{"entryId":110,"minutes":60,"userId":1,"workspaceId":1}},{"received_at":"2026-11-23T13:16:35.081522577Z","routing_key":"timer.stopped","event":{"entryId":109,"stoppedAt":"2026-11-23T13:15:24Z","userId":1}},{"received_at":"2026-11-23T13:13:18.546721794Z","routing_key":"time_entry.created","event":{"entryId":108,"minutes":60,"userId":1,"workspaceId":1}},{"received_at":"2026-11-23T13:12:59.376175585Z","routing_key":"timer.stopped","event":{"entryId":107,"stoppedAt":"2026-11-23T13:12:59Z","userId":1}},{"received_at":"2026-11-23T13:12:39.868520451Z","routing_key":"time_entry.created","event":{"entryId":106,"minutes":60,"userId":1,"workspaceId":1}},{"received_at":"2026-11-23T12:53:03.312562298Z","routing_key":"timer.stopped","event":{"user":"demo","minutes":25}},{"received_at":"2026-11-23T12:51:33.76732328Z","routing_key":"timer.stopped","event":{"user":"demo","minutes":25}}],"total":9}

@@ -1,5 +1,15 @@
-# Final Presentation
+# Presentation outline
 
-The final 11-slide presentation is available as [PDF](TimeTracker_Final_Presentation.pdf), editable [PowerPoint source](TimeTracker_Final_Presentation.pptx), and [Markdown outline with speaker notes](presentation-final.md). Plan for the assignment's 10-minute talk and 5-minute live demonstration. See [Final Handover](FINAL_HANDOVER.md) for the demo sequence.
+The current deck is generated from the implementation and the raw files under `artifacts/experiments/` by `python scripts/generate-results.py`.
 
-The earlier outline is retained under `reference-drafts/presentation-outline.md`.
+1. Architecture and service ownership
+2. Authorization cache and Core read migration
+3. Transactional outbox and reliable delivery
+4. Unit-test scope
+5. Authenticated load results (or NOT EXECUTED)
+6. Event latency results (or NOT EXECUTED)
+7. F1-F5 failure results (or NOT EXECUTED)
+8. One versus two replicas (or NOT EXECUTED)
+9. Historical evidence provenance
+
+The archived `evidence/` metrics were measured before the service split and are excluded from current results.

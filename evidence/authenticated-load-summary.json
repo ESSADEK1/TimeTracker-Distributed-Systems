@@ -1,0 +1,197 @@
+{
+    "provenance": "Historical measurement made before the service split; not a result of the new architecture.",
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "/api/me returns 2xx": {
+                "name": "/api/me returns 2xx",
+                "path": "::/api/me returns 2xx",
+                "id": "9b41a27ef5651e8f2c250d2bcd94fe79",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/workspaces returns 2xx": {
+                "name": "/api/workspaces returns 2xx",
+                "path": "::/api/workspaces returns 2xx",
+                "id": "8c18ed410350a36413946c1c70b639bb",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/timer returns 2xx": {
+                "passes": 665,
+                "fails": 0,
+                "name": "/api/timer returns 2xx",
+                "path": "::/api/timer returns 2xx",
+                "id": "86c6cc384be70b262f640d0386242cf1"
+            },
+            "/api/w/1/ returns 2xx": {
+                "name": "/api/w/1/ returns 2xx",
+                "path": "::/api/w/1/ returns 2xx",
+                "id": "ab6a9d76c1e47cdce07bf9677c08b967",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/w/1/dashboard returns 2xx": {
+                "fails": 0,
+                "name": "/api/w/1/dashboard returns 2xx",
+                "path": "::/api/w/1/dashboard returns 2xx",
+                "id": "9b4b978d88d3c95d694038eb2456cc66",
+                "passes": 665
+            },
+            "/api/w/1/projects returns 2xx": {
+                "name": "/api/w/1/projects returns 2xx",
+                "path": "::/api/w/1/projects returns 2xx",
+                "id": "bdc6d6b97e5cffd6cf0cc7a25807a1de",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/w/1/tasks returns 2xx": {
+                "path": "::/api/w/1/tasks returns 2xx",
+                "id": "e87783bb4b3930f8e54ea4def582f8a4",
+                "passes": 665,
+                "fails": 0,
+                "name": "/api/w/1/tasks returns 2xx"
+            },
+            "/api/w/1/time-entries returns 2xx": {
+                "name": "/api/w/1/time-entries returns 2xx",
+                "path": "::/api/w/1/time-entries returns 2xx",
+                "id": "af236a19c1d8a46f18baa6d80b3e5333",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/w/1/reports/summary returns 2xx": {
+                "name": "/api/w/1/reports/summary returns 2xx",
+                "path": "::/api/w/1/reports/summary returns 2xx",
+                "id": "bb67e5de65c8a64721ebc579d956fe42",
+                "passes": 665,
+                "fails": 0
+            },
+            "/api/w/1/distributed-report returns 2xx": {
+                "path": "::/api/w/1/distributed-report returns 2xx",
+                "id": "e7de7f4e735d1f6593bc098b4d517896",
+                "passes": 665,
+                "fails": 0,
+                "name": "/api/w/1/distributed-report returns 2xx"
+            }
+        },
+        "name": ""
+    },
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "min": 0.5232,
+            "med": 12.39195,
+            "max": 380.378,
+            "p(90)": 23.439330000000005,
+            "p(95)": 30.766114999999978,
+            "avg": 15.472508766917313
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "max": 2.57,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.02946627067669174
+        },
+        "data_sent": {
+            "count": 1816780,
+            "rate": 17205.28716643086
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "max": 31.3594,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.015173684210526311,
+            "min": 0
+        },
+        "vus_max": {
+            "max": 15,
+            "value": 15,
+            "min": 15
+        },
+        "checks": {
+            "passes": 6650,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 15
+        },
+        "http_req_duration": {
+            "avg": 15.472508766917313,
+            "min": 0.5232,
+            "med": 12.39195,
+            "max": 380.378,
+            "p(90)": 23.439330000000005,
+            "p(95)": 30.766114999999978,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_reqs": {
+            "count": 6650,
+            "rate": 62.97689299572057
+        },
+        "http_req_connecting": {
+            "avg": 0.0023776691729323306,
+            "min": 0,
+            "med": 0,
+            "max": 2.1295,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "p(95)": 0.7080749999999997,
+            "avg": 0.17826822556391006,
+            "min": 0,
+            "med": 0,
+            "max": 6.3886,
+            "p(90)": 0.5953
+        },
+        "iterations": {
+            "rate": 6.297689299572057,
+            "count": 665
+        },
+        "http_req_waiting": {
+            "med": 12.2003,
+            "max": 380.378,
+            "p(90)": 23.09437000000001,
+            "p(95)": 30.39192999999998,
+            "avg": 15.26477427067671,
+            "min": 0.5232
+        },
+        "iteration_duration": {
+            "max": 1837.4639,
+            "p(90)": 1222.87556,
+            "p(95)": 1273.2659399999998,
+            "avg": 1159.7406760902254,
+            "min": 1100.7941,
+            "med": 1132.8369
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 6650,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "data_received": {
+            "count": 9026428,
+            "rate": 85482.1639533197
+        }
+    }
+}

@@ -1,7 +1,27 @@
-# Architecture
+# TimeTracker architecture
 
-TimeTracker uses a hybrid distributed architecture with seven Docker Compose services. The browser communicates with the React frontend, Go API Gateway and central Go API over HTTP. The main API owns core business behavior and primary records. It publishes persistent AMQP events through RabbitMQ to independent Reporting and Notifications consumers.
+```mermaid
+flowchart LR
+ Browser[React Web] --> Gateway[Gateway :9090]
+ Gateway --> Core[Core Service]
+ Gateway --> Time[Time Service]
+ Core --> CoreDB[(MariaDB Core)]
+ Time --> TimeDB[(MariaDB Time)]
+ Time --> Outbox[(Time DB outbox)]
+ Outbox -->|publisher confirms and retry| MQ{{RabbitMQ topic}}
+ MQ --> Reporting[Reporting Service]
+ Reporting --> ReportDB[(MariaDB Reporting)]
+ MQ --> Notifications[Notifications Service]
+ Notifications --> JSONL[(Persistent JSONL)]
+ Time -->|membership REST + service token, cached TTL| Core
+ Core -->|dashboard, reports, summaries| Time
+```
 
-Reporting owns a projection schema on the shared MariaDB server and serves workspace-scoped summaries; the main API authenticates and proxies report queries. Notifications writes consumed event records to JSON Lines storage. The system is single-host and does not claim host-level high availability.
+Core owns identity and workspace membership. Time owns the time-entry database. Entry changes and outbox events commit in the same Time DB transaction; the relay publishes persistent events and marks them sent only after broker confirmation. Reporting commits its event projection before acknowledging. Notifications persists each `event_id` before acknowledging. The membership cache has a configurable TTL; if it expires while Core is unavailable, Time returns JSON 503.
 
-See the [logical architecture diagram](architecture-final.svg) and [editable Mermaid source](architecture-final.mmd). The earlier architecture draft is retained under `reference-drafts/`.
+## Propriétés visées
+- Interface publique REST via Gateway; cookie JWT maintenu sur le même domaine.
+- Identités simples entre bases, sans clés étrangères cross-service.
+- Reporting asynchrone et notifications persistées.
+- Core's dashboard, reports, and summaries query time data through the internal Time Service API.
+- This diagram describes the code paths; live Docker/RabbitMQ behavior still requires the student's experiments. See `rapport-final.md` and `requirements-matrix.md`.

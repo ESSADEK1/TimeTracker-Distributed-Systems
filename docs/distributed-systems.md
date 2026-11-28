@@ -1,120 +1,64 @@
 # Distributed Systems Design
 
-## Project scope
+## Service boundaries
 
-TimeTracker is demonstrated as a distributed time-tracking system. The existing Go API owns user-facing business operations and the primary application database. The Reporting Service is an independently deployed Go service with a dedicated `report_events` projection table in the existing MariaDB database. RabbitMQ distributes time-entry events from the API to both the Reporting Service and Notifications Service. The gateway routes synchronous HTTP traffic.
-
-## Component architecture
+TimeTracker runs as independent Core, Time, Gateway, Reporting, Notifications, and Web processes. Core owns users, workspaces and memberships. Time owns time entries in its own MariaDB database. Reporting owns a projection database. Notifications stores its durable event journal as JSONL. The Gateway routes browser traffic to Core or Time; Core obtains time data from Time through an internal API.
 
 ```mermaid
 flowchart LR
-  Browser[React web app] -->|HTTPS or local HTTP REST| Gateway[Go API Gateway]
-  Gateway -->|REST proxy| API[Go TimeTracker API]
-  API -->|SQL| MainDB[(MariaDB timetracker)]
-  API -->|AMQP topic events| MQ[(RabbitMQ timetracker.events)]
-  MQ -->|time_entry.created / timer.stopped| Reporting[Reporting Service]
-  Reporting -->|SQL projection| ReportDB[(MariaDB report_events table)]
-  MQ -->|all events| Notify[Notifications Service]
-  Notify -->|append JSONL| NotifyStore[(Notification file)]
-  Browser -->|authenticated REST through API| Gateway
-  Gateway -->|workspace-scoped report proxy| API
-  API -->|REST summary query| Reporting
+  Web[React Web] --> Gateway[Gateway]
+  Gateway --> Core[Core Service]
+  Gateway --> Time[Time Service]
+  Core --> CoreDB[(Core MariaDB)]
+  Time --> TimeDB[(Time MariaDB)]
+  TimeDB --> Outbox[(Transactional outbox)]
+  Outbox -->|publisher confirm and retry| RabbitMQ{{RabbitMQ topic}}
+  RabbitMQ --> Reporting[Reporting Service]
+  Reporting --> ReportDB[(Reporting MariaDB)]
+  RabbitMQ --> Notifications[Notifications Service]
+  Notifications --> JSONL[(Durable JSONL)]
+  Core -->|membership and time references| Time
 ```
 
-The browser never chooses the reporting workspace ID. The API authenticates the request and derives the workspace ID from its workspace middleware before proxying the request. Members receive a user-scoped projection; workspace admins and owners can see the full team projection. RabbitMQ events are asynchronous; report projections can therefore lag behind the primary write by a few seconds.
+## Timer write and event flow
 
-## Deployment
+A timer or manual entry is written in Time DB. Its event envelope is inserted in `outbox_events` in the same SQL transaction. A background relay publishes persistent messages and marks each row sent only after publisher confirmation. Broker errors leave the row unsent for retry. A crash after publish confirmation but before marking sent can deliver the same `event_id` again.
 
-```mermaid
-flowchart TB
-  subgraph compose[Docker Compose network]
-    Web[web :80]
-    Gateway[gateway :9090]
-    API[api :8080]
-    DB[(mariadb :3306, app and report tables)]
-    MQ[(rabbitmq :5672)]
-    Report[reporting :9200]
-    Notify[notifications :9100]
-    Web --> Gateway
-    Gateway --> API
-    API --> DB
-    API --> MQ
-    API --> Report
-    Report --> DB
-    Report --> MQ
-    Notify --> MQ
-  end
-```
-
-## Timer-stop sequence
-
-```mermaid
-sequenceDiagram
-  actor User
-  participant Web as React UI
-  participant API as TimeTracker API
-  participant DB as Main MariaDB
-  participant MQ as RabbitMQ
-  participant RS as Reporting Service
-  participant RDB as Reporting DB
-  User->>Web: Stop timer
-  Web->>API: POST /api/w/{workspace}/timer/stop
-  API->>DB: Set end_at
-  DB-->>API: Updated entry
-  API-->>Web: Timer stopped
-  API->>MQ: Publish timer.stopped (async)
-  MQ-->>API: Publisher confirm
-  MQ->>RS: Deliver event
-  RS->>RDB: Insert projection (idempotent key)
-  RDB-->>RS: Commit
-  RS-->>MQ: Ack after commit
-  Web->>API: GET distributed-report
-  API->>RS: GET report summary (workspace-scoped)
-  RS-->>API: Aggregate from projection
-  API-->>Web: Report JSON
-```
+Reporting inserts the event ID and updates the projection in one transaction, then acknowledges. Notifications persists the event ID and envelope before acknowledging. Duplicate event IDs are ignored. Poison messages are rejected without requeue so the broker's configured dead-letter route can receive them. These are at-least-once delivery semantics, not a claim of end-to-end exactly-once processing.
 
 ## Event contract
 
-Routing keys are `time_entry.created` and `timer.stopped`. Both payloads contain `entryId`, `workspaceId`, `userId`, nullable `projectId`, `minutes`, `startAt`, and `endAt`. The Reporting Service acknowledges only after its database insert succeeds. The unique key `(event_type, entry_id)` prevents duplicate deliveries of the same event type from counting twice.
+The exchange is `timetracker.events`. Current routing keys are `time_entry.created`, `timer.stopped`, and `time_entry.deleted`. Each message has `event_id`, `event_type`, `occurred_at`, optional `request_id`, and a `data` object with entry, workspace, user, project/task snapshot, and timing fields. The routing key and `event_type` must match. See `docs/event-contract.md`.
 
-## Failure risks and handling
+## Authorization and cross-service reads
 
-| Failure | Current behavior | Limitation / demonstration |
+Time validates the user's JWT and calls a token-protected Core endpoint for membership and project/task references. Membership responses, including display metadata, are cached for a configurable TTL. During a Core outage, a still-valid cache entry can authorize the request; after expiry Time returns a clean JSON 503. Core's dashboards, reports, project/task summaries, and member totals read entries from Time rather than a Core time table.
+
+## Failure behavior
+
+| Failure | Code behavior | Evidence still required |
 |---|---|---|
-| RabbitMQ unavailable | API publisher retries and keeps events in a bounded in-memory buffer; Reporting Service reconnects every five seconds | API process restart or buffer overflow can lose not-yet-published events; demonstrate recovery and state this limitation |
-| Reporting Service unavailable | Main timer operations continue; the report proxy returns HTTP 503; RabbitMQ retains unacknowledged messages and redelivers | The Reports page marks the distributed projection unavailable while the main report remains available |
-| Reporting DB write fails | Consumer negatively acknowledges with requeue; delivery is retried | Persistent DB errors can cause repeated delivery; inspect logs and restore the DB |
-| Duplicate RabbitMQ delivery | Unique `(event_type, entry_id)` and `INSERT IGNORE` make the projection idempotent | A manual time-entry edit is not yet represented as an update event |
-| Main API unavailable | Gateway returns 502; UI cannot complete normal application requests | Demonstrate with `docker compose stop api`, then `docker compose start api` |
+| RabbitMQ unavailable | Time commits entries and outbox rows; the relay retries without marking them sent | F1 proves recovery and zero loss on a live broker |
+| Reporting unavailable | RabbitMQ retains queued messages; Reporting reconnects and resumes consumption | F2 proves backlog projection recovery |
+| Core unavailable | Cached membership works until expiry; after expiry Time returns JSON 503 | F3 records responses before and after TTL |
+| Time Service restart | Entries and pending events remain in MariaDB; relay resumes after restart | F4 verifies timer state and event delivery |
+| Duplicate delivery | Reporting and Notifications deduplicate by `event_id` before ACK | F5 proves duplicate is a no-op |
+| Poison payload | Consumer rejects without requeue; configured DLQ receives it | Live DLQ inspection remains a student-run check |
 
-This is a teaching prototype, not a claim of exactly-once delivery. The main API currently uses an in-memory publisher buffer rather than a transactional outbox. Main application data and the report projection share a MariaDB server; the service and table have separate ownership, while database-server isolation remains future work.
+Compose is a single-host teaching deployment, not multi-host high availability. Docker builds, RabbitMQ behavior, F1-F5 and performance measurements were not run while preparing this archive. See `docs/testing.md` for the exact student workflow.
 
-## Reproducible outage demonstration
+## Reproducible experiment commands
 
-1. Start the application and sign in. Open **Reports** and note the distributed projection total.
-2. Run `powershell -ExecutionPolicy Bypass -File .\scripts\demo-broker-outage.ps1` from the repository root.
-3. While prompted, create and stop a timer in the UI. The primary entry should save even while RabbitMQ is stopped.
-4. Allow the script to restart RabbitMQ. Wait for the API publisher and Reporting Service to reconnect; check their logs.
-5. Refresh Reports. The projection should include the stopped timer if the API stayed running and the event remained within its in-memory queue.
-6. Save terminal output and screenshots and record how long recovery took. Repeat by stopping the Reporting Service to show its report endpoint returning unavailable while the main report continues to work.
-
-## Performance experiment
-
-The existing k6 script measures public API health and plan endpoints through direct API and gateway paths. It does not measure the authenticated reporting path or asynchronous event latency. For this module, run the baseline and stress scripts with the same machine, duration, and data; record request rate, p50/p95 latency, and error rate. For the event path, record publish-to-visible-report delay for at least 20 entries and report median and p95. Do not compare results collected under different load or hardware conditions.
-
-Example k6 commands from the repository root (install k6 first):
+On Windows, follow README and run:
 
 ```powershell
-k6 run -e BASE_URL=http://localhost:8080 --summary-export=loadtest/results-api-new.json loadtest/stress.js
-k6 run -e BASE_URL=http://localhost:9090 --summary-export=loadtest/results-gateway-new.json loadtest/stress.js
+Copy-Item .env.example .env
+# Replace example secrets
+$env:TEST_PASSWORD = 'Choose-A-Temporary-Run-Password'
+.\scripts\run-all.ps1
+npm --prefix docs install
+python -m pip install -r docs/requirements.txt
+python scripts/generate-results.py
 ```
 
-For the event-latency experiment, create and stop at least 20 timers, record each stop time and the first time the corresponding total appears in the distributed projection, then calculate the median and p95 delay. Keep raw output and add a results table or chart with a short interpretation to the report.
-
-## Report and presentation checklist
-
-- Explain why reporting is separated: independent scaling, asynchronous projections, and isolation from primary writes.
-- Include the three diagrams above and a technology-choice justification (REST for request/response, AMQP for decoupled event delivery).
-- Include test commands and actual results, outage steps, measured tables/graphs, limitations, references, and member contribution details.
-- Keep the final report within the teacher's 20-page maximum. Add the final report and presentation PDFs to the repository when prepared.
+Only files under `artifacts/experiments/` feed the new report. Archived `evidence/` data was measured before the service split and is excluded.

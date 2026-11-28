@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant Browser
+ participant Gateway
+ participant Time
+ participant TimeDB
+ participant OutboxRelay
+ participant RabbitMQ
+ participant Reporting
+ Browser->>Gateway: POST /api/w/{id}/timer/stop
+ Gateway->>Time: proxy REST + request ID
+ Time->>TimeDB: update entry + insert outbox (cible)
+ TimeDB-->>Time: commit (actuellement mise à jour entrée seulement)
+ OutboxRelay->>RabbitMQ: publish persistent + confirm (non implémenté)
+ RabbitMQ->>Reporting: delivery
+ Reporting->>Reporting: deduplicate event_id (non implémenté)

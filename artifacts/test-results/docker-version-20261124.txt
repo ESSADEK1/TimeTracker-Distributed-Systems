@@ -1,0 +1,10 @@
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+permission denied while trying to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine
+DOCKER_VERSION_EXIT=1

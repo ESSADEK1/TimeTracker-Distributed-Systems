@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant Time
+ participant TimeDB
+ participant RabbitMQ
+ participant Relay
+ participant Reporting
+ Time->>TimeDB: timer et outbox (cible)
+ Relay->>RabbitMQ: publier, confirmer, marquer envoyé (non implémenté)
+ RabbitMQ--xRelay: broker indisponible
+ Note over TimeDB,Relay: écriture timer durable et retry de l'événement requis; comportement non livré/testé
+ RabbitMQ-->>Relay: reprise (cible)
+ Relay->>RabbitMQ: rediffuser outbox en attente (cible)
+ RabbitMQ->>Reporting: redelivery (cible)

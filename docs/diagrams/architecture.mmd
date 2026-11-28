@@ -1,0 +1,15 @@
+# Figure 1 - service and event flow
+flowchart LR
+  WEB[React Web] --> GW[Gateway]
+  GW --> CORE[Core Service]
+  GW --> TIME[Time Service]
+  CORE --> CDB[(Core MariaDB)]
+  TIME --> TDB[(Time MariaDB)]
+  TDB --> OUTBOX[(Transactional outbox)]
+  OUTBOX -->|confirm and retry| MQ{{RabbitMQ topic}}
+  MQ --> REPORT[Reporting Service]
+  REPORT --> RDB[(Reporting MariaDB)]
+  MQ --> NOTIFY[Notifications Service]
+  NOTIFY --> JSONL[(JSONL volume)]
+  TIME -->|membership REST and TTL cache| CORE
+  CORE -->|dashboard and report reads| TIME

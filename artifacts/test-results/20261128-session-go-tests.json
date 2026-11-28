@@ -1,0 +1,32 @@
+[
+  {
+    "module": "core-service",
+    "status": "PASS",
+    "exitCode": 0,
+    "output": "?   \ttimetracker/cmd/server\t[no test files]\nok  \ttimetracker/internal/api\t1.340s\nok  \ttimetracker/internal/auth\t3.776s\n?   \ttimetracker/internal/config\t[no test files]\n?   \ttimetracker/internal/db\t[no test files]\n?   \ttimetracker/internal/httpx\t[no test files]\nok  \ttimetracker/internal/plans\t0.878s\n?   \ttimetracker/internal/seed\t[no test files]"
+  },
+  {
+    "module": "time-service",
+    "status": "PASS",
+    "exitCode": 0,
+    "output": "ok  \ttimetracker-time/cmd/server\t2.771s"
+  },
+  {
+    "module": "gateway",
+    "status": "PASS",
+    "exitCode": 0,
+    "output": "ok  \tgateway\t2.872s"
+  },
+  {
+    "module": "reporting",
+    "status": "PASS",
+    "exitCode": 0,
+    "output": "ok  \ttimetracker-reporting\t3.243s"
+  },
+  {
+    "module": "notifications",
+    "status": "PASS",
+    "exitCode": 0,
+    "output": "ok  \tnotifications\t2.179s"
+  }
+]

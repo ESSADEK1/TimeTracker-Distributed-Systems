@@ -1,13 +1,10 @@
-# Deployment
+# Déploiement
 
-The Docker Compose deployment has seven services: `web`, `gateway`, `api`, `mariadb`, `rabbitmq`, `notifications`, and `reporting`.
+1. Installer Docker Desktop avec moteur Linux et Docker Compose v2.
+2. Copier `.env.example` en `.env`, puis remplacer les secrets d'exemple.
+3. Démarrer depuis la racine : `docker compose up -d --build`.
+4. Vérifier `docker compose ps` et `http://localhost:9090/gateway/health`.
+5. Interface : `http://localhost:5173`.
+6. Arrêt : `docker compose down` (conserve les volumes). Pour effacer les données, utiliser explicitement `docker compose down -v`.
 
-Before startup, copy `backend/.env.example` to `backend/.env` and set a random development JWT secret of at least 32 characters. From the project root run:
-
-```powershell
-docker compose up -d --build
-docker compose ps
-docker compose logs --tail 100
-```
-
-Use `docker compose down` to stop services. Avoid `docker compose down -v` if you need to retain data. The [deployment diagram](deployment-final.svg) shows the single-host deployment and named volumes. For the delivery verification status, see [evidence](evidence/final-verification-2026-11-23.md).
+Le moteur Docker n'était pas accessible dans l'environnement ayant produit cette archive; le démarrage propre reste à valider. Les ports locaux ouverts par Compose sont 5173 (web) et 9090 (gateway).

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "name": "timetracker-presentation-source",
+  "version": "1.0.0",
+  "description": "PptxGenJS dependency for the raw-data-driven defense deck",
+  "scripts": { "build:presentation": "node generate_presentation.cjs" },
+  "devDependencies": { "pptxgenjs": "4.0.1" }
+}

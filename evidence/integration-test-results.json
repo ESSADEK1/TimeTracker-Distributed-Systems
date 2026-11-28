@@ -1,0 +1,14 @@
+[
+  {
+    "test": "reporting RabbitMQ/MariaDB",
+    "exitCode": 1,
+    "passed": false,
+    "finishedAt": "2026-11-23T17:16:32.1667654Z"
+  },
+  {
+    "test": "backend RabbitMQ publisher",
+    "exitCode": 1,
+    "passed": false,
+    "finishedAt": "2026-11-23T17:16:32.1852655Z"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Architecture",
+    "bullets": [
+      "Core: identity and membership",
+      "Time: time entries and transactional outbox",
+      "RabbitMQ: confirmed asynchronous delivery",
+      "Reporting and Notifications: idempotent consumers"
+    ]
+  },
+  {
+    "title": "Authorization and reads",
+    "bullets": [
+      "Membership cache uses a configurable TTL",
+      "Expired cache plus Core outage returns JSON 503",
+      "Core views and reports read through Time Service",
+      "Gateway routes time requests to the owning service"
+    ]
+  },
+  {
+    "title": "Reliability",
+    "bullets": [
+      "Time entry and outbox row share one transaction",
+      "Relay retries and marks sent only after publisher confirm",
+      "Consumers commit before ACK",
+      "Poison messages are rejected to the configured DLQ"
+    ]
+  },
+  {
+    "title": "Unit tests",
+    "bullets": [
+      "Per-module Go test results are in artifacts/test-results",
+      "Time Service covers cache, outbox relay and idempotency",
+      "Tests use local fakes; no service containers are required"
+    ]
+  },
+  {
+    "title": "Load results",
+    "bullets": [
+      "NOT EXECUTED - current k6 raw files absent",
+      "Latency by load and throughput charts are regenerated from k6 JSON",
+      "Missing levels are shown as NOT EXECUTED"
+    ]
+  },
+  {
+    "title": "Event latency",
+    "bullets": [
+      "NOT EXECUTED - no current series with at least 50 raw samples",
+      "Measured from timer stop to visible Reporting projection",
+      "Only current raw event-latency files are included"
+    ]
+  },
+  {
+    "title": "Failure experiments",
+    "bullets": [
+      "NOT EXECUTED - F1-F5 raw results absent",
+      "F1 RabbitMQ; F2 Reporting; F3 Core and cache TTL",
+      "F4 Time restart; F5 duplicate delivery",
+      "Recovery and event-loss fields come from raw JSON"
+    ]
+  },
+  {
+    "title": "Replica comparison",
+    "bullets": [
+      "NOT EXECUTED - replica comparison files absent",
+      "One versus two Time Service replicas",
+      "Same configured VUs and duration are recorded by the runner"
+    ]
+  },
+  {
+    "title": "Historical evidence",
+    "bullets": [
+      "Archived evidence was measured before the service split",
+      "Historical values are not current-architecture results",
+      "See evidence/README.md for provenance"
+    ]
+  }
+]

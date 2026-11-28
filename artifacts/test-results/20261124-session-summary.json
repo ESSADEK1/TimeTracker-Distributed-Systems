@@ -1,0 +1,16 @@
+{
+  "timestampUtc": "2026-11-24T09:55:29Z",
+  "environment": {"os":"Windows x64","go":"1.27.4","dockerCli":"29.9.3","dockerContext":"desktop-linux","dockerApi":"permission denied on dockerDesktopLinuxEngine"},
+  "checks": [
+    {"name":"core-service go test ./...","status":"PASS","details":{"apiSeconds":1.148,"authSeconds":4.091,"plansSeconds":1.505,"otherPackages":"compiled"}},
+    {"name":"time-service go test ./...","status":"PASS","details":"compiled; no package test files"},
+    {"name":"gateway go test ./...","status":"PASS","seconds":2.493},
+    {"name":"reporting go test ./...","status":"PASS","seconds":3.404},
+    {"name":"notifications go test ./...","status":"PASS","seconds":2.697},
+    {"name":"docker compose config --quiet","status":"PASS","details":"default substitutions; no containers launched"},
+    {"name":"rabbitmq/definitions.json parse","status":"PASS"},
+    {"name":"frontend npm build","status":"NOT EXECUTED","reason":"frontend/node_modules absent; no build dependencies installed"},
+    {"name":"docker compose up, authenticated integration, RabbitMQ, F1-F5, k6","status":"NOT EXECUTED","reason":"Docker API named pipe permission denied; outbox relay, TTL cache, and event_id deduplication incomplete"}
+  ],
+  "command":"scripts/run-all-tests.ps1 -SkipDocker; docker compose config --quiet; python -m json.tool rabbitmq/definitions.json"
+}

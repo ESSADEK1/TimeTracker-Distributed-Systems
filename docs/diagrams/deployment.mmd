@@ -1,0 +1,13 @@
+# Figure 2 - deployment
+flowchart TB
+ subgraph HOST[Docker Compose / single host]
+ WEB[web:80] --> GW[gateway:9090]
+ GW --> CORE[core-service:8080]
+ GW --> TIME[time-service:8081]
+ CORE --> CDB[(core-db volume)]
+ TIME --> TDB[(time-db volume)]
+ TDB --> MQ{{rabbitmq:5672}}
+ MQ --> REP[reporting]
+ REP --> RDB[(report-db volume)]
+ MQ --> NOTIF[notifications]
+ end
