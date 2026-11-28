@@ -1,5 +1,7 @@
 {
   "vhosts": [{"name": "/"}],
+  "users": [{"name": "timetracker_dev", "password": "change-me-rabbit-password", "tags": ["administrator"]}],
+  "permissions": [{"user": "timetracker_dev", "vhost": "/", "configure": ".*", "write": ".*", "read": ".*"}],
   "exchanges": [
     {"name":"timetracker.events","vhost":"/","type":"topic","durable":true,"auto_delete":false,"internal":false,"arguments":{}},
     {"name":"timetracker.events.dlx","vhost":"/","type":"direct","durable":true,"auto_delete":false,"internal":false,"arguments":{}}
