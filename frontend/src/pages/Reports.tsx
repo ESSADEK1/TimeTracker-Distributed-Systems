@@ -249,12 +249,10 @@ export function Reports() {
             <CardHeader title="Distributed report projection" subtitle="Built asynchronously by the Reporting Service from RabbitMQ events." />
             {distributed.isError ? (
               <p className="px-4 pb-2 text-sm text-warning">Reporting service is unavailable. The main time report is still available above.</p>
-            ) : !distributed.data ? (
-              <p className="px-4 pb-2 text-sm text-muted">Waiting for the reporting service…</p>
-            ) : (
+            ) : !distributed.data ? <p className="px-4 pb-2 text-sm text-muted">Waiting for the reporting service…</p> : (
               <div className="px-4 pb-2">
                 <p className="text-sm"><strong>{dur(distributed.data.totalMinutes * 60)}</strong> across {distributed.data.entryCount} processed entries</p>
-                <p className="mt-1 text-xs text-muted">Events may take a few seconds to appear. Project IDs are shown because this service owns a separate reporting table.</p>
+                <p className="mt-1 text-xs text-muted">Events may take a few seconds to appear. Project IDs are shown because this service owns a separate reporting database.</p>
                 {distributed.data.byProject.length > 0 && <ul className="mt-2 flex flex-wrap gap-2 text-xs">{distributed.data.byProject.map((item) => <li key={item.projectId} className="rounded-full border border-line px-2 py-1">{item.projectId ? `Project ${item.projectId}` : 'No project'}: {dur(item.minutes * 60)}</li>)}</ul>}
               </div>
             )}
