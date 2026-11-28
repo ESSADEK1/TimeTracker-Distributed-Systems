@@ -1,16 +1,23 @@
-# Secrets & local config
+# Secret files
 .env
 *.local
+*.pem
+*.key
 
-# Build output
-backend/bin/
-frontend/dist/
-frontend/node_modules/
+# Dependencies and build output
 node_modules/
+frontend/node_modules/
+frontend/dist/
+**/bin/
+coverage/
 
-# OS / editor
+# Runtime data and caches
+uploads/
+*.db
+*.sqlite
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-uploads/
