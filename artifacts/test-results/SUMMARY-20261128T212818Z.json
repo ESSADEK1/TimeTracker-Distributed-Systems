@@ -1,0 +1,79 @@
+{
+  "runId": "20261128T212818Z",
+  "startedAt": "2026-11-28T21:28:18.0590987Z",
+  "completedAt": "2026-11-28T21:33:05.9971391Z",
+  "skipLoad": false,
+  "loadOnly": true,
+  "overall": "FAIL",
+  "passed": 9,
+  "failed": 2,
+  "skipped": 0,
+  "steps": [
+    {
+      "step": "Prerequisites: .env, Docker engine, k6",
+      "status": "PASS",
+      "seconds": 0,
+      "detail": ""
+    },
+    {
+      "step": "Docker Compose: validate, start, wait for health",
+      "status": "PASS",
+      "seconds": 11,
+      "detail": ""
+    },
+    {
+      "step": "All 10 services healthy",
+      "status": "PASS",
+      "seconds": 8,
+      "detail": ""
+    },
+    {
+      "step": "RabbitMQ: user, queues, consumers, dead-letter empty",
+      "status": "PASS",
+      "seconds": 7,
+      "detail": ""
+    },
+    {
+      "step": "Load setup: raise rate limits in .env (restored at the end)",
+      "status": "PASS",
+      "seconds": 13,
+      "detail": ""
+    },
+    {
+      "step": "k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s",
+      "status": "FAIL",
+      "seconds": 72,
+      "detail": "run-performance.ps1 failed (exit code 1). See the console output above."
+    },
+    {
+      "step": "Event latency: at least 50 stop-to-projection samples",
+      "status": "PASS",
+      "seconds": 70,
+      "detail": ""
+    },
+    {
+      "step": "Replica comparison: 1 vs 2 Time Service replicas",
+      "status": "FAIL",
+      "seconds": 93,
+      "detail": "compare-replicas.ps1 failed (exit code 1). See the console output above."
+    },
+    {
+      "step": "Restore .env and normal configuration (1 Time Service replica)",
+      "status": "PASS",
+      "seconds": 10,
+      "detail": ""
+    },
+    {
+      "step": "Host details (for the report)",
+      "status": "PASS",
+      "seconds": 3,
+      "detail": ""
+    },
+    {
+      "step": "Final state: all services up",
+      "status": "PASS",
+      "seconds": 1,
+      "detail": ""
+    }
+  ]
+}

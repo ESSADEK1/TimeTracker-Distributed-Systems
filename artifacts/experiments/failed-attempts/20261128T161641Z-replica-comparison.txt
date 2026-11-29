@@ -1,0 +1,26 @@
+**********************
+PowerShell transcript start
+Start time: 20261128161641
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: C:\Users\ESSADEK\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.exe -NoProfile -Command & 'C:\Users\ESSADEK\Desktop\TT-final\scripts\compare-replicas.ps1' -VUs 50 -DurationSeconds 60; exit $LASTEXITCODE
+Process ID: 10832
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Starting 1 time-service replica(s), VUs=50, duration=60s
+
+
+**********************
+PowerShell transcript end
+End time: 20261128161812
+**********************

@@ -1,0 +1,51 @@
+**********************
+PowerShell transcript start
+Start time: 20261128161155
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: C:\Users\ESSADEK\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.exe -NoProfile -Command & 'C:\Users\ESSADEK\Desktop\TT-final\scripts\run-failure-experiments.ps1' -BaseUrl 'http://127.0.0.1:9090' -NotificationsUrl 'http://127.0.0.1:9100' -RabbitManagementUrl 'http://127.0.0.1:15672' -ProjectionTimeoutSeconds 180; exit $LASTEXITCODE
+Process ID: 12344
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+ Container tt-final-reporting-1 Stopping
+ Container tt-final-reporting-1 Stopped
+ Container tt-final-rabbitmq-1 Waiting
+ Container tt-final-report-db-1 Waiting
+ Container tt-final-report-db-1 Healthy
+ Container tt-final-rabbitmq-1 Healthy
+ Container tt-final-reporting-1 Starting
+ Container tt-final-reporting-1 Started
+ Container tt-final-core-service-1 Stopping
+ Container tt-final-core-service-1 Stopped
+ Container tt-final-rabbitmq-1 Waiting
+ Container tt-final-rabbitmq-1 Healthy
+ Container tt-final-core-db-1 Healthy
+ Container tt-final-core-service-1 Starting
+ Container tt-final-core-service-1 Started
+PS>TerminatingError(Invoke-RestMethod): "
+{
+  "gateway": "up",
+  "upstream": "down"
+}"
+
+
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261128161413
+**********************

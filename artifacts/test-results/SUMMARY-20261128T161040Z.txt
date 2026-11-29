@@ -1,0 +1,21 @@
+TimeTracker test-everything summary
+Run: 20261128T161040Z   Branch: distributed-final   Commit: 52b7533 Add F1-F5 failure experiment evidence (all passed) and fix experiment script
+Options: SkipLoad=False LoadOnly=False
+
+PASS      0s  Prerequisites: .env, Docker engine, k6  
+PASS     39s  Go unit tests (5 services)  
+PASS     11s  Docker Compose: validate, start, wait for health  
+PASS      9s  All 10 services healthy  
+PASS     10s  RabbitMQ: user, queues, consumers, dead-letter empty  
+PASS      4s  E2E: account -> timer -> Reporting + Notifications  
+PASS    140s  Failures F1-F5 (RabbitMQ, Reporting, Core, Time Service, duplicate event)  
+PASS      9s  Load setup: raise rate limits in .env (restored at the end)  
+FAIL     69s  k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s  run-performance.ps1 failed (exit code 1). See the console output above.
+PASS     69s  Event latency: at least 50 stop-to-projection samples  
+FAIL     93s  Replica comparison: 1 vs 2 Time Service replicas  compare-replicas.ps1 failed (exit code 1). See the console output above.
+PASS     10s  Restore .env and normal configuration (1 Time Service replica)  
+PASS      3s  Host details (for the report)  
+PASS      1s  Final state: all services up  
+
+OVERALL: FAIL  (PASS=12 FAIL=2 SKIP=0)
+Raw experiment files: artifacts\experiments\   Transcript: C:\Users\ESSADEK\Desktop\TT-final\artifacts\test-results\20261128T161040Z-test-everything.txt

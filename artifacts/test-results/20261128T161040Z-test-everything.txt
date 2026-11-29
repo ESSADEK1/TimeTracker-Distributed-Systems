@@ -1,0 +1,1230 @@
+**********************
+PowerShell transcript start
+Start time: 20261128161040
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: pwsh -File scripts\test-everything.ps1
+Process ID: 2732
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+=== TimeTracker test-everything - run 20261128T161040Z ===
+Branch: distributed-final   Commit: 52b7533 Add F1-F5 failure experiment evidence (all passed) and fix experiment script
+
+=== Prerequisites: .env, Docker engine, k6 ===
+29.9.3
+k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+PowerShell 7.7.0
+[PASS] Prerequisites: .env, Docker engine, k6 (0s)
+
+=== Go unit tests (5 services) ===
+?   	timetracker/cmd/server	[no test files]
+ok  	timetracker/internal/api	1.116s
+ok  	timetracker/internal/auth	4.005s
+?   	timetracker/internal/config	[no test files]
+?   	timetracker/internal/db	[no test files]
+?   	timetracker/internal/httpx	[no test files]
+ok  	timetracker/internal/plans	0.756s
+?   	timetracker/internal/seed	[no test files]
+ok  	timetracker-time/cmd/server	2.271s
+ok  	gateway	1.808s
+ok  	timetracker-reporting	3.118s
+ok  	notifications	2.701s
+[PASS] Go unit tests (5 services) (39s)
+
+=== Docker Compose: validate, start, wait for health ===
+ Image tt-final-notifications Building 
+ Image tt-final-time-service Building 
+ Image tt-final-web Building 
+ Image tt-final-reporting Building 
+ Image tt-final-core-service Building 
+ Image tt-final-gateway Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.96kB done
+#1 DONE 0.0s
+
+#2 [core-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 545B 0.0s done
+#2 DONE 0.1s
+
+#3 [notifications internal] load build definition from Dockerfile
+#3 transferring dockerfile: 412B 0.0s done
+#3 DONE 0.1s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 288B 0.0s done
+#4 DONE 0.1s
+
+#5 [time-service internal] load build definition from Dockerfile
+#5 transferring dockerfile: 413B 0.1s done
+#5 DONE 0.2s
+
+#6 [reporting internal] load build definition from Dockerfile
+#6 transferring dockerfile: 388B 0.0s done
+#6 DONE 0.2s
+
+#7 [gateway internal] load build definition from Dockerfile
+#7 transferring dockerfile: 313B 0.0s done
+#7 DONE 0.2s
+
+#8 [gateway internal] load metadata for docker.io/library/golang:1.27-alpine
+#8 DONE 0.3s
+
+#9 [gateway internal] load metadata for docker.io/library/alpine:3.20
+#9 DONE 0.3s
+
+#10 [notifications internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.1s
+
+#11 [gateway internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.1s
+
+#12 [core-service internal] load .dockerignore
+#12 transferring context: 74B 0.0s done
+#12 DONE 0.2s
+
+#13 [notifications internal] load build context
+#13 DONE 0.0s
+
+#14 [reporting internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.1s
+
+#15 [time-service internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.1s
+
+#16 [gateway internal] load build context
+#16 DONE 0.0s
+
+#17 [time-service internal] load build context
+#17 transferring context: 627B 0.0s done
+#17 DONE 0.1s
+
+#18 [reporting internal] load build context
+#18 transferring context: 338B 0.0s done
+#18 DONE 0.1s
+
+#19 [reporting stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#19 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.2s done
+#19 DONE 0.2s
+
+#20 [notifications build 1/6] FROM docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#20 resolve docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.2s done
+#20 DONE 0.2s
+
+#21 [core-service internal] load build context
+#21 transferring context: 2.04kB 0.0s done
+#21 DONE 0.1s
+
+#22 [web internal] load metadata for docker.io/library/nginx:1.27-alpine
+#22 ...
+
+#16 [gateway internal] load build context
+#16 transferring context: 116B 0.0s done
+#16 DONE 0.0s
+
+#13 [notifications internal] load build context
+#13 transferring context: 142B 0.0s done
+#13 DONE 0.1s
+
+#23 [reporting build 3/6] COPY go.mod ./
+#23 CACHED
+
+#24 [reporting stage-1 3/4] COPY --from=build /out/reporting /app/reporting
+#24 CACHED
+
+#25 [reporting build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reporting .
+#25 CACHED
+
+#26 [reporting build 5/6] COPY . .
+#26 CACHED
+
+#27 [reporting build 4/6] RUN go mod download
+#27 CACHED
+
+#28 [reporting stage-1 4/4] COPY migrations /app/migrations
+#28 CACHED
+
+#29 [core-service build 5/6] COPY . .
+#29 CACHED
+
+#30 [core-service build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#30 CACHED
+
+#31 [core-service stage-1 3/5] WORKDIR /app
+#31 CACHED
+
+#32 [core-service build 3/6] COPY go.mod go.sum ./
+#32 CACHED
+
+#33 [core-service build 4/6] RUN go mod download
+#33 CACHED
+
+#34 [core-service stage-1 2/5] RUN adduser -D -H app && mkdir -p /app/uploads && chown app /app/uploads
+#34 CACHED
+
+#35 [core-service stage-1 4/5] COPY --from=build /out/server /app/server
+#35 CACHED
+
+#36 [time-service build 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/time-service ./cmd/server
+#36 CACHED
+
+#37 [time-service stage-1 3/5] WORKDIR /app
+#37 CACHED
+
+#38 [time-service build 3/6] COPY go.mod go.sum ./
+#38 CACHED
+
+#39 [time-service build 4/6] RUN go mod download
+#39 CACHED
+
+#40 [time-service build 5/6] COPY . .
+#40 CACHED
+
+#41 [time-service stage-1 4/5] COPY --from=build /out/time-service /app/time-service
+#41 CACHED
+
+#42 [core-service stage-1 5/5] COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+#42 CACHED
+
+#43 [time-service stage-1 5/5] COPY migrations /app/migrations
+#43 CACHED
+
+#44 [gateway stage-1 2/3] RUN adduser -D -H app
+#44 CACHED
+
+#45 [gateway build 3/5] COPY go.mod ./
+#45 CACHED
+
+#46 [gateway build 4/5] COPY . .
+#46 CACHED
+
+#47 [gateway build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gateway .
+#47 CACHED
+
+#48 [gateway stage-1 3/3] COPY --from=build /out/gateway /app/gateway
+#48 CACHED
+
+#49 [notifications build 2/6] WORKDIR /src
+#49 CACHED
+
+#50 [notifications build 5/6] COPY . .
+#50 CACHED
+
+#51 [notifications stage-1 2/3] RUN adduser -D -H app && mkdir /data && chown app /data
+#51 CACHED
+
+#52 [notifications build 4/6] RUN go mod download
+#52 CACHED
+
+#53 [notifications build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/notifications .
+#53 CACHED
+
+#54 [notifications build 3/6] COPY go.mod go.sum ./
+#54 CACHED
+
+#55 [notifications stage-1 3/3] COPY --from=build /out/notifications /app/notifications
+#55 CACHED
+
+#56 [gateway] exporting to image
+#56 exporting layers done
+#56 exporting manifest sha256:1659e7b16c10b4df0cf2c8e9790ba2c9cd862bd108220a5da95334dd489ac19a 0.0s done
+#56 exporting config sha256:9184f935578b29ceffebf30682715ae9af3af6fecc46211af15a1a7f4be89a87
+#56 exporting config sha256:9184f935578b29ceffebf30682715ae9af3af6fecc46211af15a1a7f4be89a87 0.0s done
+#56 ...
+
+#57 [auth] library/node:pull token for registry-1.docker.io
+#57 DONE 0.0s
+
+#58 [auth] library/nginx:pull token for registry-1.docker.io
+#58 DONE 0.0s
+
+#56 [gateway] exporting to image
+#56 exporting attestation manifest sha256:c4d0e72f4733f9299d8f5c30d5174ff7219caf79781b3da62b4ba64ac634e552
+#56 exporting attestation manifest sha256:c4d0e72f4733f9299d8f5c30d5174ff7219caf79781b3da62b4ba64ac634e552 0.2s done
+#56 exporting manifest list sha256:408bac967d4767d757a4549f2eafb36e8848fa64fac36bc086c61d0b7e5b664f
+#56 exporting manifest list sha256:408bac967d4767d757a4549f2eafb36e8848fa64fac36bc086c61d0b7e5b664f 0.2s done
+#56 naming to docker.io/library/tt-final-gateway:latest 0.0s done
+#56 unpacking to docker.io/library/tt-final-gateway:latest
+#56 ...
+
+#59 [time-service] exporting to image
+#59 exporting layers done
+#59 exporting manifest sha256:589939251911aa51d62c0ef992d974ce5289c49a8909dd1ea6c2c3379da455e1 0.0s done
+#59 exporting config sha256:5d88b83afefa4d4d610123fa740eb49c2bb143020469f73b2d64d70c5ef7926f 0.0s done
+#59 exporting attestation manifest sha256:c9e4b516d24352f15c564fa7aa8c463d488a584372334848050d46c785ff96a2 0.2s done
+#59 exporting manifest list sha256:ff08cb52d762114694f3452ff3ce2b35b0b85de06c77c7ece2d97bcff6e2c34b 0.1s done
+#59 naming to docker.io/library/tt-final-time-service:latest 0.1s done
+#59 unpacking to docker.io/library/tt-final-time-service:latest 0.1s done
+#59 DONE 0.9s
+
+#56 [gateway] exporting to image
+#56 unpacking to docker.io/library/tt-final-gateway:latest 0.1s done
+#56 DONE 0.9s
+
+#60 [reporting] exporting to image
+#60 exporting layers 0.0s done
+#60 exporting manifest sha256:e0fe4779b9f08ef69c9a97f7f47c01f626dd22721e1082e824d24052d049dae2 0.0s done
+#60 exporting config sha256:59df7fb44c97f5985bedcf35fdf82262c1443e8a4093a9c766a879621a1beb2e 0.0s done
+#60 exporting attestation manifest sha256:b927ec770d7001c7783de09cfdc9e17b954315bcf20acf503c57535e1a96987e 0.2s done
+#60 exporting manifest list sha256:518dfe38296f2dc2eb42e116e2feb451a7fe1f29ff354f39f260966d2466fe02 0.1s done
+#60 naming to docker.io/library/tt-final-reporting:latest 0.1s done
+#60 unpacking to docker.io/library/tt-final-reporting:latest 0.1s done
+#60 DONE 0.9s
+
+#61 [notifications] exporting to image
+#61 exporting layers done
+#61 exporting manifest sha256:63166e313211347d35e42bc3bb6e0399d17ae2896d88acec1485def8e1071f4f 0.0s done
+#61 exporting config sha256:ebdecbc09892192fb7cad00b64db88b3567227b3ac5435d9db3362c5a0e6a864 0.0s done
+#61 exporting attestation manifest sha256:73056b4fa023814da1c2946fc75539ca647865ddb641a97ac6211a36a4b7d265 0.2s done
+#61 exporting manifest list sha256:4dbd96457ae4b1ebb29e7a15939e9dca40a982e78525e431c3f4479e1a1d9c85 0.2s done
+#61 naming to docker.io/library/tt-final-notifications:latest 0.0s done
+#61 unpacking to docker.io/library/tt-final-notifications:latest 0.1s done
+#61 DONE 0.9s
+
+#62 [core-service] exporting to image
+#62 exporting layers done
+#62 exporting manifest sha256:6c7c462de7414b4f7839eaf8a3b1bfa81d48de67c81f111929294ac4cd8184ad 0.0s done
+#62 exporting config sha256:cd52b1cb2d0e798d040573116669685a342498760051272166e8d83b3dee9491 0.0s done
+#62 exporting attestation manifest sha256:24ad1f56b159cf36e4a07798087d8bac74951129c5c1f5956b12315a0975141a 0.2s done
+#62 exporting manifest list sha256:3403a2350f7874a187c52cc09e91b651c945e6e35c6c261581404d988dd95dcc 0.2s done
+#62 naming to docker.io/library/tt-final-core-service:latest 0.0s done
+#62 unpacking to docker.io/library/tt-final-core-service:latest 0.1s done
+#62 DONE 0.9s
+
+#63 [web internal] load metadata for docker.io/library/node:22-alpine
+#63 ...
+
+#64 [core-service] resolving provenance for metadata file
+#64 DONE 0.1s
+
+#65 [reporting] resolving provenance for metadata file
+#65 DONE 0.4s
+
+#66 [gateway] resolving provenance for metadata file
+#66 DONE 0.3s
+
+#67 [time-service] resolving provenance for metadata file
+#67 DONE 0.4s
+
+#68 [notifications] resolving provenance for metadata file
+#68 DONE 0.0s
+
+#63 [web internal] load metadata for docker.io/library/node:22-alpine
+#63 ...
+
+#22 [web internal] load metadata for docker.io/library/nginx:1.27-alpine
+#22 DONE 3.2s
+
+#63 [web internal] load metadata for docker.io/library/node:22-alpine
+#63 DONE 3.3s
+
+#69 [web internal] load .dockerignore
+#69 transferring context: 58B 0.0s done
+#69 DONE 0.0s
+
+#70 [web stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#70 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.1s done
+#70 DONE 0.1s
+
+#71 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#71 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#71 DONE 0.1s
+
+#72 [web internal] load build context
+#72 transferring context: 2.85kB 0.0s done
+#72 DONE 0.0s
+
+#73 [web build 2/6] WORKDIR /app
+#73 CACHED
+
+#74 [web build 3/6] COPY package.json package-lock.json ./
+#74 CACHED
+
+#75 [web build 6/6] RUN npm run build
+#75 CACHED
+
+#76 [web build 5/6] COPY . .
+#76 CACHED
+
+#77 [web build 4/6] RUN npm ci
+#77 CACHED
+
+#78 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#78 CACHED
+
+#79 [web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#79 CACHED
+
+#80 [web] exporting to image
+#80 exporting layers 0.0s done
+#80 exporting manifest sha256:8fb4b8561e140fd0532af4a84100ce9bf6f9c88a918428d83997bae4bb729d32 done
+#80 exporting config sha256:884102e35512aad128d8ebaf1bac98d3f75026dcc80fe5fef47d28be054a1f1e done
+#80 exporting attestation manifest sha256:4ff7e5176cb769ce892b760407d5883a346586ae5760441c5ffa504629c76c4e
+#80 exporting attestation manifest sha256:4ff7e5176cb769ce892b760407d5883a346586ae5760441c5ffa504629c76c4e 0.1s done
+#80 exporting manifest list sha256:c7328766f5ed368b1f0e67d5a96f65c70ec24e54583f92dcb95f864c9f2450f8 0.0s done
+#80 naming to docker.io/library/tt-final-web:latest done
+#80 unpacking to docker.io/library/tt-final-web:latest 0.0s done
+#80 DONE 0.3s
+
+#81 [web] resolving provenance for metadata file
+#81 DONE 0.0s
+ Image tt-final-core-service Built 
+ Image tt-final-time-service Built 
+ Image tt-final-gateway Built 
+ Image tt-final-notifications Built 
+ Image tt-final-web Built 
+ Image tt-final-reporting Built 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-web-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-core-service-1 Running 
+ Container tt-final-reporting-1 Running 
+ Container tt-final-notifications-1 Running 
+ Container tt-final-report-db-1 Running 
+ Container tt-final-gateway-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-report-db-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-report-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Waiting 
+ Container tt-final-gateway-1 Healthy 
+[PASS] Docker Compose: validate, start, wait for health (11s)
+
+=== All 10 services healthy ===
+  core-db         healthy
+  time-db         healthy
+  report-db       healthy
+  rabbitmq        healthy
+  core-service    healthy
+  time-service    healthy
+  reporting       healthy
+  notifications   healthy
+  gateway         healthy
+  web             running
+[PASS] All 10 services healthy (9s)
+
+=== RabbitMQ: user, queues, consumers, dead-letter empty ===
+  reporting      consumers=1 messages=0
+  notifications  consumers=1 messages=0
+  dead-letter    consumers=0 messages=0
+[PASS] RabbitMQ: user, queues, consumers, dead-letter empty (10s)
+
+=== E2E: account -> timer -> Reporting + Notifications ===
+PASS: timer 11 reached Reporting and Notifications Services.
+Evidence: C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\20261128T161040Z-e2e.json
+[PASS] E2E: account -> timer -> Reporting + Notifications (4s)
+
+=== Failures F1-F5 (RabbitMQ, Reporting, Core, Time Service, duplicate event) ===
+ Container tt-final-rabbitmq-1 Stopping 
+ Container tt-final-rabbitmq-1 Stopped 
+ Container tt-final-rabbitmq-1 Starting 
+ Container tt-final-rabbitmq-1 Started 
+ Container tt-final-reporting-1 Stopping 
+ Container tt-final-reporting-1 Stopped 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-report-db-1 Waiting 
+ Container tt-final-report-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-reporting-1 Starting 
+ Container tt-final-reporting-1 Started 
+ Container tt-final-core-service-1 Stopping 
+ Container tt-final-core-service-1 Stopped 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-core-service-1 Starting 
+ Container tt-final-core-service-1 Started 
+ Container tt-final-time-service-1 Killing 
+ Container tt-final-time-service-1 Killed 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Starting 
+ Container tt-final-time-service-1 Started 
+ Container tt-final-report-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-report-db-1 Healthy 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+Raw JSON: C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\failures\20261128T161155Z-f1-f5.json
+Transcript: C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\failures\20261128T161155Z-f1-f5.txt
+[PASS] Failures F1-F5 (RabbitMQ, Reporting, Core, Time Service, duplicate event) (140s)
+
+=== Load setup: raise rate limits in .env (restored at the end) ===
+ Container tt-final-time-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-core-service-1 Recreate 
+ Container tt-final-core-service-1 Recreated 
+ Container tt-final-gateway-1 Recreate 
+ Container tt-final-gateway-1 Recreated 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Starting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-service-1 Started 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Starting 
+ Container tt-final-gateway-1 Started 
+[PASS] Load setup: raise rate limits in .env (restored at the end) (9s)
+
+=== k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s ===
+Running authenticated k6: vus=10 repetition=1 duration=60s
+
+         /\      Grafana   /ΓÇ╛ΓÇ╛/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: loadtest\authenticated-timer.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 10 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+running (0m06.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 10 VUs  0m00.0s/1m0s
+
+running (0m07.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 10 VUs  0m01.0s/1m0s
+
+running (0m08.0s), 10/10 VUs, 31 complete and 0 interrupted iterations
+default   [   3% ] 10 VUs  0m02.0s/1m0s
+
+running (0m09.0s), 10/10 VUs, 70 complete and 0 interrupted iterations
+default   [   5% ] 10 VUs  0m03.0s/1m0s
+
+running (0m10.0s), 10/10 VUs, 110 complete and 0 interrupted iterations
+default   [   7% ] 10 VUs  0m04.0s/1m0s
+
+running (0m11.0s), 10/10 VUs, 149 complete and 0 interrupted iterations
+default   [   8% ] 10 VUs  0m05.0s/1m0s
+
+running (0m12.0s), 10/10 VUs, 182 complete and 0 interrupted iterations
+default   [  10% ] 10 VUs  0m06.0s/1m0s
+
+running (0m13.0s), 10/10 VUs, 221 complete and 0 interrupted iterations
+default   [  12% ] 10 VUs  0m07.0s/1m0s
+
+running (0m14.0s), 10/10 VUs, 261 complete and 0 interrupted iterations
+default   [  13% ] 10 VUs  0m08.0s/1m0s
+
+running (0m15.0s), 10/10 VUs, 301 complete and 0 interrupted iterations
+default   [  15% ] 10 VUs  0m09.0s/1m0s
+
+running (0m16.0s), 10/10 VUs, 340 complete and 0 interrupted iterations
+default   [  17% ] 10 VUs  0m10.0s/1m0s
+
+running (0m17.0s), 10/10 VUs, 380 complete and 0 interrupted iterations
+default   [  18% ] 10 VUs  0m11.0s/1m0s
+
+running (0m18.0s), 10/10 VUs, 420 complete and 0 interrupted iterations
+default   [  20% ] 10 VUs  0m12.0s/1m0s
+
+running (0m19.0s), 10/10 VUs, 455 complete and 0 interrupted iterations
+default   [  22% ] 10 VUs  0m13.0s/1m0s
+
+running (0m20.0s), 10/10 VUs, 491 complete and 0 interrupted iterations
+default   [  23% ] 10 VUs  0m14.0s/1m0s
+
+running (0m21.0s), 10/10 VUs, 531 complete and 0 interrupted iterations
+default   [  25% ] 10 VUs  0m15.0s/1m0s
+
+running (0m22.0s), 10/10 VUs, 570 complete and 0 interrupted iterations
+default   [  27% ] 10 VUs  0m16.0s/1m0s
+
+running (0m23.0s), 10/10 VUs, 610 complete and 0 interrupted iterations
+default   [  28% ] 10 VUs  0m17.0s/1m0s
+
+running (0m24.0s), 10/10 VUs, 650 complete and 0 interrupted iterations
+default   [  30% ] 10 VUs  0m18.0s/1m0s
+
+running (0m25.0s), 10/10 VUs, 690 complete and 0 interrupted iterations
+default   [  32% ] 10 VUs  0m19.0s/1m0s
+
+running (0m26.0s), 10/10 VUs, 728 complete and 0 interrupted iterations
+default   [  33% ] 10 VUs  0m20.0s/1m0s
+
+running (0m27.0s), 10/10 VUs, 761 complete and 0 interrupted iterations
+default   [  35% ] 10 VUs  0m21.0s/1m0s
+
+running (0m28.0s), 10/10 VUs, 801 complete and 0 interrupted iterations
+default   [  37% ] 10 VUs  0m22.0s/1m0s
+
+running (0m29.0s), 10/10 VUs, 840 complete and 0 interrupted iterations
+default   [  38% ] 10 VUs  0m23.0s/1m0s
+
+running (0m30.0s), 10/10 VUs, 880 complete and 0 interrupted iterations
+default   [  40% ] 10 VUs  0m24.0s/1m0s
+
+running (0m31.0s), 10/10 VUs, 920 complete and 0 interrupted iterations
+default   [  42% ] 10 VUs  0m25.0s/1m0s
+
+running (0m32.0s), 10/10 VUs, 960 complete and 0 interrupted iterations
+default   [  43% ] 10 VUs  0m26.0s/1m0s
+
+running (0m33.0s), 10/10 VUs, 992 complete and 0 interrupted iterations
+default   [  45% ] 10 VUs  0m27.0s/1m0s
+
+running (0m34.0s), 10/10 VUs, 1031 complete and 0 interrupted iterations
+default   [  47% ] 10 VUs  0m28.0s/1m0s
+
+running (0m35.0s), 10/10 VUs, 1070 complete and 0 interrupted iterations
+default   [  48% ] 10 VUs  0m29.0s/1m0s
+
+running (0m36.0s), 10/10 VUs, 1110 complete and 0 interrupted iterations
+default   [  50% ] 10 VUs  0m30.0s/1m0s
+
+running (0m37.0s), 10/10 VUs, 1150 complete and 0 interrupted iterations
+default   [  52% ] 10 VUs  0m31.0s/1m0s
+
+running (0m38.0s), 10/10 VUs, 1190 complete and 0 interrupted iterations
+default   [  53% ] 10 VUs  0m32.0s/1m0s
+
+running (0m39.0s), 10/10 VUs, 1222 complete and 0 interrupted iterations
+default   [  55% ] 10 VUs  0m33.0s/1m0s
+
+running (0m40.0s), 10/10 VUs, 1262 complete and 0 interrupted iterations
+default   [  57% ] 10 VUs  0m34.0s/1m0s
+
+running (0m41.0s), 10/10 VUs, 1302 complete and 0 interrupted iterations
+default   [  58% ] 10 VUs  0m35.0s/1m0s
+
+running (0m42.0s), 10/10 VUs, 1340 complete and 0 interrupted iterations
+default   [  60% ] 10 VUs  0m36.0s/1m0s
+
+running (0m43.0s), 10/10 VUs, 1380 complete and 0 interrupted iterations
+default   [  62% ] 10 VUs  0m37.0s/1m0s
+
+running (0m44.0s), 10/10 VUs, 1413 complete and 0 interrupted iterations
+default   [  63% ] 10 VUs  0m38.0s/1m0s
+
+running (0m45.0s), 10/10 VUs, 1452 complete and 0 interrupted iterations
+default   [  65% ] 10 VUs  0m39.0s/1m0s
+
+running (0m46.0s), 10/10 VUs, 1492 complete and 0 interrupted iterations
+default   [  67% ] 10 VUs  0m40.0s/1m0s
+
+running (0m47.0s), 10/10 VUs, 1532 complete and 0 interrupted iterations
+default   [  68% ] 10 VUs  0m41.0s/1m0s
+
+running (0m48.0s), 10/10 VUs, 1570 complete and 0 interrupted iterations
+default   [  70% ] 10 VUs  0m42.0s/1m0s
+
+running (0m49.0s), 10/10 VUs, 1610 complete and 0 interrupted iterations
+default   [  72% ] 10 VUs  0m43.0s/1m0s
+
+running (0m50.0s), 10/10 VUs, 1642 complete and 0 interrupted iterations
+default   [  73% ] 10 VUs  0m44.0s/1m0s
+
+running (0m51.0s), 10/10 VUs, 1682 complete and 0 interrupted iterations
+default   [  75% ] 10 VUs  0m45.0s/1m0s
+
+running (0m52.0s), 10/10 VUs, 1722 complete and 0 interrupted iterations
+default   [  77% ] 10 VUs  0m46.0s/1m0s
+
+running (0m53.0s), 10/10 VUs, 1762 complete and 0 interrupted iterations
+default   [  78% ] 10 VUs  0m47.0s/1m0s
+
+running (0m54.0s), 10/10 VUs, 1802 complete and 0 interrupted iterations
+default   [  80% ] 10 VUs  0m48.0s/1m0s
+
+running (0m55.0s), 10/10 VUs, 1834 complete and 0 interrupted iterations
+default   [  82% ] 10 VUs  0m49.0s/1m0s
+
+running (0m56.0s), 10/10 VUs, 1872 complete and 0 interrupted iterations
+default   [  83% ] 10 VUs  0m50.0s/1m0s
+
+running (0m57.0s), 10/10 VUs, 1912 complete and 0 interrupted iterations
+default   [  85% ] 10 VUs  0m51.0s/1m0s
+
+running (0m58.0s), 10/10 VUs, 1952 complete and 0 interrupted iterations
+default   [  87% ] 10 VUs  0m52.0s/1m0s
+
+running (0m59.0s), 10/10 VUs, 1992 complete and 0 interrupted iterations
+default   [  88% ] 10 VUs  0m53.0s/1m0s
+
+running (1m00.0s), 10/10 VUs, 2032 complete and 0 interrupted iterations
+default   [  90% ] 10 VUs  0m54.0s/1m0s
+
+running (1m01.0s), 10/10 VUs, 2072 complete and 0 interrupted iterations
+default   [  92% ] 10 VUs  0m55.0s/1m0s
+
+running (1m02.0s), 10/10 VUs, 2102 complete and 0 interrupted iterations
+default   [  93% ] 10 VUs  0m56.0s/1m0s
+
+running (1m03.0s), 10/10 VUs, 2142 complete and 0 interrupted iterations
+default   [  95% ] 10 VUs  0m57.0s/1m0s
+
+running (1m04.0s), 10/10 VUs, 2182 complete and 0 interrupted iterations
+default   [  97% ] 10 VUs  0m58.0s/1m0s
+
+running (1m05.0s), 10/10 VUs, 2222 complete and 0 interrupted iterations
+default   [  98% ] 10 VUs  0m59.0s/1m0s
+
+running (1m06.0s), 10/10 VUs, 2262 complete and 0 interrupted iterations
+default Γåô [ 100% ] 10 VUs  1m0s
+
+
+  Γûê THRESHOLDS
+
+    http_req_duration
+    Γ£ô 'p(95)<1500' p(95)=8.28ms
+
+    http_req_failed
+    Γ£ù 'rate<0.02' rate=98.69%
+
+
+  Γûê TOTAL RESULTS
+
+    checks_total.......: 4554   68.84843/s
+    checks_succeeded...: 0.43%  20 out of 4554
+    checks_failed......: 99.56% 4534 out of 4554
+
+    Γ£ô login accepted
+    Γ£ù timer start accepted
+      Γå│  0% ΓÇö Γ£ô 0 / Γ£ù 2272
+    Γ£ù entries listed
+      Γå│  0% ΓÇö Γ£ô 10 / Γ£ù 2262
+
+    HTTP
+    http_req_duration..............: avg=8.07ms   min=0s       med=4.05ms   max=1.13s p(90)=6.67ms  p(95)=8.28ms
+      { expected_response:true }...: avg=278.53ms min=2.96ms   med=19.57ms  max=1.13s p(90)=1.02s   p(95)=1.07s
+    http_req_failed................: 98.69% 4534 out of 4594
+    http_reqs......................: 4594   69.45316/s
+
+    EXECUTION
+    iteration_duration.............: avg=264.89ms min=251.77ms med=259.21ms max=1.41s p(90)=263.7ms p(95)=265.84ms
+    iterations.....................: 2272   34.348624/s
+    vus............................: 10     min=0            max=10
+    vus_max........................: 10     min=10           max=10
+
+    NETWORK
+    data_received..................: 831 kB 13 kB/s
+    data_sent......................: 685 kB 10 kB/s
+
+
+
+
+running (1m06.1s), 00/10 VUs, 2272 complete and 0 interrupted iterations
+default Γ£ô [ 100% ] 10 VUs  1m0s
+time="2026-11-28T16:15:30Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+Exception: C:\Users\ESSADEK\Desktop\TT-final\scripts\run-performance.ps1:25
+Line |
+  25 |  . ODE -ne 0){ throw "k6 failed for $id; inspect output and raw JSON." } .
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | k6 failed for 20261128T161423Z-v10-r1; inspect output and raw JSON.
+
+PS>TerminatingError(): "run-performance.ps1 failed (exit code 1). See the console output above."
+>> TerminatingError(): "run-performance.ps1 failed (exit code 1). See the console output above."
+[FAIL] k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s (69s) run-performance.ps1 failed (exit code 1). See the console output above.
+
+=== Event latency: at least 50 stop-to-projection samples ===
+Median: 256.7 ms; p95: 470.3 ms; n=50
+Evidence: C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\event-latency-20261128T161533Z.json
+[PASS] Event latency: at least 50 stop-to-projection samples (69s)
+
+=== Replica comparison: 1 vs 2 Time Service replicas ===
+Starting 1 time-service replica(s), VUs=50, duration=60s
+ Container tt-final-core-service-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+
+         /\      Grafana   /ΓÇ╛ΓÇ╛/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: loadtest\authenticated-timer.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 50 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+running (0m29.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 50 VUs  0m00.0s/1m0s
+
+running (0m30.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 50 VUs  0m01.0s/1m0s
+
+running (0m31.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   3% ] 50 VUs  0m02.0s/1m0s
+
+running (0m32.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   5% ] 50 VUs  0m03.0s/1m0s
+
+running (0m33.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   7% ] 50 VUs  0m04.0s/1m0s
+
+running (0m34.0s), 50/50 VUs, 22 complete and 0 interrupted iterations
+default   [   8% ] 50 VUs  0m05.0s/1m0s
+
+running (0m35.0s), 50/50 VUs, 222 complete and 0 interrupted iterations
+default   [  10% ] 50 VUs  0m06.0s/1m0s
+
+running (0m36.0s), 50/50 VUs, 412 complete and 0 interrupted iterations
+default   [  12% ] 50 VUs  0m07.0s/1m0s
+
+running (0m37.0s), 50/50 VUs, 592 complete and 0 interrupted iterations
+default   [  13% ] 50 VUs  0m08.0s/1m0s
+
+running (0m38.0s), 50/50 VUs, 787 complete and 0 interrupted iterations
+default   [  15% ] 50 VUs  0m09.0s/1m0s
+
+running (0m39.0s), 50/50 VUs, 985 complete and 0 interrupted iterations
+default   [  17% ] 50 VUs  0m10.0s/1m0s
+
+running (0m40.0s), 50/50 VUs, 1179 complete and 0 interrupted iterations
+default   [  18% ] 50 VUs  0m11.0s/1m0s
+
+running (0m41.0s), 50/50 VUs, 1362 complete and 0 interrupted iterations
+default   [  20% ] 50 VUs  0m12.0s/1m0s
+
+running (0m42.0s), 50/50 VUs, 1542 complete and 0 interrupted iterations
+default   [  22% ] 50 VUs  0m13.0s/1m0s
+
+running (0m43.0s), 50/50 VUs, 1742 complete and 0 interrupted iterations
+default   [  23% ] 50 VUs  0m14.0s/1m0s
+
+running (0m44.0s), 50/50 VUs, 1942 complete and 0 interrupted iterations
+default   [  25% ] 50 VUs  0m15.0s/1m0s
+
+running (0m45.0s), 50/50 VUs, 2131 complete and 0 interrupted iterations
+default   [  27% ] 50 VUs  0m16.0s/1m0s
+
+running (0m46.0s), 50/50 VUs, 2310 complete and 0 interrupted iterations
+default   [  28% ] 50 VUs  0m17.0s/1m0s
+
+running (0m47.0s), 50/50 VUs, 2507 complete and 0 interrupted iterations
+default   [  30% ] 50 VUs  0m18.0s/1m0s
+
+running (0m48.0s), 50/50 VUs, 2692 complete and 0 interrupted iterations
+default   [  32% ] 50 VUs  0m19.0s/1m0s
+
+running (0m49.0s), 50/50 VUs, 2892 complete and 0 interrupted iterations
+default   [  33% ] 50 VUs  0m20.0s/1m0s
+
+running (0m50.0s), 50/50 VUs, 3092 complete and 0 interrupted iterations
+default   [  35% ] 50 VUs  0m21.0s/1m0s
+
+running (0m51.0s), 50/50 VUs, 3278 complete and 0 interrupted iterations
+default   [  37% ] 50 VUs  0m22.0s/1m0s
+
+running (0m52.0s), 50/50 VUs, 3457 complete and 0 interrupted iterations
+default   [  38% ] 50 VUs  0m23.0s/1m0s
+
+running (0m53.0s), 50/50 VUs, 3653 complete and 0 interrupted iterations
+default   [  40% ] 50 VUs  0m24.0s/1m0s
+
+running (0m54.0s), 50/50 VUs, 3842 complete and 0 interrupted iterations
+default   [  42% ] 50 VUs  0m25.0s/1m0s
+
+running (0m55.0s), 50/50 VUs, 4042 complete and 0 interrupted iterations
+default   [  43% ] 50 VUs  0m26.0s/1m0s
+
+running (0m56.0s), 50/50 VUs, 4236 complete and 0 interrupted iterations
+default   [  45% ] 50 VUs  0m27.0s/1m0s
+
+running (0m57.0s), 50/50 VUs, 4426 complete and 0 interrupted iterations
+default   [  47% ] 50 VUs  0m28.0s/1m0s
+
+running (0m58.0s), 50/50 VUs, 4614 complete and 0 interrupted iterations
+default   [  48% ] 50 VUs  0m29.0s/1m0s
+
+running (0m59.0s), 50/50 VUs, 4792 complete and 0 interrupted iterations
+default   [  50% ] 50 VUs  0m30.0s/1m0s
+
+running (1m00.0s), 50/50 VUs, 4992 complete and 0 interrupted iterations
+default   [  52% ] 50 VUs  0m31.0s/1m0s
+
+running (1m01.0s), 50/50 VUs, 5192 complete and 0 interrupted iterations
+default   [  53% ] 50 VUs  0m32.0s/1m0s
+
+running (1m02.0s), 50/50 VUs, 5387 complete and 0 interrupted iterations
+default   [  55% ] 50 VUs  0m33.0s/1m0s
+
+running (1m03.0s), 50/50 VUs, 5577 complete and 0 interrupted iterations
+default   [  57% ] 50 VUs  0m34.0s/1m0s
+
+running (1m04.0s), 50/50 VUs, 5760 complete and 0 interrupted iterations
+default   [  58% ] 50 VUs  0m35.0s/1m0s
+
+running (1m05.0s), 50/50 VUs, 5942 complete and 0 interrupted iterations
+default   [  60% ] 50 VUs  0m36.0s/1m0s
+
+running (1m06.0s), 50/50 VUs, 6142 complete and 0 interrupted iterations
+default   [  62% ] 50 VUs  0m37.0s/1m0s
+
+running (1m07.0s), 50/50 VUs, 6342 complete and 0 interrupted iterations
+default   [  63% ] 50 VUs  0m38.0s/1m0s
+
+running (1m08.0s), 50/50 VUs, 6542 complete and 0 interrupted iterations
+default   [  65% ] 50 VUs  0m39.0s/1m0s
+
+running (1m09.0s), 50/50 VUs, 6709 complete and 0 interrupted iterations
+default   [  67% ] 50 VUs  0m40.0s/1m0s
+
+running (1m10.0s), 50/50 VUs, 6903 complete and 0 interrupted iterations
+default   [  68% ] 50 VUs  0m41.0s/1m0s
+
+running (1m11.0s), 50/50 VUs, 7094 complete and 0 interrupted iterations
+default   [  70% ] 50 VUs  0m42.0s/1m0s
+
+running (1m12.0s), 50/50 VUs, 7292 complete and 0 interrupted iterations
+default   [  72% ] 50 VUs  0m43.0s/1m0s
+
+running (1m13.0s), 50/50 VUs, 7492 complete and 0 interrupted iterations
+default   [  73% ] 50 VUs  0m44.0s/1m0s
+
+running (1m14.0s), 50/50 VUs, 7678 complete and 0 interrupted iterations
+default   [  75% ] 50 VUs  0m45.0s/1m0s
+
+running (1m15.0s), 50/50 VUs, 7869 complete and 0 interrupted iterations
+default   [  77% ] 50 VUs  0m46.0s/1m0s
+
+running (1m16.0s), 50/50 VUs, 8063 complete and 0 interrupted iterations
+default   [  78% ] 50 VUs  0m47.0s/1m0s
+
+running (1m17.0s), 50/50 VUs, 8242 complete and 0 interrupted iterations
+default   [  80% ] 50 VUs  0m48.0s/1m0s
+
+running (1m18.0s), 50/50 VUs, 8442 complete and 0 interrupted iterations
+default   [  82% ] 50 VUs  0m49.0s/1m0s
+
+running (1m19.0s), 50/50 VUs, 8642 complete and 0 interrupted iterations
+default   [  83% ] 50 VUs  0m50.0s/1m0s
+
+running (1m20.0s), 50/50 VUs, 8805 complete and 0 interrupted iterations
+default   [  85% ] 50 VUs  0m51.0s/1m0s
+
+running (1m21.0s), 50/50 VUs, 9003 complete and 0 interrupted iterations
+default   [  87% ] 50 VUs  0m52.0s/1m0s
+
+running (1m22.0s), 50/50 VUs, 9199 complete and 0 interrupted iterations
+default   [  88% ] 50 VUs  0m53.0s/1m0s
+
+running (1m23.0s), 50/50 VUs, 9397 complete and 0 interrupted iterations
+default   [  90% ] 50 VUs  0m54.0s/1m0s
+
+running (1m24.0s), 50/50 VUs, 9582 complete and 0 interrupted iterations
+default   [  92% ] 50 VUs  0m55.0s/1m0s
+
+running (1m25.0s), 50/50 VUs, 9774 complete and 0 interrupted iterations
+default   [  93% ] 50 VUs  0m56.0s/1m0s
+
+running (1m26.0s), 50/50 VUs, 9963 complete and 0 interrupted iterations
+default   [  95% ] 50 VUs  0m57.0s/1m0s
+
+running (1m27.0s), 50/50 VUs, 10155 complete and 0 interrupted iterations
+default   [  97% ] 50 VUs  0m58.0s/1m0s
+
+running (1m28.0s), 50/50 VUs, 10353 complete and 0 interrupted iterations
+default   [  98% ] 50 VUs  0m59.0s/1m0s
+
+running (1m29.0s), 50/50 VUs, 10544 complete and 0 interrupted iterations
+default Γåô [ 100% ] 50 VUs  1m0s
+
+
+  Γûê THRESHOLDS
+
+    http_req_duration
+    Γ£ô 'p(95)<1500' p(95)=10.93ms
+
+    http_req_failed
+    Γ£ù 'rate<0.02' rate=98.60%
+
+
+  Γûê TOTAL RESULTS
+
+    checks_total.......: 21238  238.065758/s
+    checks_succeeded...: 0.47%  100 out of 21238
+    checks_failed......: 99.52% 21138 out of 21238
+
+    Γ£ô login accepted
+    Γ£ù timer start accepted
+      Γå│  0% ΓÇö Γ£ô 0 / Γ£ù 10594
+    Γ£ù entries listed
+      Γå│  0% ΓÇö Γ£ô 50 / Γ£ù 10544
+
+    HTTP
+    http_req_duration..............: avg=17.5ms   min=0s       med=4.21ms   max=4.81s p(90)=8.41ms   p(95)=10.93ms
+      { expected_response:true }...: avg=886.08ms min=0s       med=69.75ms  max=4.81s p(90)=4.52s    p(95)=4.66s
+    http_req_failed................: 98.60% 21138 out of 21438
+    http_reqs......................: 21438  240.307642/s
+
+    EXECUTION
+    iteration_duration.............: avg=283.76ms min=254.39ms med=259.69ms max=5.18s p(90)=266.84ms p(95)=270.55ms
+    iterations.....................: 10594  118.752643/s
+    vus............................: 50     min=0              max=50
+    vus_max........................: 50     min=50             max=50
+
+    NETWORK
+    data_received..................: 3.9 MB 44 kB/s
+    data_sent......................: 3.2 MB 36 kB/s
+
+
+
+
+running (1m29.2s), 00/50 VUs, 10594 complete and 0 interrupted iterations
+default Γ£ô [ 100% ] 50 VUs  1m0s
+time="2026-11-28T16:18:12Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+Exception: C:\Users\ESSADEK\Desktop\TT-final\scripts\compare-replicas.ps1:38
+Line |
+  38 |  . DE -ne 0) { throw "k6 failed in the $replicas-replica run; inspect $s .
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | k6 failed in the 1-replica run; inspect
+     | C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\replicas\20261128T161641Z-r1-v50.json.
+
+PS>TerminatingError(): "compare-replicas.ps1 failed (exit code 1). See the console output above."
+>> TerminatingError(): "compare-replicas.ps1 failed (exit code 1). See the console output above."
+[FAIL] Replica comparison: 1 vs 2 Time Service replicas (93s) compare-replicas.ps1 failed (exit code 1). See the console output above.
+
+=== Restore .env and normal configuration (1 Time Service replica) ===
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-core-service-1 Recreate 
+ Container tt-final-core-service-1 Recreated 
+ Container tt-final-gateway-1 Recreate 
+ Container tt-final-gateway-1 Recreated 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-core-service-1 Starting 
+ Container tt-final-core-service-1 Started 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Starting 
+ Container tt-final-gateway-1 Started 
+ Container tt-final-core-service-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+[PASS] Restore .env and normal configuration (1 Time Service replica) (10s)
+
+=== Host details (for the report) ===
+[PASS] Host details (for the report) (3s)
+
+=== Final state: all services up ===
+NAME                       IMAGE                                                                     COMMAND                  SERVICE         CREATED             STATUS                            PORTS
+tt-final-core-db-1         mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   core-db         About an hour ago   Up About an hour (healthy)        3306/tcp
+tt-final-core-service-1    tt-final-core-service                                                     "/bin/sh /app/dockerΓÇª"   core-service    12 seconds ago      Up 10 seconds (healthy)           8080/tcp
+tt-final-gateway-1         tt-final-gateway                                                          "/app/gateway"           gateway         11 seconds ago      Up 4 seconds (health: starting)   127.0.0.1:9090->9090/tcp
+tt-final-notifications-1   sha256:604e90f4e029667948fc867a88524a5fcfd170d790f54ae0012bcf9e92a87ddd   "/app/notifications"     notifications   About an hour ago   Up About an hour (healthy)        127.0.0.1:9100->9100/tcp
+tt-final-rabbitmq-1        rabbitmq:3.13-management                                                  "docker-entrypoint.sΓÇª"   rabbitmq        About an hour ago   Up 6 minutes (healthy)            127.0.0.1:15672->15672/tcp
+tt-final-report-db-1       mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   report-db       About an hour ago   Up About an hour (healthy)        3306/tcp
+tt-final-reporting-1       sha256:94ef464208f9140b825d2e6cf0220b45f2b8d54530c45e67f02dd7c08d5180fa   "/app/reporting"         reporting       About an hour ago   Up 5 minutes (healthy)            127.0.0.1:9200->9200/tcp
+tt-final-time-db-1         mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   time-db         About an hour ago   Up About an hour (healthy)        3306/tcp
+tt-final-time-service-1    sha256:9a2a6c665c849396f2370a01a83c28680404aea79a3d957e637f8e1285c23a44   "/app/time-service"      time-service    About an hour ago   Up 4 minutes (healthy)            8081/tcp
+tt-final-web-1             sha256:07140b94c308c60e1bfb9aaae69f6b308793fd6f5d2c245b125ef14cac9ff789   "/docker-entrypoint.ΓÇª"   web             About an hour ago   Up About an hour                  127.0.0.1:5173->80/tcp
+[PASS] Final state: all services up (1s)
+
+==================== SUMMARY ====================
+TimeTracker test-everything summary
+Run: 20261128T161040Z   Branch: distributed-final   Commit: 52b7533 Add F1-F5 failure experiment evidence (all passed) and fix experiment script
+Options: SkipLoad=False LoadOnly=False
+
+PASS      0s  Prerequisites: .env, Docker engine, k6
+PASS     39s  Go unit tests (5 services)
+PASS     11s  Docker Compose: validate, start, wait for health
+PASS      9s  All 10 services healthy
+PASS     10s  RabbitMQ: user, queues, consumers, dead-letter empty
+PASS      4s  E2E: account -> timer -> Reporting + Notifications
+PASS    140s  Failures F1-F5 (RabbitMQ, Reporting, Core, Time Service, duplicate event)
+PASS      9s  Load setup: raise rate limits in .env (restored at the end)
+FAIL     69s  k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s  run-performance.ps1 failed (exit code 1). See the console output above.
+PASS     69s  Event latency: at least 50 stop-to-projection samples
+FAIL     93s  Replica comparison: 1 vs 2 Time Service replicas  compare-replicas.ps1 failed (exit code 1). See the console output above.
+PASS     10s  Restore .env and normal configuration (1 Time Service replica)
+PASS      3s  Host details (for the report)
+PASS      1s  Final state: all services up
+
+OVERALL: FAIL  (PASS=12 FAIL=2 SKIP=0)
+Raw experiment files: artifacts\experiments\   Transcript: C:\Users\ESSADEK\Desktop\TT-final\artifacts\test-results\20261128T161040Z-test-everything.txt
+**********************
+PowerShell transcript end
+End time: 20261128161827
+**********************

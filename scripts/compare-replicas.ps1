@@ -28,13 +28,13 @@ try {
         $deadline = [DateTime]::UtcNow.AddSeconds(120)
         do {
             try {
-                $health = Invoke-RestMethod 'http://localhost:9090/gateway/health' -TimeoutSec 2
+                $health = Invoke-RestMethod 'http://127.0.0.1:9090/gateway/health' -TimeoutSec 2
                 if ($health.upstream -eq 'up') { break }
             } catch {}
             Start-Sleep -Seconds 2
         } while ([DateTime]::UtcNow -lt $deadline)
         if (-not $health -or $health.upstream -ne 'up') { throw "Gateway health did not recover with $replicas time-service replica(s)." }
-        & $k6 run --vus $VUs --duration "${DurationSeconds}s" --summary-export $summary -e 'BASE_URL=http://localhost:9090' -e "VUS=$VUs" -e "DURATION=${DurationSeconds}s" -e "RUN_ID=$runId" -e "TEST_PASSWORD=$env:TEST_PASSWORD" loadtest\authenticated-timer.js
+        & $k6 run --vus $VUs --duration "${DurationSeconds}s" --summary-export $summary -e 'BASE_URL=http://127.0.0.1:9090' -e "VUS=$VUs" -e "DURATION=${DurationSeconds}s" -e "RUN_ID=$runId" -e "TEST_PASSWORD=$env:TEST_PASSWORD" loadtest\authenticated-timer.js
         if ($LASTEXITCODE -ne 0) { throw "k6 failed in the $replicas-replica run; inspect $summary." }
     }
 } finally {

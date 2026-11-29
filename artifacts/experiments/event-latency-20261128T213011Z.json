@@ -1,0 +1,2258 @@
+{
+  "experiment": "timer.stopped to reporting projection visible",
+  "baseUrl": "http://127.0.0.1:9090",
+  "workspaceId": 81,
+  "sampleCount": 50,
+  "entriesWritten": 50,
+  "eventsDelivered": 0,
+  "zeroEventLoss": true,
+  "medianMs": 262.8,
+  "p95Ms": 497.9,
+  "samples": [
+    {
+      "sample": 1,
+      "entryId": 79,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:14.1984339Z",
+      "visibleAt": "2026-11-28T21:30:14.4556299Z",
+      "delayMs": 257.2
+    },
+    {
+      "sample": 2,
+      "entryId": 80,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:15.6332071Z",
+      "visibleAt": "2026-11-28T21:30:16.1343383Z",
+      "delayMs": 501.1
+    },
+    {
+      "sample": 3,
+      "entryId": 81,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:17.2047696Z",
+      "visibleAt": "2026-11-28T21:30:17.4866658Z",
+      "delayMs": 281.9
+    },
+    {
+      "sample": 4,
+      "entryId": 82,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:18.6025942Z",
+      "visibleAt": "2026-11-28T21:30:18.8672444Z",
+      "delayMs": 264.7
+    },
+    {
+      "sample": 5,
+      "entryId": 83,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:19.9253632Z",
+      "visibleAt": "2026-11-28T21:30:20.1881900Z",
+      "delayMs": 262.8
+    },
+    {
+      "sample": 6,
+      "entryId": 84,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:21.2301572Z",
+      "visibleAt": "2026-11-28T21:30:21.4829104Z",
+      "delayMs": 252.8
+    },
+    {
+      "sample": 7,
+      "entryId": 85,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:22.5301841Z",
+      "visibleAt": "2026-11-28T21:30:22.7961850Z",
+      "delayMs": 266.0
+    },
+    {
+      "sample": 8,
+      "entryId": 86,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:23.8424703Z",
+      "visibleAt": "2026-11-28T21:30:24.1080288Z",
+      "delayMs": 265.6
+    },
+    {
+      "sample": 9,
+      "entryId": 87,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:25.1469609Z",
+      "visibleAt": "2026-11-28T21:30:25.4146697Z",
+      "delayMs": 267.7
+    },
+    {
+      "sample": 10,
+      "entryId": 88,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:26.4600344Z",
+      "visibleAt": "2026-11-28T21:30:26.7241508Z",
+      "delayMs": 264.1
+    },
+    {
+      "sample": 11,
+      "entryId": 89,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:27.7611803Z",
+      "visibleAt": "2026-11-28T21:30:28.0669924Z",
+      "delayMs": 305.8
+    },
+    {
+      "sample": 12,
+      "entryId": 90,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:29.1125223Z",
+      "visibleAt": "2026-11-28T21:30:29.3622818Z",
+      "delayMs": 249.8
+    },
+    {
+      "sample": 13,
+      "entryId": 91,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:30.4040501Z",
+      "visibleAt": "2026-11-28T21:30:30.6483288Z",
+      "delayMs": 244.3
+    },
+    {
+      "sample": 14,
+      "entryId": 92,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:31.6803902Z",
+      "visibleAt": "2026-11-28T21:30:31.7288379Z",
+      "delayMs": 48.4
+    },
+    {
+      "sample": 15,
+      "entryId": 93,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:32.7743195Z",
+      "visibleAt": "2026-11-28T21:30:33.2722370Z",
+      "delayMs": 497.9
+    },
+    {
+      "sample": 16,
+      "entryId": 94,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:34.3154161Z",
+      "visibleAt": "2026-11-28T21:30:34.5644014Z",
+      "delayMs": 249.0
+    },
+    {
+      "sample": 17,
+      "entryId": 95,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:35.6101079Z",
+      "visibleAt": "2026-11-28T21:30:35.8594624Z",
+      "delayMs": 249.4
+    },
+    {
+      "sample": 18,
+      "entryId": 96,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:36.9071615Z",
+      "visibleAt": "2026-11-28T21:30:37.1633815Z",
+      "delayMs": 256.2
+    },
+    {
+      "sample": 19,
+      "entryId": 97,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:38.1998511Z",
+      "visibleAt": "2026-11-28T21:30:38.4646042Z",
+      "delayMs": 264.8
+    },
+    {
+      "sample": 20,
+      "entryId": 98,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:39.5066761Z",
+      "visibleAt": "2026-11-28T21:30:39.7692003Z",
+      "delayMs": 262.5
+    },
+    {
+      "sample": 21,
+      "entryId": 99,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:40.8113893Z",
+      "visibleAt": "2026-11-28T21:30:41.0743537Z",
+      "delayMs": 263.0
+    },
+    {
+      "sample": 22,
+      "entryId": 100,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:42.1181042Z",
+      "visibleAt": "2026-11-28T21:30:42.3811112Z",
+      "delayMs": 263.0
+    },
+    {
+      "sample": 23,
+      "entryId": 101,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:43.4139355Z",
+      "visibleAt": "2026-11-28T21:30:43.6617904Z",
+      "delayMs": 247.9
+    },
+    {
+      "sample": 24,
+      "entryId": 102,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:44.6970367Z",
+      "visibleAt": "2026-11-28T21:30:45.1630105Z",
+      "delayMs": 466.0
+    },
+    {
+      "sample": 25,
+      "entryId": 103,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:46.2041034Z",
+      "visibleAt": "2026-11-28T21:30:46.4682450Z",
+      "delayMs": 264.1
+    },
+    {
+      "sample": 26,
+      "entryId": 104,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:47.5156326Z",
+      "visibleAt": "2026-11-28T21:30:47.8052278Z",
+      "delayMs": 289.6
+    },
+    {
+      "sample": 27,
+      "entryId": 105,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:48.8700438Z",
+      "visibleAt": "2026-11-28T21:30:49.1179367Z",
+      "delayMs": 247.9
+    },
+    {
+      "sample": 28,
+      "entryId": 106,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:50.1623244Z",
+      "visibleAt": "2026-11-28T21:30:50.4267144Z",
+      "delayMs": 264.4
+    },
+    {
+      "sample": 29,
+      "entryId": 107,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:51.4570854Z",
+      "visibleAt": "2026-11-28T21:30:51.7430334Z",
+      "delayMs": 285.9
+    },
+    {
+      "sample": 30,
+      "entryId": 108,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:52.7813606Z",
+      "visibleAt": "2026-11-28T21:30:53.0280086Z",
+      "delayMs": 246.6
+    },
+    {
+      "sample": 31,
+      "entryId": 109,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:54.0587128Z",
+      "visibleAt": "2026-11-28T21:30:54.3061906Z",
+      "delayMs": 247.5
+    },
+    {
+      "sample": 32,
+      "entryId": 110,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:55.3519084Z",
+      "visibleAt": "2026-11-28T21:30:55.6009412Z",
+      "delayMs": 249.0
+    },
+    {
+      "sample": 33,
+      "entryId": 111,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:56.6408241Z",
+      "visibleAt": "2026-11-28T21:30:57.1527667Z",
+      "delayMs": 511.9
+    },
+    {
+      "sample": 34,
+      "entryId": 112,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:58.2058926Z",
+      "visibleAt": "2026-11-28T21:30:58.4735351Z",
+      "delayMs": 267.6
+    },
+    {
+      "sample": 35,
+      "entryId": 113,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:30:59.5212105Z",
+      "visibleAt": "2026-11-28T21:30:59.7767822Z",
+      "delayMs": 255.6
+    },
+    {
+      "sample": 36,
+      "entryId": 114,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:00.8143034Z",
+      "visibleAt": "2026-11-28T21:31:01.0621289Z",
+      "delayMs": 247.8
+    },
+    {
+      "sample": 37,
+      "entryId": 115,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:02.1076030Z",
+      "visibleAt": "2026-11-28T21:31:02.3557135Z",
+      "delayMs": 248.1
+    },
+    {
+      "sample": 38,
+      "entryId": 116,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:03.3852492Z",
+      "visibleAt": "2026-11-28T21:31:03.6509090Z",
+      "delayMs": 265.7
+    },
+    {
+      "sample": 39,
+      "entryId": 117,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:04.6835810Z",
+      "visibleAt": "2026-11-28T21:31:04.9516689Z",
+      "delayMs": 268.1
+    },
+    {
+      "sample": 40,
+      "entryId": 118,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:05.9773332Z",
+      "visibleAt": "2026-11-28T21:31:06.2392388Z",
+      "delayMs": 261.9
+    },
+    {
+      "sample": 41,
+      "entryId": 119,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:07.2826160Z",
+      "visibleAt": "2026-11-28T21:31:07.5547293Z",
+      "delayMs": 272.1
+    },
+    {
+      "sample": 42,
+      "entryId": 120,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:08.6226831Z",
+      "visibleAt": "2026-11-28T21:31:08.8720003Z",
+      "delayMs": 249.3
+    },
+    {
+      "sample": 43,
+      "entryId": 121,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:09.9116282Z",
+      "visibleAt": "2026-11-28T21:31:10.1911897Z",
+      "delayMs": 279.6
+    },
+    {
+      "sample": 44,
+      "entryId": 122,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:11.2472907Z",
+      "visibleAt": "2026-11-28T21:31:11.4978029Z",
+      "delayMs": 250.5
+    },
+    {
+      "sample": 45,
+      "entryId": 123,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:12.5253145Z",
+      "visibleAt": "2026-11-28T21:31:13.0186486Z",
+      "delayMs": 493.3
+    },
+    {
+      "sample": 46,
+      "entryId": 124,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:14.0540077Z",
+      "visibleAt": "2026-11-28T21:31:14.3022681Z",
+      "delayMs": 248.3
+    },
+    {
+      "sample": 47,
+      "entryId": 125,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:15.3466200Z",
+      "visibleAt": "2026-11-28T21:31:15.5944720Z",
+      "delayMs": 247.9
+    },
+    {
+      "sample": 48,
+      "entryId": 126,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:16.6253737Z",
+      "visibleAt": "2026-11-28T21:31:16.8938789Z",
+      "delayMs": 268.5
+    },
+    {
+      "sample": 49,
+      "entryId": 127,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:17.9288452Z",
+      "visibleAt": "2026-11-28T21:31:18.1909009Z",
+      "delayMs": 262.1
+    },
+    {
+      "sample": 50,
+      "entryId": 128,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "projectionStatus": 200,
+      "notificationsStatus": 200,
+      "stoppedAt": "2026-11-28T21:31:19.2265575Z",
+      "visibleAt": "2026-11-28T21:31:19.4729143Z",
+      "delayMs": 246.4
+    }
+  ],
+  "httpRequests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "statusCode": 200,
+      "elapsedMs": 174.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "statusCode": 200,
+      "elapsedMs": 655.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspaces",
+      "statusCode": 200,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 30.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 21.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 200.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 22.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 23.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 17.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 18.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 18.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 12.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 17.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 25.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 17.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 16.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 18.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 17.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 7.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 22.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 17.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 21.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.2
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 25.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 28.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 10.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 54.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 26.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 18.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 14.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 27.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 25.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 21.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 20.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 18.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 22.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 11.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 26.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 9.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 3.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 11.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 14.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 3.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 26.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 19.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 27.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 8.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 25.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 16.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 26.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 27.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 17.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 20.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 9.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 10.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 18.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 12.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 50.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 12.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 19.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 34.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 21.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 17.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 18.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 20.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 18.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 14.6
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 20.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 6.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 12.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 10.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 11.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 22.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 18.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 19.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 3.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 21.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 33.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 27.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 3.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 24.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 12.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 16.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 16.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 5.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.2
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 20.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 4.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 11.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 21.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 15.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 3.9
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 12.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 14.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 11.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 8.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 11.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/81/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 15.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/81/distributed-report?from=2026-11-28T21%3A28%3A13.0941090Z&to=2026-11-28T21%3A40%3A13.1087213Z",
+      "statusCode": 200,
+      "elapsedMs": 12.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 8.8
+    }
+  ],
+  "collectedAt": "2026-11-28T21:31:19.5594407Z"
+}

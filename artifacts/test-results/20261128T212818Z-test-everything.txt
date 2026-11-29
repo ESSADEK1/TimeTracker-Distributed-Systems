@@ -1,0 +1,1333 @@
+**********************
+PowerShell transcript start
+Start time: 20261128212818
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: pwsh -File scripts\test-everything.ps1 -LoadOnly
+Process ID: 24372
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+=== TimeTracker test-everything - run 20261128T212818Z ===
+Branch: distributed-final   Commit: 52b7533 Add F1-F5 failure experiment evidence (all passed) and fix experiment script
+
+=== Prerequisites: .env, Docker engine, k6 ===
+29.9.3
+k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)
+PowerShell 7.7.0
+[PASS] Prerequisites: .env, Docker engine, k6 (0s)
+
+=== Docker Compose: validate, start, wait for health ===
+ Image tt-final-core-service Building 
+ Image tt-final-web Building 
+ Image tt-final-gateway Building 
+ Image tt-final-notifications Building 
+ Image tt-final-time-service Building 
+ Image tt-final-reporting Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.96kB done
+#1 DONE 0.0s
+
+#2 [reporting internal] load build definition from Dockerfile
+#2 transferring dockerfile: 388B 0.1s done
+#2 DONE 0.1s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 288B 0.0s done
+#3 DONE 0.2s
+
+#4 [notifications internal] load build definition from Dockerfile
+#4 transferring dockerfile: 412B 0.0s done
+#4 DONE 0.1s
+
+#5 [gateway internal] load build definition from Dockerfile
+#5 transferring dockerfile: 313B 0.0s done
+#5 DONE 0.1s
+
+#6 [time-service internal] load build definition from Dockerfile
+#6 transferring dockerfile: 413B 0.0s done
+#6 DONE 0.2s
+
+#7 [core-service internal] load build definition from Dockerfile
+#7 transferring dockerfile: 545B 0.1s done
+#7 DONE 0.2s
+
+#8 [core-service internal] load metadata for docker.io/library/alpine:3.20
+#8 DONE 0.2s
+
+#9 [time-service internal] load metadata for docker.io/library/golang:1.27-alpine
+#9 DONE 0.2s
+
+#10 [notifications internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.1s
+
+#11 [reporting internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.1s
+
+#12 [time-service internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.1s
+
+#13 [gateway internal] load .dockerignore
+#13 transferring context: 2B done
+#13 DONE 0.1s
+
+#14 [notifications internal] load build context
+#14 DONE 0.0s
+
+#15 [core-service internal] load .dockerignore
+#15 transferring context: 74B 0.0s done
+#15 DONE 0.1s
+
+#16 [gateway internal] load build context
+#16 DONE 0.0s
+
+#17 [reporting internal] load build context
+#17 transferring context: 338B 0.0s done
+#17 DONE 0.1s
+
+#18 [core-service internal] load build context
+#18 transferring context: 2.04kB 0.0s done
+#18 DONE 0.1s
+
+#19 [time-service internal] load build context
+#19 transferring context: 627B 0.0s done
+#19 DONE 0.1s
+
+#20 [time-service build 1/6] FROM docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#20 resolve docker.io/library/golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.1s done
+#20 DONE 0.1s
+
+#21 [reporting stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#21 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.2s done
+#21 DONE 0.2s
+
+#16 [gateway internal] load build context
+#16 transferring context: 116B 0.0s done
+#16 DONE 0.1s
+
+#14 [notifications internal] load build context
+#14 transferring context: 142B 0.0s done
+#14 DONE 0.1s
+
+#22 [time-service stage-1 3/5] WORKDIR /app
+#22 CACHED
+
+#23 [time-service build 3/6] COPY go.mod go.sum ./
+#23 CACHED
+
+#24 [time-service build 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/time-service ./cmd/server
+#24 CACHED
+
+#25 [time-service build 5/6] COPY . .
+#25 CACHED
+
+#26 [time-service build 4/6] RUN go mod download
+#26 CACHED
+
+#27 [time-service stage-1 4/5] COPY --from=build /out/time-service /app/time-service
+#27 CACHED
+
+#28 [reporting stage-1 3/4] COPY --from=build /out/reporting /app/reporting
+#28 CACHED
+
+#29 [reporting build 3/6] COPY go.mod ./
+#29 CACHED
+
+#30 [reporting build 5/6] COPY . .
+#30 CACHED
+
+#31 [reporting build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/reporting .
+#31 CACHED
+
+#32 [reporting build 4/6] RUN go mod download
+#32 CACHED
+
+#33 [time-service stage-1 5/5] COPY migrations /app/migrations
+#33 CACHED
+
+#34 [gateway build 3/5] COPY go.mod ./
+#34 CACHED
+
+#35 [gateway build 4/5] COPY . .
+#35 CACHED
+
+#36 [gateway build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gateway .
+#36 CACHED
+
+#37 [gateway stage-1 2/4] RUN adduser -D -H app
+#37 CACHED
+
+#38 [reporting stage-1 4/4] COPY migrations /app/migrations
+#38 CACHED
+
+#39 [gateway stage-1 3/3] COPY --from=build /out/gateway /app/gateway
+#39 CACHED
+
+#40 [notifications build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/notifications .
+#40 CACHED
+
+#41 [notifications build 4/6] RUN go mod download
+#41 CACHED
+
+#42 [notifications build 5/6] COPY . .
+#42 CACHED
+
+#43 [notifications build 3/6] COPY go.mod go.sum ./
+#43 CACHED
+
+#44 [notifications stage-1 2/3] RUN adduser -D -H app && mkdir /data && chown app /data
+#44 CACHED
+
+#45 [core-service build 3/6] COPY go.mod go.sum ./
+#45 CACHED
+
+#46 [core-service build 2/6] WORKDIR /src
+#46 CACHED
+
+#47 [core-service stage-1 2/5] RUN adduser -D -H app && mkdir -p /app/uploads && chown app /app/uploads
+#47 CACHED
+
+#48 [core-service stage-1 3/5] WORKDIR /app
+#48 CACHED
+
+#49 [core-service stage-1 4/5] COPY --from=build /out/server /app/server
+#49 CACHED
+
+#50 [core-service build 4/6] RUN go mod download
+#50 CACHED
+
+#51 [core-service build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#51 CACHED
+
+#52 [core-service build 5/6] COPY . .
+#52 CACHED
+
+#53 [notifications stage-1 3/3] COPY --from=build /out/notifications /app/notifications
+#53 CACHED
+
+#54 [core-service stage-1 5/5] COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+#54 CACHED
+
+#55 [gateway] exporting to image
+#55 exporting layers done
+#55 exporting manifest sha256:1659e7b16c10b4df0cf2c8e9790ba2c9cd862bd108220a5da95334dd489ac19a 0.0s done
+#55 exporting config sha256:9184f935578b29ceffebf30682715ae9af3af6fecc46211af15a1a7f4be89a87
+#55 exporting config sha256:9184f935578b29ceffebf30682715ae9af3af6fecc46211af15a1a7f4be89a87 0.0s done
+#55 ...
+
+#56 [auth] library/nginx:pull token for registry-1.docker.io
+#56 DONE 0.0s
+
+#57 [auth] library/node:pull token for registry-1.docker.io
+#57 DONE 0.0s
+
+#55 [gateway] exporting to image
+#55 exporting attestation manifest sha256:8a5fa51166c1f829fbfcdb48fd74215dcbe5342c6f48fd5389625540e007ba12
+#55 exporting attestation manifest sha256:8a5fa51166c1f829fbfcdb48fd74215dcbe5342c6f48fd5389625540e007ba12 0.2s done
+#55 exporting manifest list sha256:0827be6c5056b8ed55647005465171bc9b2e796da0c5f5c4936e7fe552f4e6e3
+#55 exporting manifest list sha256:0827be6c5056b8ed55647005465171bc9b2e796da0c5f5c4936e7fe552f4e6e3 0.2s done
+#55 naming to docker.io/library/tt-final-gateway:latest 0.0s done
+#55 unpacking to docker.io/library/tt-final-gateway:latest
+#55 unpacking to docker.io/library/tt-final-gateway:latest 0.1s done
+#55 ...
+
+#58 [core-service] exporting to image
+#58 exporting layers done
+#58 exporting manifest sha256:6c7c462de7414b4f7839eaf8a3b1bfa81d48de67c81f111929294ac4cd8184ad 0.0s done
+#58 exporting config sha256:cd52b1cb2d0e798d040573116669685a342498760051272166e8d83b3dee9491 0.0s done
+#58 exporting attestation manifest sha256:ff0c57738a8d597937bdf097a0abd85d242a363dbd06d5ba2ce70fff6cf41135 0.2s done
+#58 exporting manifest list sha256:e2cd144372667eb8e49c292ab32e1b208d62f5623cc6f707dc8126110635505b 0.1s done
+#58 naming to docker.io/library/tt-final-core-service:latest 0.1s done
+#58 unpacking to docker.io/library/tt-final-core-service:latest 0.1s done
+#58 DONE 0.9s
+
+#59 [reporting] exporting to image
+#59 exporting layers done
+#59 exporting manifest sha256:e0fe4779b9f08ef69c9a97f7f47c01f626dd22721e1082e824d24052d049dae2 0.0s done
+#59 exporting config sha256:59df7fb44c97f5985bedcf35fdf82262c1443e8a4093a9c766a879621a1beb2e 0.0s done
+#59 exporting attestation manifest sha256:4d16ae03c5f43158e86b85048f805f9068bda337c96c8e89e45a532fdb393f16 0.2s done
+#59 exporting manifest list sha256:d32684dbd36e40a7410ce536aa983c81c81529ed6261a0ec4091f3ccbfd97d4e 0.1s done
+#59 naming to docker.io/library/tt-final-reporting:latest 0.1s done
+#59 unpacking to docker.io/library/tt-final-reporting:latest 0.1s done
+#59 DONE 0.9s
+
+#60 [time-service] exporting to image
+#60 exporting layers done
+#60 exporting manifest sha256:589939251911aa51d62c0ef992d974ce5289c49a8909dd1ea6c2c3379da455e1 0.0s done
+#60 exporting config sha256:5d88b83afefa4d4d610123fa740eb49c2bb143020469f73b2d64d70c5ef7926f 0.0s done
+#60 exporting attestation manifest sha256:6b35163e83f5062f8c89f886ae468e4b3440a4fa5661b91e4cefa430e8e842e9 0.2s done
+#60 exporting manifest list sha256:898d0517e0a2c574d97ac0a9e1d3794912671dc533b4297102439a6037d23b26 0.2s done
+#60 naming to docker.io/library/tt-final-time-service:latest 0.1s done
+#60 unpacking to docker.io/library/tt-final-time-service:latest 0.1s done
+#60 DONE 0.9s
+
+#61 [notifications] exporting to image
+#61 exporting layers done
+#61 exporting manifest sha256:63166e313211347d35e42bc3bb6e0399d17ae2896d88acec1485def8e1071f4f 0.0s done
+#61 exporting config sha256:ebdecbc09892192fb7cad00b64db88b3567227b3ac5435d9db3362c5a0e6a864 0.0s done
+#61 exporting attestation manifest sha256:4bbd8d2e91f0ea72e3ac69eb5f88a6743a43bf23976a98115e225215366e6eec 0.2s done
+#61 exporting manifest list sha256:884b7a84f08a89697ee3968a044d2d217cfd78c69912716a849f43b32ffa3dae 0.2s done
+#61 naming to docker.io/library/tt-final-notifications:latest 0.0s done
+#61 unpacking to docker.io/library/tt-final-notifications:latest 0.1s done
+#61 DONE 0.9s
+
+#55 [gateway] exporting to image
+#55 DONE 0.9s
+
+#62 [web internal] load metadata for docker.io/library/node:22-alpine
+#62 DONE 2.2s
+
+#63 [web internal] load metadata for docker.io/library/nginx:1.27-alpine
+#63 DONE 2.2s
+
+#64 [web internal] load .dockerignore
+#64 transferring context: 58B 0.0s done
+#64 DONE 0.1s
+
+#65 [web internal] load build context
+#65 DONE 0.0s
+
+#66 [web stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#66 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#66 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.2s done
+#66 DONE 0.2s
+
+#67 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#67 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#67 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.2s done
+#67 DONE 0.2s
+
+#65 [web internal] load build context
+#65 transferring context: 2.85kB 0.0s done
+#65 DONE 0.1s
+
+#68 [web build 2/6] WORKDIR /app
+#68 CACHED
+
+#69 [web build 6/6] RUN npm run build
+#69 CACHED
+
+#70 [web build 3/6] COPY package.json package-lock.json ./
+#70 CACHED
+
+#71 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#71 CACHED
+
+#72 [web build 4/6] RUN npm ci
+#72 CACHED
+
+#73 [web build 5/6] COPY . .
+#73 CACHED
+
+#74 [web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#74 CACHED
+
+#75 [reporting] resolving provenance for metadata file
+#75 ...
+
+#76 [web] exporting to image
+#76 exporting layers 0.0s done
+#76 exporting manifest sha256:8fb4b8561e140fd0532af4a84100ce9bf6f9c88a918428d83997bae4bb729d32 0.0s done
+#76 exporting config sha256:884102e35512aad128d8ebaf1bac98d3f75026dcc80fe5fef47d28be054a1f1e 0.0s done
+#76 exporting attestation manifest sha256:66eb97e97b553c2e858aa7212273b01383629fb97f43c1fc58dd8b13e925d229 0.1s done
+#76 exporting manifest list sha256:b411814e986b424ae8e47f88ff78f0761663095c9fd1accbfab3dee1aff92638 0.1s done
+#76 naming to docker.io/library/tt-final-web:latest 0.0s done
+#76 unpacking to docker.io/library/tt-final-web:latest 0.0s done
+#76 DONE 0.6s
+
+#77 [core-service] resolving provenance for metadata file
+#77 DONE 0.2s
+
+#78 [time-service] resolving provenance for metadata file
+#78 DONE 0.4s
+
+#75 [reporting] resolving provenance for metadata file
+#75 DONE 0.9s
+
+#79 [gateway] resolving provenance for metadata file
+#79 DONE 0.9s
+
+#80 [notifications] resolving provenance for metadata file
+#80 DONE 0.1s
+
+#81 [web] resolving provenance for metadata file
+#81 DONE 0.0s
+ Image tt-final-gateway Built 
+ Image tt-final-notifications Built 
+ Image tt-final-reporting Built 
+ Image tt-final-web Built 
+ Image tt-final-core-service Built 
+ Image tt-final-time-service Built 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-report-db-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-gateway-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-web-1 Running 
+ Container tt-final-core-service-1 Running 
+ Container tt-final-reporting-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-notifications-1 Running 
+ Container tt-final-report-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-report-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Waiting 
+ Container tt-final-gateway-1 Healthy 
+[PASS] Docker Compose: validate, start, wait for health (11s)
+
+=== All 10 services healthy ===
+  core-db         healthy
+  time-db         healthy
+  report-db       healthy
+  rabbitmq        healthy
+  core-service    healthy
+  time-service    healthy
+  reporting       healthy
+  notifications   healthy
+  gateway         healthy
+  web             running
+[PASS] All 10 services healthy (8s)
+
+=== RabbitMQ: user, queues, consumers, dead-letter empty ===
+  reporting      consumers=1 messages=0
+  notifications  consumers=1 messages=0
+  dead-letter    consumers=0 messages=0
+[PASS] RabbitMQ: user, queues, consumers, dead-letter empty (7s)
+
+=== Load setup: raise rate limits in .env (restored at the end) ===
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-service-1 Recreate 
+ Container tt-final-core-service-1 Recreated 
+ Container tt-final-gateway-1 Recreate 
+ Container tt-final-gateway-1 Recreated 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Starting 
+ Container tt-final-core-service-1 Started 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Starting 
+ Container tt-final-gateway-1 Started 
+[PASS] Load setup: raise rate limits in .env (restored at the end) (13s)
+
+=== k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s ===
+Running authenticated k6: vus=10 repetition=1 duration=60s
+
+         /\      Grafana   /ΓÇ╛ΓÇ╛/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: loadtest\authenticated-timer.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 10 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+running (0m08.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   1% ] 10 VUs  0m00.4s/1m0s
+
+running (0m09.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 10 VUs  0m01.4s/1m0s
+
+running (0m10.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   4% ] 10 VUs  0m02.4s/1m0s
+time="2026-11-28T21:29:10Z" level=error msg="VU 4: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 4: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 6: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 10: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 6: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 9: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 2: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 10: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 8: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 2: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 7: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 9: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 1: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 1: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 8: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 7: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 5: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 3: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 3: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:10Z" level=error msg="VU 5: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 4: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 6: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 10: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 2: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 9: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 8: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 1: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 7: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 3: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:29:11Z" level=error msg="VU 5: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+
+running (0m11.0s), 10/10 VUs, 30 complete and 0 interrupted iterations
+default   [   6% ] 10 VUs  0m03.4s/1m0s
+
+running (0m12.0s), 10/10 VUs, 70 complete and 0 interrupted iterations
+default   [   7% ] 10 VUs  0m04.4s/1m0s
+
+running (0m13.0s), 10/10 VUs, 108 complete and 0 interrupted iterations
+default   [   9% ] 10 VUs  0m05.4s/1m0s
+
+running (0m14.0s), 10/10 VUs, 143 complete and 0 interrupted iterations
+default   [  11% ] 10 VUs  0m06.4s/1m0s
+
+running (0m15.0s), 10/10 VUs, 182 complete and 0 interrupted iterations
+default   [  12% ] 10 VUs  0m07.4s/1m0s
+
+running (0m16.0s), 10/10 VUs, 221 complete and 0 interrupted iterations
+default   [  14% ] 10 VUs  0m08.4s/1m0s
+
+running (0m17.0s), 10/10 VUs, 260 complete and 0 interrupted iterations
+default   [  16% ] 10 VUs  0m09.4s/1m0s
+
+running (0m18.0s), 10/10 VUs, 300 complete and 0 interrupted iterations
+default   [  17% ] 10 VUs  0m10.4s/1m0s
+
+running (0m19.0s), 10/10 VUs, 337 complete and 0 interrupted iterations
+default   [  19% ] 10 VUs  0m11.4s/1m0s
+
+running (0m20.0s), 10/10 VUs, 371 complete and 0 interrupted iterations
+default   [  21% ] 10 VUs  0m12.4s/1m0s
+
+running (0m21.0s), 10/10 VUs, 411 complete and 0 interrupted iterations
+default   [  22% ] 10 VUs  0m13.4s/1m0s
+
+running (0m22.0s), 10/10 VUs, 451 complete and 0 interrupted iterations
+default   [  24% ] 10 VUs  0m14.4s/1m0s
+
+running (0m23.0s), 10/10 VUs, 490 complete and 0 interrupted iterations
+default   [  26% ] 10 VUs  0m15.4s/1m0s
+
+running (0m24.0s), 10/10 VUs, 530 complete and 0 interrupted iterations
+default   [  27% ] 10 VUs  0m16.4s/1m0s
+
+running (0m25.0s), 10/10 VUs, 564 complete and 0 interrupted iterations
+default   [  29% ] 10 VUs  0m17.4s/1m0s
+
+running (0m26.0s), 10/10 VUs, 602 complete and 0 interrupted iterations
+default   [  31% ] 10 VUs  0m18.4s/1m0s
+
+running (0m27.0s), 10/10 VUs, 641 complete and 0 interrupted iterations
+default   [  32% ] 10 VUs  0m19.4s/1m0s
+
+running (0m28.0s), 10/10 VUs, 681 complete and 0 interrupted iterations
+default   [  34% ] 10 VUs  0m20.4s/1m0s
+
+running (0m29.0s), 10/10 VUs, 718 complete and 0 interrupted iterations
+default   [  36% ] 10 VUs  0m21.4s/1m0s
+
+running (0m30.0s), 10/10 VUs, 755 complete and 0 interrupted iterations
+default   [  37% ] 10 VUs  0m22.4s/1m0s
+
+running (0m31.0s), 10/10 VUs, 792 complete and 0 interrupted iterations
+default   [  39% ] 10 VUs  0m23.4s/1m0s
+
+running (0m32.0s), 10/10 VUs, 832 complete and 0 interrupted iterations
+default   [  41% ] 10 VUs  0m24.4s/1m0s
+
+running (0m33.0s), 10/10 VUs, 871 complete and 0 interrupted iterations
+default   [  42% ] 10 VUs  0m25.4s/1m0s
+
+running (0m34.0s), 10/10 VUs, 908 complete and 0 interrupted iterations
+default   [  44% ] 10 VUs  0m26.4s/1m0s
+
+running (0m35.0s), 10/10 VUs, 948 complete and 0 interrupted iterations
+default   [  46% ] 10 VUs  0m27.4s/1m0s
+
+running (0m36.0s), 10/10 VUs, 987 complete and 0 interrupted iterations
+default   [  47% ] 10 VUs  0m28.4s/1m0s
+
+running (0m37.0s), 10/10 VUs, 1022 complete and 0 interrupted iterations
+default   [  49% ] 10 VUs  0m29.4s/1m0s
+
+running (0m38.0s), 10/10 VUs, 1061 complete and 0 interrupted iterations
+default   [  51% ] 10 VUs  0m30.4s/1m0s
+
+running (0m39.0s), 10/10 VUs, 1098 complete and 0 interrupted iterations
+default   [  52% ] 10 VUs  0m31.4s/1m0s
+
+running (0m40.0s), 10/10 VUs, 1134 complete and 0 interrupted iterations
+default   [  54% ] 10 VUs  0m32.4s/1m0s
+
+running (0m41.0s), 10/10 VUs, 1172 complete and 0 interrupted iterations
+default   [  56% ] 10 VUs  0m33.4s/1m0s
+
+running (0m42.0s), 10/10 VUs, 1212 complete and 0 interrupted iterations
+default   [  57% ] 10 VUs  0m34.4s/1m0s
+
+running (0m43.0s), 10/10 VUs, 1249 complete and 0 interrupted iterations
+default   [  59% ] 10 VUs  0m35.4s/1m0s
+
+running (0m44.0s), 10/10 VUs, 1288 complete and 0 interrupted iterations
+default   [  61% ] 10 VUs  0m36.4s/1m0s
+
+running (0m45.0s), 10/10 VUs, 1324 complete and 0 interrupted iterations
+default   [  62% ] 10 VUs  0m37.4s/1m0s
+
+running (0m46.0s), 10/10 VUs, 1362 complete and 0 interrupted iterations
+default   [  64% ] 10 VUs  0m38.4s/1m0s
+
+running (0m47.0s), 10/10 VUs, 1402 complete and 0 interrupted iterations
+default   [  66% ] 10 VUs  0m39.4s/1m0s
+
+running (0m48.0s), 10/10 VUs, 1438 complete and 0 interrupted iterations
+default   [  67% ] 10 VUs  0m40.4s/1m0s
+
+running (0m49.0s), 10/10 VUs, 1475 complete and 0 interrupted iterations
+default   [  69% ] 10 VUs  0m41.4s/1m0s
+
+running (0m50.0s), 10/10 VUs, 1512 complete and 0 interrupted iterations
+default   [  71% ] 10 VUs  0m42.4s/1m0s
+
+running (0m51.0s), 10/10 VUs, 1552 complete and 0 interrupted iterations
+default   [  72% ] 10 VUs  0m43.4s/1m0s
+
+running (0m52.0s), 10/10 VUs, 1588 complete and 0 interrupted iterations
+default   [  74% ] 10 VUs  0m44.4s/1m0s
+
+running (0m53.0s), 10/10 VUs, 1626 complete and 0 interrupted iterations
+default   [  76% ] 10 VUs  0m45.4s/1m0s
+
+running (0m54.0s), 10/10 VUs, 1664 complete and 0 interrupted iterations
+default   [  77% ] 10 VUs  0m46.4s/1m0s
+
+running (0m55.0s), 10/10 VUs, 1702 complete and 0 interrupted iterations
+default   [  79% ] 10 VUs  0m47.4s/1m0s
+
+running (0m56.0s), 10/10 VUs, 1742 complete and 0 interrupted iterations
+default   [  81% ] 10 VUs  0m48.4s/1m0s
+
+running (0m57.0s), 10/10 VUs, 1778 complete and 0 interrupted iterations
+default   [  82% ] 10 VUs  0m49.4s/1m0s
+
+running (0m58.0s), 10/10 VUs, 1812 complete and 0 interrupted iterations
+default   [  84% ] 10 VUs  0m50.4s/1m0s
+
+running (0m59.0s), 10/10 VUs, 1852 complete and 0 interrupted iterations
+default   [  86% ] 10 VUs  0m51.4s/1m0s
+
+running (1m00.0s), 10/10 VUs, 1892 complete and 0 interrupted iterations
+default   [  87% ] 10 VUs  0m52.4s/1m0s
+
+running (1m01.0s), 10/10 VUs, 1928 complete and 0 interrupted iterations
+default   [  89% ] 10 VUs  0m53.4s/1m0s
+
+running (1m02.0s), 10/10 VUs, 1968 complete and 0 interrupted iterations
+default   [  91% ] 10 VUs  0m54.4s/1m0s
+
+running (1m03.0s), 10/10 VUs, 2008 complete and 0 interrupted iterations
+default   [  92% ] 10 VUs  0m55.4s/1m0s
+
+running (1m04.0s), 10/10 VUs, 2043 complete and 0 interrupted iterations
+default   [  94% ] 10 VUs  0m56.4s/1m0s
+
+running (1m05.0s), 10/10 VUs, 2082 complete and 0 interrupted iterations
+default   [  96% ] 10 VUs  0m57.4s/1m0s
+
+running (1m06.0s), 10/10 VUs, 2122 complete and 0 interrupted iterations
+default   [  97% ] 10 VUs  0m58.4s/1m0s
+
+running (1m07.0s), 10/10 VUs, 2158 complete and 0 interrupted iterations
+default   [  99% ] 10 VUs  0m59.4s/1m0s
+
+
+  Γûê THRESHOLDS
+
+    http_req_duration
+    Γ£ô 'p(95)<1500' p(95)=14.63ms
+
+    http_req_failed
+    Γ£ù 'rate<0.02' rate=98.19%
+
+
+  Γûê TOTAL RESULTS
+
+    checks_total.......: 4402   64.886472/s
+    checks_succeeded...: 0.90%  40 out of 4402
+    checks_failed......: 99.09% 4362 out of 4402
+
+    Γ£ô login accepted
+    Γ£ù timer start accepted
+      Γå│  0% ΓÇö Γ£ô 10 / Γ£ù 2181
+    Γ£ô timer stop returned entry
+    Γ£ù entries listed
+      Γå│  0% ΓÇö Γ£ô 10 / Γ£ù 2181
+
+    HTTP
+    http_req_duration..............: avg=10.67ms  min=2.45ms   med=4.57ms   max=1.4s  p(90)=9.76ms   p(95)=14.63ms
+      { expected_response:true }...: avg=277.66ms min=3.51ms   med=32.4ms   max=1.4s  p(90)=1.28s    p(95)=1.32s
+    http_req_failed................: 98.19% 4362 out of 4442
+    http_reqs......................: 4442   65.476081/s
+
+    EXECUTION
+    iteration_duration.............: avg=274.45ms min=256.77ms med=260.82ms max=2.77s p(90)=271.15ms p(95)=277.46ms
+    iterations.....................: 2191   32.295834/s
+    vus............................: 10     min=0            max=10
+    vus_max........................: 10     min=10           max=10
+
+    NETWORK
+    data_received..................: 815 kB 12 kB/s
+    data_sent......................: 796 kB 12 kB/s
+
+
+
+
+running (1m07.8s), 00/10 VUs, 2191 complete and 0 interrupted iterations
+default Γ£ô [ 100% ] 10 VUs  1m0s
+time="2026-11-28T21:30:08Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+Exception: C:\Users\ESSADEK\Desktop\TT-final\scripts\run-performance.ps1:25
+Line |
+  25 |  . ODE -ne 0){ throw "k6 failed for $id; inspect output and raw JSON." } .
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | k6 failed for 20261128T212900Z-v10-r1; inspect output and raw JSON.
+
+PS>TerminatingError(): "run-performance.ps1 failed (exit code 1). See the console output above."
+>> TerminatingError(): "run-performance.ps1 failed (exit code 1). See the console output above."
+[FAIL] k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s (72s) run-performance.ps1 failed (exit code 1). See the console output above.
+
+=== Event latency: at least 50 stop-to-projection samples ===
+Median: 262.8 ms; p95: 497.9 ms; n=50
+Evidence: C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\event-latency-20261128T213011Z.json
+[PASS] Event latency: at least 50 stop-to-projection samples (70s)
+
+=== Replica comparison: 1 vs 2 Time Service replicas ===
+Starting 1 time-service replica(s), VUs=50, duration=60s
+ Container tt-final-core-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+
+         /\      Grafana   /ΓÇ╛ΓÇ╛/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ΓÇ╛ΓÇ╛\
+  /          \   |   (  |  (ΓÇ╛)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: loadtest\authenticated-timer.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 50 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+Run       [ 100% ] setup()
+default   [   0% ]
+
+running (0m29.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 50 VUs  0m00.1s/1m0s
+
+running (0m30.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 50 VUs  0m01.1s/1m0s
+
+running (0m31.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   4% ] 50 VUs  0m02.1s/1m0s
+
+running (0m32.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   5% ] 50 VUs  0m03.1s/1m0s
+
+running (0m33.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+default   [   7% ] 50 VUs  0m04.1s/1m0s
+time="2026-11-28T21:31:56Z" level=error msg="VU 25: timer start -> HTTP 503 {\"error\":\"timer_create_failed\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 49: timer start -> HTTP 503 {\"error\":\"timer_create_failed\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 25: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 49: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 25: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 49: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 8: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 8: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 1: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 1: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+
+running (0m34.0s), 50/50 VUs, 4 complete and 0 interrupted iterations
+default   [   9% ] 50 VUs  0m05.1s/1m0s
+time="2026-11-28T21:31:56Z" level=error msg="VU 5: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 8: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 5: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 1: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 2: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 2: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 18: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 18: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 46: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 46: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 14: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 14: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 4: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:56Z" level=error msg="VU 4: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 5: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 42: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 42: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 39: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 6: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 6: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 39: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 11: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 11: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 2: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 18: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 46: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 14: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 20: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 45: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 31: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 45: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 9: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 20: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 31: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 4: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 34: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 7: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 9: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 37: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 33: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 44: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 34: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 15: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 37: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 7: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 42: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 33: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 44: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 15: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 28: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 11: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 6: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 39: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 35: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 41: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 28: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 35: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 27: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 41: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 27: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 45: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 20: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 31: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 23: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 23: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 22: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 34: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 9: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 22: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 37: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 7: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+
+running (0m35.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+default   [  10% ] 50 VUs  0m06.1s/1m0s
+time="2026-11-28T21:31:57Z" level=error msg="VU 33: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 43: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 44: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 3: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 50: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 43: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 50: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 3: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 15: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 26: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 10: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 26: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 10: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 36: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 38: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 30: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 24: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 47: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 28: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 36: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 24: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 29: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 47: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 30: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 48: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 38: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 48: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 29: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 35: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 12: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 27: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 19: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 40: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 17: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 32: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 41: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 13: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 21: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 16: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 12: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 17: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 32: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 16: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 21: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 13: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 23: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 19: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 40: entries list -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 22: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 43: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 50: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 3: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 10: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 26: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 30: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 36: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 24: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 47: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 38: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 48: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:57Z" level=error msg="VU 29: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 12: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 17: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 32: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 21: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 19: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 13: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 16: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+time="2026-11-28T21:31:58Z" level=error msg="VU 40: timer start -> HTTP 401 {\"error\":\"unauthorized\"}\n" source=console
+
+running (0m36.0s), 50/50 VUs, 259 complete and 0 interrupted iterations
+default   [  12% ] 50 VUs  0m07.1s/1m0s
+
+running (0m37.0s), 50/50 VUs, 438 complete and 0 interrupted iterations
+default   [  14% ] 50 VUs  0m08.1s/1m0s
+
+running (0m38.0s), 50/50 VUs, 630 complete and 0 interrupted iterations
+default   [  15% ] 50 VUs  0m09.1s/1m0s
+
+running (0m39.0s), 50/50 VUs, 827 complete and 0 interrupted iterations
+default   [  17% ] 50 VUs  0m10.1s/1m0s
+
+running (0m40.0s), 50/50 VUs, 1020 complete and 0 interrupted iterations
+default   [  19% ] 50 VUs  0m11.1s/1m0s
+
+running (0m41.0s), 50/50 VUs, 1217 complete and 0 interrupted iterations
+default   [  20% ] 50 VUs  0m12.1s/1m0s
+
+running (0m42.0s), 50/50 VUs, 1407 complete and 0 interrupted iterations
+default   [  22% ] 50 VUs  0m13.1s/1m0s
+
+running (0m43.0s), 50/50 VUs, 1597 complete and 0 interrupted iterations
+default   [  24% ] 50 VUs  0m14.1s/1m0s
+
+running (0m44.0s), 50/50 VUs, 1786 complete and 0 interrupted iterations
+default   [  25% ] 50 VUs  0m15.1s/1m0s
+
+running (0m45.0s), 50/50 VUs, 1982 complete and 0 interrupted iterations
+default   [  27% ] 50 VUs  0m16.1s/1m0s
+
+running (0m46.0s), 50/50 VUs, 2170 complete and 0 interrupted iterations
+default   [  29% ] 50 VUs  0m17.1s/1m0s
+
+running (0m47.0s), 50/50 VUs, 2370 complete and 0 interrupted iterations
+default   [  30% ] 50 VUs  0m18.1s/1m0s
+
+running (0m48.0s), 50/50 VUs, 2561 complete and 0 interrupted iterations
+default   [  32% ] 50 VUs  0m19.1s/1m0s
+
+running (0m49.0s), 50/50 VUs, 2751 complete and 0 interrupted iterations
+default   [  34% ] 50 VUs  0m20.1s/1m0s
+
+running (0m50.0s), 50/50 VUs, 2931 complete and 0 interrupted iterations
+default   [  35% ] 50 VUs  0m21.1s/1m0s
+
+running (0m51.0s), 50/50 VUs, 3120 complete and 0 interrupted iterations
+default   [  37% ] 50 VUs  0m22.1s/1m0s
+
+running (0m52.0s), 50/50 VUs, 3317 complete and 0 interrupted iterations
+default   [  39% ] 50 VUs  0m23.1s/1m0s
+
+running (0m53.0s), 50/50 VUs, 3483 complete and 0 interrupted iterations
+default   [  40% ] 50 VUs  0m24.1s/1m0s
+
+running (0m54.0s), 50/50 VUs, 3670 complete and 0 interrupted iterations
+default   [  42% ] 50 VUs  0m25.1s/1m0s
+
+running (0m55.0s), 50/50 VUs, 3870 complete and 0 interrupted iterations
+default   [  44% ] 50 VUs  0m26.1s/1m0s
+
+running (0m56.0s), 50/50 VUs, 4070 complete and 0 interrupted iterations
+default   [  45% ] 50 VUs  0m27.1s/1m0s
+
+running (0m57.0s), 50/50 VUs, 4261 complete and 0 interrupted iterations
+default   [  47% ] 50 VUs  0m28.1s/1m0s
+
+running (0m58.0s), 50/50 VUs, 4422 complete and 0 interrupted iterations
+default   [  49% ] 50 VUs  0m29.1s/1m0s
+
+running (0m59.0s), 50/50 VUs, 4620 complete and 0 interrupted iterations
+default   [  50% ] 50 VUs  0m30.1s/1m0s
+
+running (1m00.0s), 50/50 VUs, 4820 complete and 0 interrupted iterations
+default   [  52% ] 50 VUs  0m31.1s/1m0s
+
+running (1m01.0s), 50/50 VUs, 5020 complete and 0 interrupted iterations
+default   [  54% ] 50 VUs  0m32.1s/1m0s
+
+running (1m02.0s), 50/50 VUs, 5204 complete and 0 interrupted iterations
+default   [  55% ] 50 VUs  0m33.1s/1m0s
+
+running (1m03.0s), 50/50 VUs, 5389 complete and 0 interrupted iterations
+default   [  57% ] 50 VUs  0m34.1s/1m0s
+
+running (1m04.0s), 50/50 VUs, 5572 complete and 0 interrupted iterations
+default   [  59% ] 50 VUs  0m35.1s/1m0s
+
+running (1m05.0s), 50/50 VUs, 5772 complete and 0 interrupted iterations
+default   [  60% ] 50 VUs  0m36.1s/1m0s
+
+running (1m06.0s), 50/50 VUs, 5959 complete and 0 interrupted iterations
+default   [  62% ] 50 VUs  0m37.1s/1m0s
+
+running (1m07.0s), 50/50 VUs, 6159 complete and 0 interrupted iterations
+default   [  64% ] 50 VUs  0m38.1s/1m0s
+
+running (1m08.0s), 50/50 VUs, 6344 complete and 0 interrupted iterations
+default   [  65% ] 50 VUs  0m39.1s/1m0s
+
+running (1m09.0s), 50/50 VUs, 6539 complete and 0 interrupted iterations
+default   [  67% ] 50 VUs  0m40.1s/1m0s
+
+running (1m10.0s), 50/50 VUs, 6724 complete and 0 interrupted iterations
+default   [  69% ] 50 VUs  0m41.1s/1m0s
+
+running (1m11.0s), 50/50 VUs, 6915 complete and 0 interrupted iterations
+default   [  70% ] 50 VUs  0m42.1s/1m0s
+
+running (1m12.0s), 50/50 VUs, 7078 complete and 0 interrupted iterations
+default   [  72% ] 50 VUs  0m43.1s/1m0s
+
+running (1m13.0s), 50/50 VUs, 7275 complete and 0 interrupted iterations
+default   [  74% ] 50 VUs  0m44.1s/1m0s
+
+running (1m14.0s), 50/50 VUs, 7474 complete and 0 interrupted iterations
+default   [  75% ] 50 VUs  0m45.1s/1m0s
+
+running (1m15.0s), 50/50 VUs, 7674 complete and 0 interrupted iterations
+default   [  77% ] 50 VUs  0m46.1s/1m0s
+
+running (1m16.0s), 50/50 VUs, 7844 complete and 0 interrupted iterations
+default   [  79% ] 50 VUs  0m47.1s/1m0s
+
+running (1m17.0s), 50/50 VUs, 8037 complete and 0 interrupted iterations
+default   [  80% ] 50 VUs  0m48.1s/1m0s
+
+running (1m18.0s), 50/50 VUs, 8228 complete and 0 interrupted iterations
+default   [  82% ] 50 VUs  0m49.1s/1m0s
+
+running (1m19.0s), 50/50 VUs, 8428 complete and 0 interrupted iterations
+default   [  84% ] 50 VUs  0m50.1s/1m0s
+
+running (1m20.0s), 50/50 VUs, 8625 complete and 0 interrupted iterations
+default   [  85% ] 50 VUs  0m51.1s/1m0s
+
+running (1m21.0s), 50/50 VUs, 8814 complete and 0 interrupted iterations
+default   [  87% ] 50 VUs  0m52.1s/1m0s
+
+running (1m22.0s), 50/50 VUs, 8999 complete and 0 interrupted iterations
+default   [  89% ] 50 VUs  0m53.1s/1m0s
+
+running (1m23.0s), 50/50 VUs, 9181 complete and 0 interrupted iterations
+default   [  90% ] 50 VUs  0m54.1s/1m0s
+
+running (1m24.0s), 50/50 VUs, 9378 complete and 0 interrupted iterations
+default   [  92% ] 50 VUs  0m55.1s/1m0s
+
+running (1m25.0s), 50/50 VUs, 9578 complete and 0 interrupted iterations
+default   [  94% ] 50 VUs  0m56.1s/1m0s
+
+running (1m26.0s), 50/50 VUs, 9778 complete and 0 interrupted iterations
+default   [  95% ] 50 VUs  0m57.1s/1m0s
+
+running (1m27.0s), 50/50 VUs, 9964 complete and 0 interrupted iterations
+default   [  97% ] 50 VUs  0m58.1s/1m0s
+
+running (1m28.0s), 50/50 VUs, 10152 complete and 0 interrupted iterations
+default   [  99% ] 50 VUs  0m59.1s/1m0s
+
+running (1m29.0s), 50/50 VUs, 10328 complete and 0 interrupted iterations
+default Γåô [ 100% ] 50 VUs  1m0s
+
+
+  Γûê THRESHOLDS
+
+    http_req_duration
+    Γ£ô 'p(95)<1500' p(95)=14.32ms
+
+    http_req_failed
+    Γ£ù 'rate<0.02' rate=98.11%
+
+
+  Γûê TOTAL RESULTS
+
+    checks_total.......: 20854  234.108055/s
+    checks_succeeded...: 0.93%  196 out of 20854
+    checks_failed......: 99.06% 20658 out of 20854
+
+    Γ£ô login accepted
+    Γ£ù timer start accepted
+      Γå│  0% ΓÇö Γ£ô 48 / Γ£ù 10330
+    Γ£ù entries listed
+      Γå│  0% ΓÇö Γ£ô 50 / Γ£ù 10328
+    Γ£ô timer stop returned entry
+
+    HTTP
+    http_req_duration..............: avg=18.02ms  min=1.59ms   med=4.5ms    max=4.6s  p(90)=9.64ms   p(95)=14.32ms
+      { expected_response:true }...: avg=649.21ms min=2.89ms   med=53.02ms  max=4.6s  p(90)=4.07s    p(95)=4.43s
+    http_req_failed................: 98.11% 20658 out of 21054
+    http_reqs......................: 21054  236.353265/s
+
+    EXECUTION
+    iteration_duration.............: avg=289.73ms min=255.64ms med=260.37ms max=6.23s p(90)=269.65ms p(95)=277ms
+    iterations.....................: 10378  116.503951/s
+    vus............................: 50     min=0              max=50
+    vus_max........................: 50     min=50             max=50
+
+    NETWORK
+    data_received..................: 3.9 MB 43 kB/s
+    data_sent......................: 3.8 MB 43 kB/s
+
+
+
+
+running (1m29.1s), 00/50 VUs, 10378 complete and 0 interrupted iterations
+default Γ£ô [ 100% ] 50 VUs  1m0s
+time="2026-11-28T21:32:52Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+Exception: C:\Users\ESSADEK\Desktop\TT-final\scripts\compare-replicas.ps1:38
+Line |
+  38 |  . DE -ne 0) { throw "k6 failed in the $replicas-replica run; inspect $s .
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | k6 failed in the 1-replica run; inspect
+     | C:\Users\ESSADEK\Desktop\TT-final\artifacts\experiments\replicas\20261128T213120Z-r1-v50.json.
+
+PS>TerminatingError(): "compare-replicas.ps1 failed (exit code 1). See the console output above."
+>> TerminatingError(): "compare-replicas.ps1 failed (exit code 1). See the console output above."
+[FAIL] Replica comparison: 1 vs 2 Time Service replicas (93s) compare-replicas.ps1 failed (exit code 1). See the console output above.
+
+=== Restore .env and normal configuration (1 Time Service replica) ===
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-core-service-1 Recreate 
+ Container tt-final-core-service-1 Recreated 
+ Container tt-final-gateway-1 Recreate 
+ Container tt-final-gateway-1 Recreated 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Starting 
+ Container tt-final-core-service-1 Started 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-core-service-1 Healthy 
+ Container tt-final-time-service-1 Waiting 
+ Container tt-final-time-service-1 Healthy 
+ Container tt-final-gateway-1 Starting 
+ Container tt-final-gateway-1 Started 
+ Container tt-final-core-service-1 Running 
+ Container tt-final-core-db-1 Running 
+ Container tt-final-time-service-1 Running 
+ Container tt-final-rabbitmq-1 Running 
+ Container tt-final-time-db-1 Running 
+ Container tt-final-time-db-1 Waiting 
+ Container tt-final-core-db-1 Waiting 
+ Container tt-final-rabbitmq-1 Waiting 
+ Container tt-final-core-db-1 Healthy 
+ Container tt-final-rabbitmq-1 Healthy 
+ Container tt-final-core-service-1 Waiting 
+ Container tt-final-time-db-1 Healthy 
+ Container tt-final-core-service-1 Healthy 
+[PASS] Restore .env and normal configuration (1 Time Service replica) (10s)
+
+=== Host details (for the report) ===
+[PASS] Host details (for the report) (3s)
+
+=== Final state: all services up ===
+NAME                       IMAGE                                                                     COMMAND                  SERVICE         CREATED          STATUS                            PORTS
+tt-final-core-db-1         mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   core-db         6 hours ago      Up 6 hours (healthy)              3306/tcp
+tt-final-core-service-1    tt-final-core-service                                                     "/bin/sh /app/dockerΓÇª"   core-service    12 seconds ago   Up 10 seconds (healthy)           8080/tcp
+tt-final-gateway-1         tt-final-gateway                                                          "/app/gateway"           gateway         11 seconds ago   Up 4 seconds (health: starting)   127.0.0.1:9090->9090/tcp
+tt-final-notifications-1   sha256:604e90f4e029667948fc867a88524a5fcfd170d790f54ae0012bcf9e92a87ddd   "/app/notifications"     notifications   6 hours ago      Up 6 hours (healthy)              127.0.0.1:9100->9100/tcp
+tt-final-rabbitmq-1        rabbitmq:3.13-management                                                  "docker-entrypoint.sΓÇª"   rabbitmq        6 hours ago      Up 5 hours (healthy)              127.0.0.1:15672->15672/tcp
+tt-final-report-db-1       mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   report-db       6 hours ago      Up 6 hours (healthy)              3306/tcp
+tt-final-reporting-1       sha256:94ef464208f9140b825d2e6cf0220b45f2b8d54530c45e67f02dd7c08d5180fa   "/app/reporting"         reporting       6 hours ago      Up 5 hours (healthy)              127.0.0.1:9200->9200/tcp
+tt-final-time-db-1         mariadb:11.4                                                              "docker-entrypoint.sΓÇª"   time-db         6 hours ago      Up 6 hours (healthy)              3306/tcp
+tt-final-time-service-1    sha256:9a2a6c665c849396f2370a01a83c28680404aea79a3d957e637f8e1285c23a44   "/app/time-service"      time-service    6 hours ago      Up 5 hours (healthy)              8081/tcp
+tt-final-web-1             sha256:07140b94c308c60e1bfb9aaae69f6b308793fd6f5d2c245b125ef14cac9ff789   "/docker-entrypoint.ΓÇª"   web             6 hours ago      Up 6 hours                        127.0.0.1:5173->80/tcp
+[PASS] Final state: all services up (1s)
+
+==================== SUMMARY ====================
+TimeTracker test-everything summary
+Run: 20261128T212818Z   Branch: distributed-final   Commit: 52b7533 Add F1-F5 failure experiment evidence (all passed) and fix experiment script
+Options: SkipLoad=False LoadOnly=True
+
+PASS      0s  Prerequisites: .env, Docker engine, k6
+PASS     11s  Docker Compose: validate, start, wait for health
+PASS      8s  All 10 services healthy
+PASS      7s  RabbitMQ: user, queues, consumers, dead-letter empty
+PASS     13s  Load setup: raise rate limits in .env (restored at the end)
+FAIL     72s  k6 authenticated load: 10/50/100/200 VUs x 3 repetitions x 60 s  run-performance.ps1 failed (exit code 1). See the console output above.
+PASS     70s  Event latency: at least 50 stop-to-projection samples
+FAIL     93s  Replica comparison: 1 vs 2 Time Service replicas  compare-replicas.ps1 failed (exit code 1). See the console output above.
+PASS     10s  Restore .env and normal configuration (1 Time Service replica)
+PASS      3s  Host details (for the report)
+PASS      1s  Final state: all services up
+
+OVERALL: FAIL  (PASS=9 FAIL=2 SKIP=0)
+Raw experiment files: artifacts\experiments\   Transcript: C:\Users\ESSADEK\Desktop\TT-final\artifacts\test-results\20261128T212818Z-test-everything.txt
+**********************
+PowerShell transcript end
+End time: 20261128213306
+**********************
