@@ -1,0 +1,26 @@
+**********************
+PowerShell transcript start
+Start time: 20261129150600
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: pwsh -ExecutionPolicy Bypass -File scripts\run-all.ps1 -SkipFailures
+Process ID: 27888
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Running authenticated k6: vus=10 repetition=1 duration=60s
+
+PS>TerminatingError(): "k6 failed for 20261129T150600Z-v10-r1; inspect output and raw JSON."
+**********************
+PowerShell transcript end
+End time: 20261129150726
+**********************

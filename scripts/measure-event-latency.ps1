@@ -87,10 +87,12 @@ try {
         Write-Progress -Activity 'Measuring event-to-report latency' -Status "$i / $SampleCount" -PercentComplete (100 * $i / $SampleCount)
     }
     $delays = [double[]]@($samples | ForEach-Object { [double]$_.delayMs })
+    $totalEventsDelivered = 0
+    foreach ($sample in $samples) { $totalEventsDelivered += [int]$sample.eventsDelivered }
     $result = [ordered]@{
         experiment = 'timer.stopped to reporting projection visible'
         baseUrl = $BaseUrl; workspaceId = $workspaceId; sampleCount = $SampleCount
-        entriesWritten = $samples.Count; eventsDelivered = [int](($samples | Measure-Object -Property eventsDelivered -Sum).Sum); zeroEventLoss = (@($samples | Where-Object { -not $_.zeroEventLoss }).Count -eq 0)
+        entriesWritten = $samples.Count; eventsDelivered = $totalEventsDelivered; zeroEventLoss = (@($samples | Where-Object { -not $_.zeroEventLoss }).Count -eq 0)
         medianMs = Get-Percentile $delays 0.50
         p95Ms = Get-Percentile $delays 0.95
         samples = @($samples)
@@ -104,7 +106,9 @@ try {
     Write-Host "Median: $($result.medianMs) ms; p95: $($result.p95Ms) ms; n=$SampleCount"
     Write-Host "Evidence: $((Resolve-Path $EvidencePath).Path)"
 } catch {
-    $failure = [ordered]@{ experiment = 'timer.stopped to reporting projection visible'; sampleCountRequested = $SampleCount; entriesWritten = $samples.Count; eventsDelivered = [int](($samples | Measure-Object -Property eventsDelivered -Sum).Sum); zeroEventLoss = $false; httpRequests = @($httpCalls); collectedSamples = @($samples); error = $_.Exception.Message; collectedAt = [DateTime]::UtcNow.ToString('o') }
+    $totalEventsDelivered = 0
+    foreach ($sample in $samples) { $totalEventsDelivered += [int]$sample.eventsDelivered }
+    $failure = [ordered]@{ experiment = 'timer.stopped to reporting projection visible'; sampleCountRequested = $SampleCount; entriesWritten = $samples.Count; eventsDelivered = $totalEventsDelivered; zeroEventLoss = $false; httpRequests = @($httpCalls); collectedSamples = @($samples); error = $_.Exception.Message; collectedAt = [DateTime]::UtcNow.ToString('o') }
     $parent = Split-Path -Parent $EvidencePath
     if ($parent) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
     $failure | ConvertTo-Json -Depth 12 | Set-Content -Encoding utf8 $EvidencePath

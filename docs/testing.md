@@ -1,76 +1,65 @@
-# Tests and experiments
+# Testing
 
-Run the steps below in order from the repository root. No experiment result is considered complete unless its timestamped raw output is saved under `artifacts/experiments/`.
+## Unit tests
 
-## Prerequisites
+Each service is its own Go module:
 
-- Windows 10/11, PowerShell 7, Docker Desktop using Linux containers, and Docker Compose v2.
-- Go version declared by the project modules, Python 3.10+, Node.js/npm, and `k6` on `PATH`.
-- Python document dependencies: `python -m pip install -r docs/requirements.txt`.
-- The `run-all.ps1` runner needs an available Docker Engine and free ports 5173, 9090, 9100, 9200, and 15672.
+```bash
+for m in core-service time-service gateway reporting notifications; do
+  (cd "$m" && go test ./...)
+done
+```
 
-## Exact command order (Windows)
+They use local fakes and need no containers. They cover plan limits and authentication (Core), the membership cache and outbox relay (Time), request routing and rate limiting (Gateway), and consumer idempotency (Reporting, Notifications).
 
-1. Configure the development environment and replace the example secrets in `.env`:
+Optional integration tests, skipped unless the environment variable is set (they need a running RabbitMQ and/or MariaDB):
 
-   ```powershell
-   Copy-Item .env.example .env
-   notepad .env
-   ```
+- Core publisher → RabbitMQ: `TEST_AMQP_URL`
+- Reporting → RabbitMQ → MariaDB: `TEST_REPORTING_DSN`, `TEST_AMQP_URL`
+- Core API against MariaDB: `TEST_DB_DSN` (**wipes** the target database)
 
-2. Run the Go unit suite in each module. These tests use local fakes and do not start service containers:
+## Scripts
 
-   ```powershell
-   foreach ($module in @('core-service','time-service','gateway','reporting','notifications')) {
-     Push-Location $module
-     go test ./...
-     if ($LASTEXITCODE -ne 0) { throw "Go tests failed in $module" }
-     Pop-Location
-   }
-   ```
+The scripts are written for PowerShell 7 and need a running stack (`docker compose up -d --build`). k6 is required for load tests. Raw output is written to `artifacts/` (git-ignored).
 
-3. Set a temporary password used only for generated load-test accounts, then run the full student workflow:
+| Script | What it does |
+|---|---|
+| `scripts/run-all-tests.ps1` / `.sh` | Go unit tests for all modules, then Compose validation and the end-to-end chain |
+| `scripts/integration-chain.ps1` | Register → start/stop a timer → check the reporting projection → check the notification journal |
+| `scripts/run-failure-experiments.ps1` | Failure scenarios F1–F5 (see below) |
+| `scripts/run-performance.ps1` | Authenticated k6 load test at 10, 50, 100 and 200 virtual users, 3 repetitions each |
+| `scripts/measure-event-latency.ps1` | At least 50 samples of timer-stop → projection latency |
+| `scripts/compare-replicas.ps1` | One versus two Time Service replicas under the same load |
+| `scripts/run-all.ps1` / `.sh` | The whole suite above, adjusting rate limits for the run and restoring `.env` afterwards |
+| `scripts/demo-broker-outage.ps1` | Interactive RabbitMQ outage demo |
+| `scripts/summarize-results.py` | Fills the measured-results section of `docs/results.md` from `artifacts/experiments/` |
+| `scripts/plot-performance.py` | Plots k6, latency and replica results (`pip install -r scripts/requirements-plots.txt`) |
+| `scripts/publish-results.py` | Copies raw evidence to `docs/results/`, draws the charts, updates `docs/results.md` (see [performance.md](performance.md)) |
+| `scripts/git-contributions.py` | Writes `docs/git-contributions.md` from `git log` |
+| `scripts/check-deliverables.py` | Checks the repository against the brief's deliverables list |
+| `scripts/k6/authenticated-timer.js` | The k6 workload used by the performance scripts |
 
-   ```powershell
-   $env:TEST_PASSWORD = 'Choose-A-Temporary-Run-Password'
-   .\scripts\run-all.ps1
-   ```
+Typical full run:
 
-   The runner validates Compose, builds and starts the stack, waits for health, runs authenticated E2E, F1–F5, k6 at 10/50/100/200 VUs with three repetitions each, collects at least 50 stop-to-projection samples, compares one and two Time Service replicas, then records host details. It writes timestamped raw files in `artifacts/experiments/`. It temporarily adjusts the auth and Gateway rate limits in `.env`, restores the original file, and recreates those services at the end.
+```powershell
+Copy-Item .env.example .env
+$env:TEST_PASSWORD = 'choose-a-temporary-password'   # used only for generated k6 accounts
+.\scripts\run-all.ps1
+python scripts/summarize-results.py   # updates docs/results.md
+```
 
-4. Generate the graphs, Markdown/LaTeX tables, requirements matrix, report PDF (maximum 20 pages), and presentation PDF/PPTX from the collected raw files:
+## Failure scenarios
 
-   ```powershell
-   npm --prefix docs install
-   python -m pip install -r docs/requirements.txt
-   python scripts/generate-results.py
-   ```
+| ID | Scenario | Expected result |
+|---|---|---|
+| F1 | Stop RabbitMQ, write an entry, restart the broker | Entry saved; event delivered after recovery; no loss |
+| F2 | Stop Reporting, write an entry, restart it | Backlog is projected after restart |
+| F3 | Stop Core, call Time before and after the cache TTL | `200` while cached, JSON `503` after expiry |
+| F4 | Kill the Time Service during activity | State and pending events survive; delivery resumes |
+| F5 | Re-publish an event with an existing `event_id` | Duplicate ignored by the consumers |
 
-5. Shut down the student-run stack when finished:
+Recorded results: [results.md](results.md).
 
-   ```powershell
-   docker compose down
-   ```
+## Continuous integration
 
-The Bash entry point is `bash scripts/run-all.sh`; it requires Docker, `pwsh`, `k6`, and the same `TEST_PASSWORD` environment variable. Both runners invoke the PowerShell experiment scripts to keep the collection logic shared.
-
-## Output and interpretation
-
-- k6 summaries: `artifacts/experiments/performance/` (12 JSON files at the default settings).
-- F1–F5: `artifacts/experiments/failures/`.
-- Event latency: `artifacts/experiments/event-latency-*.json`.
-- Replica comparison: `artifacts/experiments/replicas/`.
-- Host details and transcripts: `artifacts/experiments/` and each experiment subfolder.
-- Generated plots/tables: `docs/results/`; generated report, matrix, and presentation: `docs/`.
-
-The result generator reads only `artifacts/experiments/`. It ignores archived `evidence/` data. Missing or incomplete measurements appear as **NOT EXECUTED**, not as sample values.
-
-## Troubleshooting
-
-- **Docker engine unavailable:** start Docker Desktop, switch to Linux containers, then check `docker info`. The run script does not start a daemon.
-- **Compose health wait times out:** run `docker compose ps` and `docker compose logs --tail 100 core-service time-service gateway reporting notifications`; check ports and the `.env` DSNs/secrets.
-- **401/403 in the authenticated chain:** clear stale browser cookies, use the Gateway URL, and check that `JWT_SECRET` and `CORE_SERVICE_TOKEN` match across Core and Time.
-- **Membership 503:** confirm Core is healthy and `TIME_SERVICE_URL` / `CORE_SERVICE_URL` resolve to Compose service names. With Core stopped, an expired membership cache correctly returns 503.
-- **RabbitMQ connection or F1 recovery failure:** check the configured `RABBITMQ_USER` and `RABBITMQ_PASSWORD` match in all services; inspect `docker compose logs rabbitmq time-service reporting notifications`.
-- **k6 rate limit or missing binary:** install k6 and keep `TEST_PASSWORD` set. The full runner adjusts configured rate limits for its run; if running `run-performance.ps1` alone, set the documented limits in `.env` and recreate Core/Gateway first.
-- **Report still says NOT EXECUTED:** confirm the raw JSON files exist under the documented experiment folders, then rerun `python scripts/generate-results.py`.
+`.github/workflows/ci.yml` runs `go vet` and `go test` for every Go module, lints and builds the frontend, and validates and builds the Compose stack on each push and pull request.

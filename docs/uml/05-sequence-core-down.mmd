@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant T as Time Service
+  participant C as Core Service
+  Note over C: Core is stopped
+  B->>T: request (membership still cached, TTL 45 s)
+  T-->>B: 200 (authorized from cache)
+  Note over T: cache TTL expires
+  B->>T: request
+  T->>C: GET membership
+  C--xT: unreachable
+  T-->>B: 503 workspace_authorization_unavailable (fail closed)

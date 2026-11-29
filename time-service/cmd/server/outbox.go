@@ -8,6 +8,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
+	"sync"
 	"time"
 
 	amqp "github.com/rabbitmq/amqp091-go"
@@ -57,6 +59,8 @@ type eventEnvelope struct {
 	Data      entryEvent `json:"data"`
 }
 
+const eventExchange = "timetracker.events"
+
 func newEventID() (string, error) {
 	value := make([]byte, 16)
 	if _, err := rand.Read(value); err != nil {
@@ -95,7 +99,7 @@ type outboxStore interface {
 type sqlOutboxStore struct{ db *sql.DB }
 
 func (s sqlOutboxStore) pending(ctx context.Context, limit int) ([]outboxRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT event_id,routing_key,payload FROM outbox_events WHERE sent_at IS NULL ORDER BY outbox_id LIMIT ?", limit)
+	rows, err := s.db.QueryContext(ctx, "SELECT event_id,routing_key,payload FROM outbox_events WHERE sent_at IS NULL ORDER BY created_at,outbox_id LIMIT ?", limit)
 	if err != nil {
 		return nil, err
 	}
@@ -116,6 +120,20 @@ func (s sqlOutboxStore) markSent(ctx context.Context, eventID string, sentAt tim
 	return err
 }
 
+func (s sqlOutboxStore) markBatchSent(ctx context.Context, rows []outboxRow, sentAt time.Time) error {
+	if len(rows) == 0 {
+		return nil
+	}
+	placeholders := strings.TrimSuffix(strings.Repeat("?,", len(rows)), ",")
+	args := make([]any, 0, len(rows)+1)
+	args = append(args, sentAt.UTC())
+	for _, row := range rows {
+		args = append(args, row.eventID)
+	}
+	_, err := s.db.ExecContext(ctx, "UPDATE outbox_events SET sent_at=? WHERE sent_at IS NULL AND event_id IN ("+placeholders+")", args...)
+	return err
+}
+
 type eventPublisher interface {
 	Publish(context.Context, string, []byte) error
 }
@@ -124,6 +142,24 @@ func relayBatch(ctx context.Context, store outboxStore, publisher eventPublisher
 	rows, err := store.pending(ctx, 100)
 	if err != nil {
 		return err
+	}
+	if batchPublisher, ok := publisher.(interface {
+		PublishBatch(context.Context, []outboxRow) error
+	}); ok {
+		if err := batchPublisher.PublishBatch(ctx, rows); err != nil {
+			return err
+		}
+		if batchStore, ok := store.(interface {
+			markBatchSent(context.Context, []outboxRow, time.Time) error
+		}); ok {
+			return batchStore.markBatchSent(ctx, rows, now().UTC())
+		}
+		for _, row := range rows {
+			if err := store.markSent(ctx, row.eventID, now().UTC()); err != nil {
+				return err
+			}
+		}
+		return nil
 	}
 	for _, row := range rows {
 		if err := publisher.Publish(ctx, row.routingKey, row.payload); err != nil {
@@ -161,38 +197,87 @@ func runOutboxRelay(ctx context.Context, store outboxStore, publisher eventPubli
 	}
 }
 
-type rabbitPublisher struct{ url string }
+type rabbitPublisher struct {
+	url      string
+	mu       sync.Mutex
+	conn     *amqp.Connection
+	channel  *amqp.Channel
+	confirms <-chan amqp.Confirmation
+}
 
-func (p rabbitPublisher) Publish(ctx context.Context, routingKey string, body []byte) error {
+func (p *rabbitPublisher) close() {
+	if p.channel != nil {
+		_ = p.channel.Close()
+		p.channel = nil
+	}
+	if p.conn != nil {
+		_ = p.conn.Close()
+		p.conn = nil
+	}
+	p.confirms = nil
+}
+
+func (p *rabbitPublisher) connect() error {
+	if p.conn != nil && !p.conn.IsClosed() && p.channel != nil && !p.channel.IsClosed() {
+		return nil
+	}
+	p.close()
 	conn, err := amqp.Dial(p.url)
 	if err != nil {
 		return err
 	}
-	defer conn.Close()
 	channel, err := conn.Channel()
 	if err != nil {
+		_ = conn.Close()
 		return err
 	}
-	defer channel.Close()
-	if err := channel.ExchangeDeclare("timetracker.events", "topic", true, false, false, false, nil); err != nil {
+	if err := channel.ExchangeDeclare(eventExchange, "topic", true, false, false, false, nil); err != nil {
+		_ = channel.Close()
+		_ = conn.Close()
 		return err
 	}
 	if err := channel.Confirm(false); err != nil {
+		_ = channel.Close()
+		_ = conn.Close()
 		return err
 	}
-	confirms := channel.NotifyPublish(make(chan amqp.Confirmation, 1))
-	if err := channel.PublishWithContext(ctx, "timetracker.events", routingKey, false, false, amqp.Publishing{
-		ContentType: "application/json", DeliveryMode: amqp.Persistent, Timestamp: time.Now().UTC(), Body: body,
-	}); err != nil {
-		return err
-	}
-	select {
-	case <-ctx.Done():
-		return ctx.Err()
-	case confirmation, ok := <-confirms:
-		if !ok || !confirmation.Ack {
-			return errors.New("RabbitMQ did not confirm publish")
-		}
+	p.conn, p.channel = conn, channel
+	p.confirms = channel.NotifyPublish(make(chan amqp.Confirmation, 100))
+	return nil
+}
+
+func (p *rabbitPublisher) Publish(ctx context.Context, routingKey string, body []byte) error {
+	return p.PublishBatch(ctx, []outboxRow{{routingKey: routingKey, payload: body}})
+}
+
+func (p *rabbitPublisher) PublishBatch(ctx context.Context, rows []outboxRow) error {
+	if len(rows) == 0 {
 		return nil
 	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if err := p.connect(); err != nil {
+		return err
+	}
+	for _, row := range rows {
+		if err := p.channel.PublishWithContext(ctx, eventExchange, row.routingKey, false, false, amqp.Publishing{
+			ContentType: "application/json", DeliveryMode: amqp.Persistent, Timestamp: time.Now().UTC(), Body: row.payload,
+		}); err != nil {
+			p.close()
+			return err
+		}
+	}
+	for range rows {
+		select {
+		case <-ctx.Done():
+			p.close()
+			return ctx.Err()
+		case confirmation, ok := <-p.confirms:
+			if !ok || !confirmation.Ack {
+				p.close()
+				return errors.New("RabbitMQ did not confirm publish")
+			}
+		}
+	}
+	return nil
 }

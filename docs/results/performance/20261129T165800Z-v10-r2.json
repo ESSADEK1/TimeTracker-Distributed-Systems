@@ -1,0 +1,198 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "count": 1430,
+            "rate": 21.626266670666265
+        },
+        "http_req_receiving": {
+            "p(95)": 0.7701949999999997,
+            "avg": 0.20509783216783223,
+            "min": 0,
+            "med": 0,
+            "max": 11.9823,
+            "p(90)": 0.61844
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 34.9913,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.03944083916083918
+        },
+        "http_req_sending": {
+            "avg": 0.022386013986013982,
+            "min": 0,
+            "med": 0,
+            "max": 1.5212,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 23.129497552447543,
+            "min": 3.0666,
+            "med": 13.08825,
+            "max": 896.5746,
+            "p(90)": 19.53287000000001,
+            "p(95)": 24.300134999999983
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.005546573426573426,
+            "min": 0,
+            "med": 0,
+            "max": 1.1046,
+            "p(90)": 0
+        },
+        "data_sent": {
+            "count": 612850,
+            "rate": 9268.291978404071
+        },
+        "checks": {
+            "passes": 1390,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "value": 10,
+            "min": 0,
+            "max": 10
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 1430,
+            "thresholds": {
+                "rate<0.02": false
+            },
+            "value": 0
+        },
+        "iteration_duration": {
+            "avg": 1311.8396528260885,
+            "min": 1280.4691,
+            "med": 1288.94315,
+            "max": 2204.1117,
+            "p(90)": 1308.15617,
+            "p(95)": 1331.3804049999999
+        },
+        "data_received": {
+            "count": 4640040,
+            "rate": 70172.54713465615
+        },
+        "http_req_duration": {
+            "p(95)": 24.300134999999983,
+            "avg": 23.129497552447543,
+            "min": 3.0666,
+            "med": 13.08825,
+            "max": 896.5746,
+            "p(90)": 19.53287000000001,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "iterations": {
+            "count": 460,
+            "rate": 6.95670116678775
+        },
+        "http_req_waiting": {
+            "p(90)": 19.14961000000001,
+            "p(95)": 23.987985,
+            "avg": 22.90201370629371,
+            "min": 2.9724,
+            "med": 12.8895,
+            "max": 896.5746
+        }
+    },
+    "setup_data": {
+        "accounts": [
+            {
+                "workspaceId": 1318,
+                "email": "k6-20261129T165800Z-v10-r2-1@example.test"
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-2@example.test",
+                "workspaceId": 1319
+            },
+            {
+                "workspaceId": 1320,
+                "email": "k6-20261129T165800Z-v10-r2-3@example.test"
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-4@example.test",
+                "workspaceId": 1321
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-5@example.test",
+                "workspaceId": 1322
+            },
+            {
+                "workspaceId": 1323,
+                "email": "k6-20261129T165800Z-v10-r2-6@example.test"
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-7@example.test",
+                "workspaceId": 1324
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-8@example.test",
+                "workspaceId": 1325
+            },
+            {
+                "email": "k6-20261129T165800Z-v10-r2-9@example.test",
+                "workspaceId": 1326
+            },
+            {
+                "workspaceId": 1327,
+                "email": "k6-20261129T165800Z-v10-r2-10@example.test"
+            }
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "login accepted": {
+                "name": "login accepted",
+                "path": "::login accepted",
+                "id": "5327ffaabed6188117b7a85c3b56fc85",
+                "passes": 10,
+                "fails": 0
+            },
+            "timer start accepted": {
+                "path": "::timer start accepted",
+                "id": "d7a3b05e4a7a9b5df85a18d22b882df7",
+                "passes": 460,
+                "fails": 0,
+                "name": "timer start accepted"
+            },
+            "timer stop returned entry": {
+                "passes": 460,
+                "fails": 0,
+                "name": "timer stop returned entry",
+                "path": "::timer stop returned entry",
+                "id": "f439189769a8a00bc34bf2bd1ebb9fee"
+            },
+            "entries listed": {
+                "name": "entries listed",
+                "path": "::entries listed",
+                "id": "edd743bce720e1f55e3e51c391ae24c2",
+                "passes": 460,
+                "fails": 0
+            }
+        }
+    }
+}

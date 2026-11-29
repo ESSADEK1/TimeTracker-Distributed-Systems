@@ -1,7 +1,7 @@
-param(
+﻿param(
     [string]$BaseUrl = 'http://localhost:9090',
     [string]$NotificationsUrl = 'http://localhost:9100',
-    [string]$EvidencePath = '.\evidence\integration-chain.json',
+    [string]$EvidencePath = '.\artifacts\integration-chain.json',
     [int]$ProjectionTimeoutSeconds = 45
 )
 

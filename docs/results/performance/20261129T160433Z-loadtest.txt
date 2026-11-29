@@ -1,0 +1,35 @@
+**********************
+PowerShell transcript start
+Start time: 20261129160433
+Username: OUSSAMA\ESSADEK
+RunAs User: OUSSAMA\ESSADEK
+Configuration Name: 
+Machine: OUSSAMA (Microsoft Windows NT 10.0.26340.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.dll -ExecutionPolicy Bypass -File C:/Users/ESSADEK/Documents/Codex/2026-11-29/hy/work/run-targeted-load.ps1
+Process ID: 19400
+PSVersion: 7.6.9
+PSEdition: Core
+GitCommitId: 7.6.9
+OS: Microsoft Windows 10.0.26340
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Running authenticated k6: vus=100 repetition=1 duration=60s
+
+Running authenticated k6: vus=100 repetition=2 duration=60s
+
+Running authenticated k6: vus=100 repetition=3 duration=60s
+
+Running authenticated k6: vus=200 repetition=1 duration=60s
+
+Running authenticated k6: vus=200 repetition=2 duration=60s
+
+Running authenticated k6: vus=200 repetition=3 duration=60s
+
+**********************
+PowerShell transcript end
+End time: 20261129162026
+**********************

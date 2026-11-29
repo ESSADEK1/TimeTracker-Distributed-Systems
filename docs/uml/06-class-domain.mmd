@@ -1,0 +1,69 @@
+classDiagram
+  direction LR
+  class User {
+    +id
+    +name
+    +email
+  }
+  class Workspace {
+    +id
+    +name
+  }
+  class WorkspaceMember {
+    +workspace_id
+    +user_id
+    +role
+  }
+  class Project {
+    +id
+    +workspace_id
+    +name
+  }
+  class Task {
+    +id
+    +workspace_id
+    +title
+  }
+  class TimeEntry {
+    +id
+    +workspace_id
+    +user_id
+    +project_id
+    +task_id
+    +start_at
+    +end_at
+    +billable
+    +tags
+    +snapshots
+  }
+  class OutboxEvent {
+    +event_id
+    +outbox_id
+    +routing_key
+    +payload
+    +sent_at
+  }
+  class ReportEvent {
+    +event_id
+    +event_type
+    +entry_id
+    +minutes
+  }
+  class TimeEntryProjection {
+    +entry_id
+    +workspace_id
+    +minutes
+    +deleted
+  }
+  User "1" -- "*" WorkspaceMember
+  Workspace "1" -- "*" WorkspaceMember
+  Workspace "1" -- "*" Project
+  Project "1" -- "*" Task
+  TimeEntry "*" ..> "1" Workspace : id only
+  TimeEntry "*" ..> "0..1" Project : id only
+  TimeEntry "1" -- "*" OutboxEvent : same transaction
+  OutboxEvent ..> ReportEvent : AMQP
+  ReportEvent "*" -- "1" TimeEntryProjection : folds into
+  note for TimeEntry "Time Service database"
+  note for Workspace "Core Service database"
+  note for ReportEvent "Reporting database"

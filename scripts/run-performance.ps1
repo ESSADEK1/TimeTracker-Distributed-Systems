@@ -21,7 +21,7 @@ foreach($vus in $Levels){ for($rep=1;$rep -le $Repetitions;$rep++){
   $id="$runId-v$vus-r$rep"
   $out="artifacts/experiments/performance/$id.json"
   Write-Host "Running authenticated k6: vus=$vus repetition=$rep duration=${DurationSeconds}s"
-  & $k6 run --vus $vus --duration "${DurationSeconds}s" --summary-export $out -e "BASE_URL=http://localhost:9090" -e "VUS=$vus" -e "DURATION=${DurationSeconds}s" -e "RUN_ID=$id" -e "TEST_PASSWORD=$env:TEST_PASSWORD" loadtest\authenticated-timer.js
+  & $k6 run --vus $vus --duration "${DurationSeconds}s" --summary-export $out -e "BASE_URL=http://localhost:9090" -e "VUS=$vus" -e "DURATION=${DurationSeconds}s" -e "RUN_ID=$id" -e "TEST_PASSWORD=$env:TEST_PASSWORD" scripts\k6\authenticated-timer.js
   if($LASTEXITCODE -ne 0){ throw "k6 failed for $id; inspect output and raw JSON." }
 }}
 Stop-Transcript | Out-Null

@@ -56,5 +56,5 @@ set_env() {
     echo '--- OS ---'
     uname -a
   } > "$out/$stamp-host-info.txt" 2>&1
-  echo "Raw experiments saved under $out; run python scripts/generate-results.py after measurements."
+  echo "Raw experiments saved under $out; plot k6 results with scripts/plot-performance.py."
 } 2>&1 | tee "$transcript"

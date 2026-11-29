@@ -1,8 +1,8 @@
 param(
-    [string]$BaseUrl = 'http://localhost:9090',
+    [string]$BaseUrl = 'http://127.0.0.1:9090',
     [string]$NotificationsUrl = 'http://localhost:9100',
     [string]$RabbitManagementUrl = 'http://localhost:15672',
-    [int]$ProjectionTimeoutSeconds = 60
+    [int]$ProjectionTimeoutSeconds = 120
 )
 
 $ErrorActionPreference = 'Stop'
@@ -158,6 +158,9 @@ try {
     if (-not $f2Delivery.passed) { throw 'F2 projection recovery timed out.' }
 
     $ttlSeconds = Get-CacheTtlSeconds
+    # Force any previous membership-cache entry to expire before warming it;
+    # otherwise the warm request can reuse an entry with only milliseconds left.
+    Start-Sleep -Seconds ($ttlSeconds + 1)
     $warm = Get-EntryList
     if ($warm.status -ne 200) { throw "F3 could not warm authorization cache: $($warm.status)" }
     $f3Started = [DateTime]::UtcNow

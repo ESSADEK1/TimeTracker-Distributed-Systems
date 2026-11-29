@@ -1,0 +1,1 @@
+gateway-1  | 2026/11/29 15:07:26 gateway listening on :9090, forwarding to http://core-service:8080

@@ -1,21 +1,25 @@
 # Event contract
 
-Exchange: `timetracker.events` (topic). Each message is persistent JSON stored in Time Service's outbox in the same transaction as the related entry change.
+Events are published by the Time Service to the topic exchange `timetracker.events`. Each message is persistent JSON that was first stored in the Time Service **outbox**, in the same transaction as the entry change.
 
-Current routing keys:
+## Routing keys
 
-- `time_entry.created`
-- `timer.stopped`
-- `time_entry.deleted`
+| Routing key | Emitted when |
+|---|---|
+| `time_entry.created` | A manual entry is created, or a timer is started |
+| `timer.stopped` | A running timer is stopped |
+| `time_entry.deleted` | An entry is deleted |
 
-Envelope:
+The `event_type` field must equal the AMQP routing key.
+
+## Envelope
 
 ```json
 {
-  "event_id": "stable UUID generated once and persisted in the outbox",
+  "event_id": "stable UUID, generated once and persisted in the outbox",
   "event_type": "timer.stopped",
-  "occurred_at": "UTC timestamp",
-  "request_id": "optional correlation ID",
+  "occurred_at": "2026-11-28T16:03:12Z",
+  "request_id": "optional correlation ID from the gateway",
   "data": {
     "entryId": 1,
     "workspaceId": 1,
@@ -23,10 +27,26 @@ Envelope:
     "projectId": null,
     "taskId": null,
     "minutes": 1,
-    "startAt": "UTC timestamp",
-    "endAt": "UTC timestamp"
+    "startAt": "2026-11-28T16:02:10Z",
+    "endAt": "2026-11-28T16:03:12Z"
   }
 }
 ```
 
-The full data object also carries the time-entry display snapshots used by consumers. The `event_type` must equal the AMQP routing key. Consumers validate required IDs and routes, commit before ACK, and deduplicate by `event_id`. Invalid/poison events are rejected without requeue and go to the configured DLQ. Broker behavior is configured in `rabbitmq/definitions.json` but has not been exercised live in this preparation session.
+`data` also carries display snapshots (user name and colour, project, client and task names, hourly rate, description, billable flag, tags) so consumers do not need to call back into Core or Time.
+
+## Topology (`rabbitmq/definitions.json`)
+
+| Object | Purpose |
+|---|---|
+| Exchange `timetracker.events` (topic, durable) | Entry point for all events |
+| Queue `reporting` (durable) | Bound to the three routing keys; consumed by Reporting |
+| Queue `notifications` (durable) | Bound to the same routing keys; consumed by Notifications |
+| Exchange `timetracker.events.dlx` (direct) and queue `dead-letter` | Receives rejected (poison) messages |
+
+## Consumer rules
+
+- Validate the required IDs and that the routing key matches `event_type`.
+- Persist first, acknowledge afterwards.
+- Deduplicate on `event_id`; a repeated event is a no-op.
+- Reject invalid payloads without requeue so they land in the dead-letter queue. Transient errors (for example a database outage) are requeued.

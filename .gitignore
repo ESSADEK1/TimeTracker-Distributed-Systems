@@ -1,4 +1,4 @@
-# Secret files
+# Secrets
 .env
 *.local
 *.pem
@@ -6,10 +6,12 @@
 
 # Dependencies and build output
 node_modules/
-frontend/node_modules/
 frontend/dist/
 **/bin/
 coverage/
+
+# Local run output (experiment transcripts, test logs)
+artifacts/
 
 # Runtime data and caches
 uploads/
@@ -17,6 +19,8 @@ uploads/
 *.sqlite
 __pycache__/
 *.pyc
+
+# OS / editor
 .DS_Store
 Thumbs.db
 .vscode/

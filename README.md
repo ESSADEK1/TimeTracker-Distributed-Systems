@@ -2,18 +2,16 @@
 
 <img src="docs/brand/app-icon.svg" alt="TimeTracker logo" width="72"/>
 
-# TimeTracker
+# TimeTracker — Distributed Systems
 
-### Plan the work. Track every minute.
-
-Kanban boards and time tracking in one app, so every task knows how long it took<br/>and every hour knows what it was for. Built for freelancers, startups and enterprises.
+**Kanban boards and time tracking, rebuilt as a set of independent services that communicate over REST and asynchronous messaging.**
 
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)
-![MariaDB](https://img.shields.io/badge/MariaDB-11+-003545?logo=mariadb&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-11.4-003545?logo=mariadb&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3.13-FF6600?logo=rabbitmq&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-ready-2496ED?logo=docker&logoColor=white)
 
 <img src="docs/screenshots/home.jpg" alt="TimeTracker landing page" width="100%"/>
 
@@ -21,316 +19,191 @@ Kanban boards and time tracking in one app, so every task knows how long it took
 
 ---
 
-## Highlights
+## Overview
 
-| | |
+TimeTracker is a time-tracking and Kanban application (projects, boards, timers, timesheets, reports, teams, plans). This repository takes the original monolith and splits it into **independent services**, each with its own database, connected through a gateway, internal REST calls and a RabbitMQ event bus.
+
+Distributed-systems features implemented here:
+
+| Concern | How it is solved |
 |---|---|
-| **Boards** | Projects, multiple Kanban boards, drag-and-drop cards, checklists, comments, labels, due dates, priorities and estimates. Every card has a one-tap ▶ timer and a tracked-vs-estimate meter. |
-| **Time tracking** | The **Pulse bar** (a global timer: one running timer per user, enforced by the database), manual entries, a timesheet, a week calendar, tags, billable flags and Pomodoro **focus mode**. |
-| **Today dashboard** | The **Day Ring** (a 24h clock of your tracked time), the **Time River** (your week as a timeline you can click to edit and drag to resize), a focus list, project health and live "who's tracking now" presence. |
-| **Reports** | Hours by day, project, member, client and tag, billable amounts, CSV export, a PDF export studio, invoice summaries and saved filters. |
-| **Teams** | Invites, roles (owner / admin / member / guest), timesheet approvals and a workspace audit log. |
-| **Command palette** | <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> searches tasks and projects, starts timers and jumps anywhere. |
-| **Plans** | Free (forever), Pro, Business and Enterprise. Limits are enforced server-side, and platform admins can grant any plan without payment. |
-| **Everywhere** | Light and dark themes in black and white with one brand color (four alternatives in Settings), responsive down to phone width with a native-style bottom nav. |
+| **Service ownership** | Core owns identity and workspaces; Time owns time entries. One MariaDB database per service, no cross-service foreign keys. |
+| **Reliable events** | Transactional **outbox**: an entry change and its event are committed in one SQL transaction, then relayed to RabbitMQ with publisher confirms and retry. |
+| **Idempotent consumers** | Reporting and Notifications deduplicate on `event_id` and acknowledge only after persisting. Poison messages go to a dead-letter queue. |
+| **Cross-service authorization** | Time validates the user's JWT and checks workspace membership against Core, cached with a configurable TTL. If Core is down and the cache has expired, Time fails closed with a JSON `503`. |
+| **Single entry point** | A Go gateway routes browser traffic, adds `X-Request-ID` and rate-limits clients. |
+| **Reproducible deployment** | One `docker compose up` starts everything, with health checks and named volumes. |
+
+The failure scenarios (broker down, consumer down, Core down, Time Service killed, duplicate delivery) were run against the live stack and all passed; see [docs/results.md](docs/results.md).
 
 ---
 
-## Tour
+## Architecture
 
-### Today: Day Ring, weekly goal and Time River
-Your day as a 24-hour clock, your week against a goal, and every entry on a timeline you can click to edit or drag to resize.
+```mermaid
+flowchart LR
+  Browser[React web app] --> Gateway[Gateway :9090]
+  Gateway --> Core[Core Service]
+  Gateway --> Time[Time Service]
+  Core --> CoreDB[(Core DB)]
+  Time --> TimeDB[(Time DB + outbox)]
+  Time -- membership, cached with TTL --> Core
+  Core -- dashboards and reports --> Time
+  TimeDB -- relay, publisher confirms --> MQ{{RabbitMQ<br/>timetracker.events}}
+  MQ --> Reporting[Reporting Service]
+  Reporting --> ReportDB[(Reporting DB)]
+  MQ --> Notifications[Notifications Service]
+  Notifications --> Journal[(JSONL journal)]
+```
 
-<img src="docs/screenshots/today.png" alt="Today dashboard" width="100%"/>
+| Service | Stack | Responsibility |
+|---|---|---|
+| `frontend` | React 19, TypeScript, Vite, Tailwind v4, nginx | Web UI |
+| `gateway` | Go | Reverse proxy, path-based routing, request IDs, rate limiting |
+| `core-service` | Go, chi | Auth, workspaces, projects, boards, tasks, billing, admin, report orchestration |
+| `time-service` | Go | Timers and time entries, membership cache, transactional outbox and relay |
+| `reporting` | Go | Consumes events and maintains a report projection (own database) |
+| `notifications` | Go | Consumes events and keeps a durable journal |
+| `rabbitmq` | RabbitMQ 3.13 | Topic exchange `timetracker.events`, durable queues, dead-letter route |
 
-### Boards: Kanban with built-in timers
-Each column totals its tracked time. Each card shows its checklist progress, due date, assignee, and a meter of time tracked against the estimate.
+Full design, sequence diagrams and failure behaviour: [docs/architecture.md](docs/architecture.md).
 
-<img src="docs/screenshots/board.png" alt="Kanban board" width="100%"/>
+---
 
-### Calendar: your week, hour by hour
-Drag entries to move them and drag their edges to resize. Task due dates appear as flags on each day.
+## Quick start
 
-<img src="docs/screenshots/calendar.png" alt="Week calendar" width="100%"/>
+**Prerequisites:** Docker Desktop (or Docker Engine) with Compose v2.
 
-### Reports: where the time went, and what it's worth
-Filter by date range, project, member, client and billable status. Breakdowns by project, member, client and tag. Export to CSV or a styled PDF.
+```bash
+cp .env.example .env        # development defaults; change the secrets before exposing the stack
+docker compose up -d --build
+docker compose ps           # wait until every service is healthy
+```
 
-<img src="docs/screenshots/reports.png" alt="Reports" width="100%"/>
+Open **http://localhost:5173** and create an account.
 
-### Command palette
-Press <kbd>Ctrl K</kbd>, type, and press Enter to jump to a project or start a timer on a task.
+| Component | URL |
+|---|---|
+| Web app | http://localhost:5173 |
+| Gateway health | http://localhost:9090/gateway/health |
+| Reporting health | http://localhost:9200/api/health |
+| Notifications (event journal) | http://localhost:9100/api/notifications |
+| RabbitMQ management | http://localhost:15672 (credentials from `.env`) |
 
-<img src="docs/screenshots/palette.png" alt="Command palette" width="100%"/>
+Optional demo data (development only, projects and tasks; time entries come from using the app): `docker compose exec core-service /app/server seed`, then sign in with `demo@timetracker.dev` / `demo12345`.
+
+Stop with `docker compose down` (keeps data) or `docker compose down -v` (deletes volumes).
+
+---
+
+## Try the distributed behaviour
+
+1. Start and stop a timer in the app, then open **Reports**: the *Distributed report projection* card is built asynchronously from RabbitMQ events.
+2. Stop the broker with `docker compose stop rabbitmq` and stop another timer. The entry is saved and its event waits in the outbox.
+3. Run `docker compose start rabbitmq`. The relay publishes the pending event and the projection catches up.
+
+`scripts/demo-broker-outage.ps1` walks through this interactively.
+
+---
+
+## Local development
+
+Each service is an independent Go module (`core-service`, `time-service`, `gateway`, `reporting`, `notifications`).
+
+```bash
+# Frontend
+cd frontend && npm install && npm run dev        # http://localhost:5173, proxies /api
+
+# Any Go service
+cd core-service && go test ./...
+```
+
+Standalone Core development (without Compose) needs a MariaDB database; see [core-service/.env.example](core-service/.env.example) and `go run ./cmd/server migrate`.
+
+---
+
+## Testing
+
+```bash
+for m in core-service time-service gateway reporting notifications; do (cd $m && go test ./...); done
+```
+
+End-to-end, failure and performance scripts (PowerShell 7 + Docker, plus k6 for load tests) are described in [docs/testing.md](docs/testing.md).
+
+---
+
+## Application features
+
+| | |
+|---|---|
+| **Boards** | Projects, Kanban boards, checklists, comments, labels, due dates, estimates and a one-tap timer per card. |
+| **Time tracking** | A global timer (one running timer per user), manual entries, timesheet, week calendar, tags, billable flags, Pomodoro focus mode. |
+| **Today dashboard** | Day Ring, Time River timeline, focus list, project health, live presence. |
+| **Reports** | Hours by day, project, member, client and tag; CSV and PDF export; invoice summaries; saved filters. |
+| **Teams** | Invites, roles (owner / admin / member / guest), timesheet approvals, workspace audit log. |
+| **Plans** | Free, Pro, Business, Enterprise with server-enforced limits (`402` + upgrade dialog). Checkout is a mock; no real payments. |
 
 <table>
   <tr>
-    <td width="50%"><b>Projects</b><br/><img src="docs/screenshots/projects.png" alt="Projects"/></td>
+    <td width="50%"><b>Today</b><br/><img src="docs/screenshots/today.png" alt="Today dashboard"/></td>
+    <td width="50%"><b>Boards</b><br/><img src="docs/screenshots/board.png" alt="Kanban board"/></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>Reports</b><br/><img src="docs/screenshots/reports.png" alt="Reports"/></td>
+    <td width="50%"><b>Calendar</b><br/><img src="docs/screenshots/calendar.png" alt="Week calendar"/></td>
+  </tr>
+  <tr>
     <td width="50%"><b>Timesheet</b><br/><img src="docs/screenshots/timesheet.png" alt="Timesheet"/></td>
-  </tr>
-  <tr>
-    <td width="50%"><b>Team & roles</b><br/><img src="docs/screenshots/team.png" alt="Team"/></td>
-    <td width="50%"><b>Plans & billing</b><br/><img src="docs/screenshots/billing.png" alt="Billing"/></td>
-  </tr>
-  <tr>
-    <td width="50%"><b>Pricing page</b><br/><img src="docs/screenshots/pricing.png" alt="Pricing"/></td>
-    <td width="50%" align="center"><b>Mobile</b><br/><img src="docs/screenshots/mobile.png" alt="Mobile" width="55%"/></td>
+    <td width="50%"><b>Team and roles</b><br/><img src="docs/screenshots/team.png" alt="Team"/></td>
   </tr>
 </table>
 
 ---
 
-## Website
+## Security notes
 
-The public marketing site uses a shared layout (`frontend/src/components/site/`) and includes: Home, Features, Solutions for freelancers, startups and enterprise, Pricing, About, Contact, Security, Changelog, Help center, Terms, Privacy and a 404 page.
-
-The home page opens with a working demo timer visitors can try without signing up, followed by "A day in it": a timeline that fills in from 8:00 to 18:00 as you scroll. The feature rows animate as they come into view (a board, a calendar and an invoice whose total counts up), and all motion respects the reduced-motion setting.
-
-Contact-form messages are stored in the `contact_messages` table (rate-limited, with a honeypot spam filter) and appear in **Admin → Messages**. The legal pages, contact email and changelog are starter content: review and replace them before launch.
-
----
-
-## Design
-
-Black and white, plus one brand color: Fuchsia, `#C029C2`. The brand color is kept for actions and live state (buttons, the running timer, today's highlight and progress); everything else, including the charts and the demo projects, stays black, white and gray. There are no gradients or glow effects.
-
-Headings use [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), body text IBM Plex Sans, and numbers IBM Plex Mono.
-
-Every color is a token in [frontend/src/index.css](frontend/src/index.css). Surfaces swap for dark mode, and `--brand` swaps when a user picks another accent in **Settings → Appearance** (Magenta, Violet, Cobalt or Signal). Each brand fill is dark enough to carry white text at a 4.5:1 contrast ratio or better in both themes; `--brand-text` is a lighter shade for brand-colored text on dark backgrounds. Shared fills are plain classes: `brand-fill` for the brand color and `ink-fill` for the inverted black/white chip.
+- Sessions use httpOnly `SameSite=Strict` cookies, double-submit CSRF tokens, refresh-token rotation with reuse detection and bcrypt (cost 12).
+- Platform-admin rights can only be granted from the server CLI (`create-admin`, `promote-admin`, `demote-admin`); no HTTP endpoint can set them. Admin actions require step-up password re-entry and are audit-logged.
+- Service-to-service calls between Core and Time use a shared `X-Service-Token`.
+- All secrets in `.env.example` are **development placeholders**. Replace `JWT_SECRET`, `CORE_SERVICE_TOKEN` and the database and RabbitMQ passwords before any real deployment. `rabbitmq/definitions.json` also contains the development broker user and must be changed accordingly.
 
 ---
 
-## Stack
-
-| Layer | Tech |
-|---|---|
-| **API** | Go: chi, database/sql, golang-jwt, bcrypt, embedded SQL migrations |
-| **DB** | MariaDB 11+ |
-| **Web** | React 19 + TypeScript + Vite, Tailwind CSS v4, TanStack Query, dnd-kit, Recharts, Framer Motion, jsPDF |
+## Repository layout
 
 ```
-backend/
-  cmd/server/            entrypoint + CLI (serve, migrate, seed, create-admin, promote-admin, demote-admin)
-  internal/api/          HTTP handlers, middleware, integration tests
-  internal/plans/        plan catalog, limits and effective-plan resolution (single source of truth)
-  internal/auth/         passwords, access tokens, random tokens
-  internal/db/           connection + migration runner, migrations/*.sql
-  internal/seed/         demo data
-frontend/
-  src/pages/             Today, Projects, Board, Timesheet, Calendar, Reports, Team, Billing, Settings, Admin, public pages
-  src/components/        Pulse bar, Day Ring, Time River, command palette, modals, UI kit
-docs/screenshots/        images used in this README
+core-service/    identity, workspaces, projects, boards, billing, admin (Go)
+time-service/    timers, time entries, membership cache, outbox relay (Go)
+gateway/         reverse proxy and routing (Go)
+reporting/       event consumer and report projection (Go)
+notifications/   event consumer and durable journal (Go)
+frontend/        React + TypeScript web app, served by nginx
+rabbitmq/        broker configuration and topology
+scripts/         end-to-end, failure-injection, load-test, results and repository-check scripts
+LICENSE
+.github/        CI workflow
+docs/            architecture, UML (docs/uml), API, event contract, testing, results, screenshots
+docker-compose.yml
 ```
 
----
+## Documentation
 
-## Run it locally
+- [Technical report](docs/report.md)
+- [Architecture and failure behaviour](docs/architecture.md)
+- [Event contract](docs/event-contract.md)
+- [API overview](docs/api.md)
+- [Deployment and troubleshooting](docs/deployment.md)
+- [Testing and experiments](docs/testing.md)
+- [Experiment results](docs/results.md) and [how to run and publish measurements](docs/performance.md)
+- [UML and architecture diagrams](docs/uml/README.md)
+- [Code reuse, third-party software and references](docs/THIRD_PARTY.md)
+- [Git contribution summary](docs/git-contributions.md) (generated with `python scripts/git-contributions.py`)
+- [Contributing rules and workflow](CONTRIBUTING.md)
 
-**Prerequisites:** Go 1.27+, Node 20+, and MariaDB (a native install, or `docker compose up -d` with the included compose file).
+## License
 
-```bash
-# 1. Database (native MariaDB): create a DB and a user
-mariadb -uroot -e "CREATE DATABASE timetracker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-  CREATE USER 'timetracker'@'localhost' IDENTIFIED BY 'choose-a-password';
-  GRANT ALL PRIVILEGES ON timetracker.* TO 'timetracker'@'localhost';"
+[MIT](LICENSE)
 
-# 2. API
-cd backend
-cp .env.example .env          # then edit DB_DSN and JWT_SECRET
-go run ./cmd/server migrate
-go run ./cmd/server seed      # optional demo data: demo@timetracker.dev / demo12345
-                              # -reset reloads it with fresh dates, -check validates it without changing anything
-go run ./cmd/server           # http://localhost:8080
+## Context
 
-# 3. Web (new terminal)
-cd frontend
-npm install
-npm run dev                   # http://localhost:5173 (proxies /api to :8080)
-```
-
-Then sign in with **`demo@timetracker.dev` / `demo12345`** to explore the seeded *Northwind Studio* workspace.
-
-The demo data is dated from the day you run it: tasks are planned from today through the next three months, with two weeks of tracked time behind today. Run `seed -reset` whenever you want fresh dates (it deletes and recreates only the four `@timetracker.dev` demo users and their workspaces).
-
-### Production build
-
-```bash
-cd frontend && npm run build
-cd ../backend && go build -o bin/server ./cmd/server
-APP_ENV=production COOKIE_SECURE=true STATIC_DIR=../frontend/dist ./bin/server
-```
-
-With `STATIC_DIR` set, one process serves both the API and the app. Put it behind HTTPS.
-
----
-
-## Plans
-
-| | Free | Pro ($9/user/mo) | Business ($19/user/mo) | Enterprise |
-|---|---|---|---|---|
-| Members | 5 | 25 | unlimited | unlimited |
-| Projects | 10 | unlimited | unlimited | unlimited |
-| Clients | 5 | unlimited | unlimited | unlimited |
-| Boards, tasks, timers, Pomodoro, calendar, CSV/PDF | ✓ | ✓ | ✓ | ✓ |
-| Report history | 90 days | 2 years | unlimited | unlimited |
-| Invoice summaries, saved reports | | ✓ | ✓ | ✓ |
-| Approvals, admin & guest roles, audit log | | | ✓ | ✓ |
-| Owned workspaces | 1 | 3 | unlimited | unlimited |
-
-All of this lives in [backend/internal/plans/catalog.go](backend/internal/plans/catalog.go). The UI reads it from `GET /api/plans`, so limits only change in one place. A request that hits a limit returns **HTTP 402**, and the app shows an upgrade dialog.
-
-Checkout is a **mock**: card numbers are Luhn-checked (use `4242 4242 4242 4242`) and never stored, only their last 4 digits. To go live, replace `checkout` in `internal/api/billing.go` with Stripe Checkout and a webhook that writes the `subscriptions` row.
-
----
-
-## Platform admins & plan grants
-
-Platform admins can give any workspace Pro, Business or Enterprise **without payment**, optionally with an expiry date.
-
-**How it's kept secure**
-
-- Admin rights live in `users.is_platform_admin`, and **no HTTP endpoint can set it**. Sign-up forces it to `0`, and request bodies reject unknown fields, so `{"isPlatformAdmin": true}` gets a 400.
-- Admins can only be created from the server's command line, which requires shell access and the database credentials:
-  ```bash
-  go run ./cmd/server create-admin -email you@company.com -name "Your Name"   # prints a generated password
-  go run ./cmd/server promote-admin -email existing@user.com
-  go run ./cmd/server demote-admin  -email someone@company.com                # also revokes their sessions
-  ```
-- Every `/api/admin/*` request re-reads the admin flag **from the database** (tokens carry only the user id), so a demotion takes effect on the very next request. Non-admins get a plain **404**, so the admin area isn't advertised.
-- **Step-up auth:** every grant and revoke requires the admin to re-enter their password, so a hijacked session alone can't hand out plans.
-- Every grant, revoke and failed step-up is written to the **audit log** with the actor, IP, reason and before/after plan. A reason is mandatory.
-- Admin routes are rate-limited. Sessions use httpOnly `SameSite=Strict` cookies with double-submit CSRF tokens, refresh-token rotation with reuse detection, and bcrypt (cost 12). Two tabs refreshing at the same moment get a short grace window instead of being treated as a stolen token.
-- Workspace owners and admins are **not** platform admins. They can buy a plan through checkout but can never grant one.
-
-A workspace's effective plan is its highest active admin grant, otherwise an active paid subscription, otherwise Free.
-
-**Inside a workspace**
-
-- Only the owner can grant the admin role, change an admin's role or remove an admin. Admins manage members and guests.
-- Nobody approves their own timesheet, except the owner.
-- Invite links are single-use, even if two people open the same link at once.
-- Endpoints that check a password (change password, delete account, sign-in) are rate-limited per IP.
-- Deleting an account also removes the files that user uploaded in other workspaces, and their avatar.
-- When `STATIC_DIR` is set, the app is served with a Content-Security-Policy, `X-Frame-Options: DENY`, a Permissions-Policy and, with `COOKIE_SECURE=true`, HSTS. Uploaded files get their own sandboxed CSP and are only shown inline if they are PNG, JPEG, GIF or WebP.
-- CSV exports escape values that a spreadsheet would run as a formula.
-
----
-
-## Tests
-
-```bash
-cd backend
-go test ./...    # unit tests: plan resolution & limits, tokens, passwords
-go run ./cmd/server seed -check   # loads the demo data in a transaction and rolls it back
-
-# Integration tests against a throwaway MariaDB database (it is wiped!):
-TEST_DB_DSN="timetracker:pw@tcp(127.0.0.1:3306)/timetracker_test?parseTime=true&loc=UTC&multiStatements=true" go test ./internal/api/
-```
-
-The integration suite covers CSRF enforcement, attempts to self-assign admin, admin routes hidden from non-admins and forged tokens, the full grant → effective plan → revoke → demotion lifecycle, the Free 10-project limit and mock checkout, the single-running-timer rule, and cross-workspace isolation.
-
----
-
-## Notes
-
-- Attachments and avatars are stored on disk under `UPLOAD_DIR` (default `backend/uploads`). Back this folder up together with the database. Only PNG/JPEG/GIF/WebP files are shown inline; every other file type is served as a download.
-- No mail server is wired up: an invite produces a link you copy and share (it's also logged in development). Each link works only for the invited email address, for 7 days.
-- Times are stored in UTC. Dashboards and reports bucket by the browser's time zone.
-
----
-
-## Distributed System Architecture
-
-TimeTracker also includes a distributed deployment composed of seven Docker services.
-
-### Services
-
-| Service | Technology | Responsibility |
-|---|---|---|
-| Web | React, TypeScript, Nginx | User interface |
-| Gateway | Go | HTTP reverse proxy and request routing |
-| API | Go, Chi | Business logic and REST API |
-| MariaDB | MariaDB 11.4 | Persistent application database |
-| RabbitMQ | RabbitMQ 3.13 | Asynchronous event messaging |
-| Notifications | Go | Event consumption and notification storage |
-| Reporting | Go | Consumes time-entry events and builds an asynchronous report projection |
-
-### Communication
-
-- **HTTP/REST:** Frontend → API Gateway → Backend API.
-- **SQL:** Backend API → MariaDB.
-- **AMQP:** Backend API → RabbitMQ → Notification Service.
-- **AMQP + REST:** Backend API → RabbitMQ → Reporting Service; the authenticated API proxies workspace-scoped report queries to the Reporting Service.
-
-RabbitMQ uses the `timetracker.events` topic exchange and durable `notifications` and `reporting` queues. Events are published as persistent messages. The Reporting Service owns a `report_events` projection table in the existing MariaDB database, so the extension works with an existing data volume and does not require a destructive database change.
-
-### Run the Distributed Deployment
-
-Prerequisites: Docker Desktop with Docker Compose.
-
-From the project root:
-
-```bash
-# Build and start all services
-docker compose up -d --build
-
-# Check service status
-docker compose ps
-
-# View logs
-docker compose logs -f
-
-# Stop services
-docker compose down
-```
-
-### Health Checks
-
-| Component | URL |
-|---|---|
-| Frontend | http://127.0.0.1:5173 |
-| Backend API | http://127.0.0.1:8080/api/health |
-| API Gateway | http://127.0.0.1:9090/gateway/health |
-| Notification Service | http://127.0.0.1:9100/api/notifications/health |
-| Notification Events | http://127.0.0.1:9100/api/notifications |
-| Reporting Service | http://127.0.0.1:9200/api/health |
-| RabbitMQ Management | http://127.0.0.1:15672 |
-
-### Architecture Documentation
-
-Detailed architecture and deployment documentation:
-
-- [Logical Architecture](docs/architecture.md)
-- [Deployment Architecture](docs/deployment.md)
-- [Testing and Evaluation](docs/testing.md)
-- [Distributed Reporting flow, diagrams, and outage demonstration](docs/distributed-systems.md)
-- [Presentation outline](docs/presentation-outline.md)
-
-### Integration Test
-
-The backend includes a RabbitMQ publisher integration test.
-
-```bash
-cd backend
-set TEST_AMQP_URL=amqp://guest:guest@127.0.0.1:5672/
-go test -run "^TestPublisherPublishesEventToRabbitMQ$" -v ./internal/api
-```
-
-The distributed deployment uses Docker Compose named volumes for persistent database, broker and notification data.
-
-The **Reports** page also shows a **Distributed report projection** card. Create a manual entry or stop a timer, wait a few seconds, and refresh Reports. The total is built asynchronously from RabbitMQ events. Members see their own entries; workspace admins and owners see team totals.
-
-Run the Reporting Service unit tests with `cd reporting && go test ./...`. The optional RabbitMQ-to-database integration test uses `TEST_REPORTING_DSN` and `TEST_AMQP_URL`; see [reporting/README.md](reporting/README.md). The RabbitMQ outage walkthrough is [scripts/demo-broker-outage.ps1](scripts/demo-broker-outage.ps1). Keep the API running during that test because its pending event buffer is in memory.
-
-
-## Final submission bundle
-
-The final academic deliverables and audit are in [`docs/`](docs/):
-
-- [Final technical report (Markdown)](docs/report-final.md) and [PDF](docs/TimeTracker_Final_Technical_Report.pdf).
-- [Final presentation source (PPTX)](docs/TimeTracker_Final_Presentation.pptx), [PDF](docs/TimeTracker_Final_Presentation.pdf), and [Markdown outline](docs/presentation-final.md).
-- [Project audit](docs/FINAL_PROJECT_AUDIT.md), [delivery checklist](docs/FINAL_DELIVERY_CHECKLIST.md), and [handover/demo instructions](docs/FINAL_HANDOVER.md).
-- Architecture diagrams: [logical architecture PNG](docs/architecture-final.png) / [SVG](docs/architecture-final.svg) / [Mermaid source](docs/architecture-final.mmd); [deployment PNG](docs/deployment-final.png) / [SVG](docs/deployment-final.svg) / [Mermaid source](docs/deployment-final.mmd).
-- Historical verification and test artifacts are organized under [`docs/evidence/`](docs/evidence/). Results are labeled by their recorded status; they are not presented as new test runs.
-
-For a clean Compose startup, copy `backend/.env.example` to `backend/.env`, replace the JWT placeholder with a development-only random secret, then follow the Docker Compose instructions above.
+Built as the project for the *Systèmes Répartis et Distribués* module (Master IISE, Faculté des Sciences d'Agadir, Ibn Zohr University). The base application (React frontend, Go API, schema) was written by a teammate; the distributed architecture (service split, gateway routing, outbox, consumers, failure experiments) was added on top of it.

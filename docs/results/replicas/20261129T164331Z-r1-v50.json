@@ -1,0 +1,358 @@
+{
+    "metrics": {
+        "http_req_waiting": {
+            "avg": 55.65551729041924,
+            "min": 2.4432,
+            "med": 15.17165,
+            "max": 4553.865,
+            "p(90)": 34.352730000000015,
+            "p(95)": 55.026199999999946
+        },
+        "data_received": {
+            "count": 20424232,
+            "rate": 225173.53266318268
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.02890910179640718,
+            "min": 0,
+            "med": 0,
+            "max": 7.2355,
+            "p(90)": 0
+        },
+        "checks": {
+            "passes": 6478,
+            "fails": 2,
+            "value": 0.9996913580246913
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iterations": {
+            "count": 2144,
+            "rate": 23.6372194572537
+        },
+        "http_req_duration": {
+            "avg": 56.04693636227542,
+            "min": 2.4432,
+            "med": 15.50555,
+            "max": 4553.865,
+            "p(90)": 34.99301000000001,
+            "p(95)": 55.324419999999726,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "vus_max": {
+            "max": 50,
+            "value": 50,
+            "min": 50
+        },
+        "data_sent": {
+            "rate": 31590.085421658798,
+            "count": 2865360
+        },
+        "vus": {
+            "value": 24,
+            "min": 0,
+            "max": 50
+        },
+        "http_req_failed": {
+            "fails": 6678,
+            "passes": 2,
+            "thresholds": {
+                "rate<0.02": false
+            },
+            "value": 0.0002994011976047904
+        },
+        "http_reqs": {
+            "count": 6680,
+            "rate": 73.64581435375686
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 56.04730333932312,
+            "min": 2.4432,
+            "med": 15.5046,
+            "max": 4553.865,
+            "p(90)": 34.96615,
+            "p(95)": 55.260269999999984
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 29.9258,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.04434766467065869
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "max": 5.552,
+            "p(90)": 0,
+            "p(95)": 0.5093449999999993,
+            "avg": 0.03779088323353297
+        },
+        "http_req_receiving": {
+            "max": 17.0065,
+            "p(90)": 0.72302,
+            "p(95)": 1.5506399999999994,
+            "avg": 0.35362818862275525,
+            "min": 0,
+            "med": 0
+        },
+        "iteration_duration": {
+            "max": 5960.9527,
+            "p(90)": 1348.4269100000001,
+            "p(95)": 1390.585,
+            "avg": 1412.4737462686576,
+            "min": 1279.932,
+            "med": 1300.3512500000002
+        }
+    },
+    "setup_data": {
+        "accounts": [
+            {
+                "email": "k6-20261129T164331Z-r1-v50-1@example.test",
+                "workspaceId": 1206
+            },
+            {
+                "workspaceId": 1207,
+                "email": "k6-20261129T164331Z-r1-v50-2@example.test"
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-3@example.test",
+                "workspaceId": 1208
+            },
+            {
+                "workspaceId": 1209,
+                "email": "k6-20261129T164331Z-r1-v50-4@example.test"
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-5@example.test",
+                "workspaceId": 1210
+            },
+            {
+                "workspaceId": 1211,
+                "email": "k6-20261129T164331Z-r1-v50-6@example.test"
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-7@example.test",
+                "workspaceId": 1212
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-8@example.test",
+                "workspaceId": 1213
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-9@example.test",
+                "workspaceId": 1214
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-10@example.test",
+                "workspaceId": 1215
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-11@example.test",
+                "workspaceId": 1216
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-12@example.test",
+                "workspaceId": 1217
+            },
+            {
+                "workspaceId": 1218,
+                "email": "k6-20261129T164331Z-r1-v50-13@example.test"
+            },
+            {
+                "workspaceId": 1219,
+                "email": "k6-20261129T164331Z-r1-v50-14@example.test"
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-15@example.test",
+                "workspaceId": 1220
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-16@example.test",
+                "workspaceId": 1221
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-17@example.test",
+                "workspaceId": 1222
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-18@example.test",
+                "workspaceId": 1223
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-19@example.test",
+                "workspaceId": 1224
+            },
+            {
+                "workspaceId": 1225,
+                "email": "k6-20261129T164331Z-r1-v50-20@example.test"
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-21@example.test",
+                "workspaceId": 1226
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-22@example.test",
+                "workspaceId": 1227
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-23@example.test",
+                "workspaceId": 1228
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-24@example.test",
+                "workspaceId": 1229
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-25@example.test",
+                "workspaceId": 1230
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-26@example.test",
+                "workspaceId": 1231
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-27@example.test",
+                "workspaceId": 1232
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-28@example.test",
+                "workspaceId": 1233
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-29@example.test",
+                "workspaceId": 1234
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-30@example.test",
+                "workspaceId": 1235
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-31@example.test",
+                "workspaceId": 1236
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-32@example.test",
+                "workspaceId": 1237
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-33@example.test",
+                "workspaceId": 1238
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-34@example.test",
+                "workspaceId": 1239
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-35@example.test",
+                "workspaceId": 1240
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-36@example.test",
+                "workspaceId": 1241
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-37@example.test",
+                "workspaceId": 1242
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-38@example.test",
+                "workspaceId": 1243
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-39@example.test",
+                "workspaceId": 1244
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-40@example.test",
+                "workspaceId": 1245
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-41@example.test",
+                "workspaceId": 1246
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-42@example.test",
+                "workspaceId": 1247
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-43@example.test",
+                "workspaceId": 1248
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-44@example.test",
+                "workspaceId": 1249
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-45@example.test",
+                "workspaceId": 1250
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-46@example.test",
+                "workspaceId": 1251
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-47@example.test",
+                "workspaceId": 1252
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-48@example.test",
+                "workspaceId": 1253
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-49@example.test",
+                "workspaceId": 1254
+            },
+            {
+                "email": "k6-20261129T164331Z-r1-v50-50@example.test",
+                "workspaceId": 1255
+            }
+        ]
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "login accepted": {
+                "passes": 50,
+                "fails": 0,
+                "name": "login accepted",
+                "path": "::login accepted",
+                "id": "5327ffaabed6188117b7a85c3b56fc85"
+            },
+            "timer start accepted": {
+                "path": "::timer start accepted",
+                "id": "d7a3b05e4a7a9b5df85a18d22b882df7",
+                "passes": 2142,
+                "fails": 2,
+                "name": "timer start accepted"
+            },
+            "entries listed": {
+                "path": "::entries listed",
+                "id": "edd743bce720e1f55e3e51c391ae24c2",
+                "passes": 2144,
+                "fails": 0,
+                "name": "entries listed"
+            },
+            "timer stop returned entry": {
+                "name": "timer stop returned entry",
+                "path": "::timer stop returned entry",
+                "id": "f439189769a8a00bc34bf2bd1ebb9fee",
+                "passes": 2142,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

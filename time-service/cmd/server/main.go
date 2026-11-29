@@ -521,6 +521,6 @@ func main() {
 	if len(a.secret) < 32 {
 		log.Fatal("JWT_SECRET must be at least 32 chars")
 	}
-	go runOutboxRelay(context.Background(), sqlOutboxStore{db: db}, rabbitPublisher{url: env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")})
+	go runOutboxRelay(context.Background(), sqlOutboxStore{db: db}, &rabbitPublisher{url: env("AMQP_URL", "amqp://guest:guest@rabbitmq:5672/")})
 	log.Fatal(http.ListenAndServe(":"+env("PORT", "8081"), a.handler()))
 }

@@ -1,0 +1,28 @@
+{
+  "collectedAtUtc": "2026-11-29T17:58:45.4266859Z",
+  "device": {
+    "manufacturer": "Dell Inc.",
+    "model": "Latitude 5400",
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "logicalProcessors": 8,
+    "ramGiB": 15.8
+  },
+  "operatingSystem": {
+    "name": "Windows 10 Pro",
+    "edition": "Professional",
+    "displayVersion": "26H2",
+    "build": "26340"
+  },
+  "tools": {
+    "dockerEngine": "29.9.3",
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "go": "1.27.4",
+    "node": "22 (Docker build image)"
+  },
+  "experiment": {
+    "authenticatedLoad": "10, 50, 100 and 200 VUs; 3 repetitions at 60 seconds per run",
+    "eventLatency": "50 timer-stop to projection samples",
+    "replicaComparison": "50 VUs, 60 seconds, 1 and 2 Time Service replicas",
+    "failureScenarios": "F1-F5; each scenario passed"
+  }
+}

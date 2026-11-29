@@ -1,0 +1,15 @@
+flowchart LR
+  Browser["React web app<br/>(nginx :5173)"] -->|HTTP REST| Gateway["Gateway :9090<br/>routing, X-Request-ID, rate limit"]
+  Gateway -->|"/api/*"| Core["Core Service :8080<br/>users, workspaces, boards, billing"]
+  Gateway -->|"/api/w/{id}/timer, time-entries, tags, presence"| Time["Time Service :8081<br/>timers, entries, outbox"]
+  Core --> CoreDB[("core-db<br/>MariaDB")]
+  Time --> TimeDB[("time-db<br/>MariaDB + outbox_events")]
+  Time -->|"REST + X-Service-Token<br/>membership (TTL cache)"| Core
+  Core -->|"REST: dashboards, reports"| Time
+  Core -->|"REST: projection"| Reporting
+  TimeDB -->|"outbox relay<br/>publisher confirms"| MQ{{"RabbitMQ<br/>exchange timetracker.events"}}
+  MQ -->|AMQP| Reporting["Reporting :9200"]
+  MQ -->|AMQP| Notifications["Notifications :9100"]
+  MQ -.->|"rejected messages"| DLQ[["dead-letter queue"]]
+  Reporting --> ReportDB[("report-db<br/>MariaDB")]
+  Notifications --> Journal[("JSONL journal")]

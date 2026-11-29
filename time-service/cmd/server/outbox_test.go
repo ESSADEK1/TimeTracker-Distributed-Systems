@@ -100,3 +100,64 @@ func TestRelayMarksSentOnlyAfterConfirmedPublishAndRetriesSameEvent(t *testing.T
 		t.Fatalf("retry event ids = %v", publisher.ids)
 	}
 }
+
+type fakeBatchOutboxStore struct {
+	rows       []outboxRow
+	markedRows []outboxRow
+}
+
+func (s *fakeBatchOutboxStore) pending(context.Context, int) ([]outboxRow, error) {
+	return append([]outboxRow(nil), s.rows...), nil
+}
+
+func (s *fakeBatchOutboxStore) markSent(context.Context, string, time.Time) error {
+	return errors.New("batch path should mark rows with one batch operation")
+}
+
+func (s *fakeBatchOutboxStore) markBatchSent(_ context.Context, rows []outboxRow, _ time.Time) error {
+	s.markedRows = append([]outboxRow(nil), rows...)
+	return nil
+}
+
+type fakeBatchPublisher struct {
+	err  error
+	rows []outboxRow
+}
+
+func (p *fakeBatchPublisher) Publish(_ context.Context, _ string, _ []byte) error {
+	return errors.New("batch publisher should be used")
+}
+
+func (p *fakeBatchPublisher) PublishBatch(_ context.Context, rows []outboxRow) error {
+	p.rows = append([]outboxRow(nil), rows...)
+	return p.err
+}
+
+func TestRelayBatchMarksRowsOnlyAfterBatchConfirmation(t *testing.T) {
+	rows := []outboxRow{
+		{eventID: "event-1", routingKey: "time_entry.created", payload: []byte(`{"event_id":"event-1"}`)},
+		{eventID: "event-2", routingKey: "timer.stopped", payload: []byte(`{"event_id":"event-2"}`)},
+	}
+	store := &fakeBatchOutboxStore{rows: rows}
+	publisher := &fakeBatchPublisher{err: errors.New("broker did not confirm the batch")}
+	now := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+	if err := relayBatch(context.Background(), store, publisher, func() time.Time { return now }); err == nil {
+		t.Fatal("relay should return the batch publish failure")
+	}
+	if len(store.markedRows) != 0 {
+		t.Fatalf("marked rows before batch confirmation: %v", store.markedRows)
+	}
+
+	publisher.err = nil
+	if err := relayBatch(context.Background(), store, publisher, func() time.Time { return now }); err != nil {
+		t.Fatal(err)
+	}
+	if len(publisher.rows) != len(rows) || len(store.markedRows) != len(rows) {
+		t.Fatalf("published %d rows and marked %d; want %d each", len(publisher.rows), len(store.markedRows), len(rows))
+	}
+	for i, row := range rows {
+		if publisher.rows[i].eventID != row.eventID || store.markedRows[i].eventID != row.eventID {
+			t.Fatalf("batch row %d was reordered or changed: published=%q marked=%q want=%q", i, publisher.rows[i].eventID, store.markedRows[i].eventID, row.eventID)
+		}
+	}
+}

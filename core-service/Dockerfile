@@ -1,4 +1,4 @@
-# API image. Build context is backend/.
+# Core service image. Build context is core-service/.
 FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./

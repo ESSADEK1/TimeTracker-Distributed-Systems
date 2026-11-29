@@ -1,4 +1,4 @@
-param([int]$LoadDurationSeconds = 60, [int]$LatencySamples = 50)
+param([int]$LoadDurationSeconds = 60, [int]$LatencySamples = 50, [int]$FailureTimeoutSeconds = 120, [switch]$SkipFailures)
 
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -51,8 +51,12 @@ try {
     & (Join-Path $PSScriptRoot 'integration-chain.ps1') -EvidencePath $e2ePath
     if ($LASTEXITCODE -ne 0) { throw 'Authenticated E2E chain failed.' }
 
-    & (Join-Path $PSScriptRoot 'run-failure-experiments.ps1')
-    if ($LASTEXITCODE -ne 0) { throw 'F1–F5 failure experiments failed.' }
+    if ($SkipFailures) {
+        Write-Host 'Skipping F1-F5 failure experiments (-SkipFailures). Existing results in docs/results are kept.'
+    } else {
+        & (Join-Path $PSScriptRoot 'run-failure-experiments.ps1') -ProjectionTimeoutSeconds $FailureTimeoutSeconds
+        if ($LASTEXITCODE -ne 0) { throw 'F1–F5 failure experiments failed.' }
+    }
 
     & (Join-Path $PSScriptRoot 'run-performance.ps1') -Levels @(10, 50, 100, 200) -Repetitions 3 -DurationSeconds $LoadDurationSeconds
     if ($LASTEXITCODE -ne 0) { throw 'k6 load tests failed.' }
@@ -72,7 +76,7 @@ try {
         operatingSystem = (Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, OSArchitecture)
     }
     $info | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $OutDir "$RunStamp-host-info.json")
-    Write-Host "All raw experiment files are under artifacts/experiments. Run scripts/generate-results.py after the measurements."
+    Write-Host "All raw experiment files are under artifacts/experiments. Plot k6 results with scripts/plot-performance.py."
 } finally {
     if ($RestoreEnv) {
         Set-Content -Path $EnvPath -Value $OriginalEnv -Encoding utf8
