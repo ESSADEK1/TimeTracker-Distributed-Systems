@@ -1,0 +1,27 @@
+# Secrets
+.env
+*.local
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+frontend/dist/
+**/bin/
+coverage/
+
+# Local run output (experiment transcripts, test logs)
+artifacts/
+
+# Runtime data and caches
+uploads/
+*.db
+*.sqlite
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

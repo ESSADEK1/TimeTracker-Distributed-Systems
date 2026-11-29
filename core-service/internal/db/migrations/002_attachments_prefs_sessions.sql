@@ -1,0 +1,42 @@
+ALTER TABLE users
+  ADD COLUMN preferences TEXT NULL,
+  ADD COLUMN avatar_file VARCHAR(80) NULL,
+  ADD COLUMN avatar_version INT NOT NULL DEFAULT 0;
+
+ALTER TABLE refresh_tokens
+  ADD COLUMN user_agent VARCHAR(255) NOT NULL DEFAULT '',
+  ADD COLUMN ip VARCHAR(64) NOT NULL DEFAULT '',
+  ADD COLUMN session_started_at DATETIME NULL;
+
+ALTER TABLE tasks
+  ADD COLUMN start_date DATE NULL,
+  ADD COLUMN cover_attachment_id BIGINT NULL,
+  ADD COLUMN cover_color VARCHAR(16) NULL;
+
+CREATE TABLE task_attachments (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  workspace_id BIGINT NOT NULL,
+  task_id BIGINT NOT NULL,
+  user_id BIGINT NOT NULL,
+  filename VARCHAR(255) NOT NULL,
+  stored_name VARCHAR(80) NOT NULL UNIQUE,
+  mime VARCHAR(120) NOT NULL,
+  size_bytes BIGINT NOT NULL,
+  is_image TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE,
+  FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_attach_task (task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE task_activity (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  task_id BIGINT NOT NULL,
+  user_id BIGINT NULL,
+  kind VARCHAR(40) NOT NULL,
+  detail VARCHAR(500) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+  INDEX idx_activity_task (task_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
