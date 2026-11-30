@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-11-29T17:37:34.7352477Z",
+  "baseUrl": "http://localhost:9090",
+  "checks": [
+    {
+      "name": "timer_start_and_stop",
+      "passed": true,
+      "entryId": 73411,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "stoppedAt": "2026-11-29T17:37:38.6724981Z"
+    },
+    {
+      "name": "reporting_projection",
+      "passed": true,
+      "entryCount": 1,
+      "totalMinutes": 0,
+      "source": "rabbitmq_projection"
+    },
+    {
+      "name": "notification_delivery",
+      "passed": true,
+      "routingKey": [
+        "timer.stopped",
+        "time_entry.created"
+      ],
+      "eventsDelivered": 2,
+      "entryId": 73411
+    }
+  ],
+  "passed": true,
+  "entriesWritten": 1,
+  "eventsDelivered": 2,
+  "zeroEventLoss": true,
+  "workspaceId": 2390,
+  "entryId": 73411,
+  "completedAt": "2026-11-29T17:37:41.0289464Z",
+  "httpRequests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 200,
+      "elapsedMs": 2198.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 200,
+      "elapsedMs": 609.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspaces",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 200,
+      "elapsedMs": 10.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/2390/timer/start",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 201,
+      "elapsedMs": 21.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/2390/timer/stop",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 200,
+      "elapsedMs": 123.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/2390/distributed-report?from=2026-11-29T17%3A35%3A38.6724981Z&to=2026-11-29T17%3A39%3A38.8237536Z",
+      "serviceUrl": "http://localhost:9090",
+      "statusCode": 200,
+      "elapsedMs": 19.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "serviceUrl": "http://localhost:9100",
+      "statusCode": 200,
+      "elapsedMs": 2051.4
+    }
+  ]
+}

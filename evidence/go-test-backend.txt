@@ -1,8 +1,0 @@
-?   	timetracker/cmd/server	[no test files]
-ok  	timetracker/internal/api	1.028s
-ok  	timetracker/internal/auth	3.574s
-?   	timetracker/internal/config	[no test files]
-?   	timetracker/internal/db	[no test files]
-?   	timetracker/internal/httpx	[no test files]
-ok  	timetracker/internal/plans	1.152s
-?   	timetracker/internal/seed	[no test files]

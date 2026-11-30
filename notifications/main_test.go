@@ -12,8 +12,8 @@ import (
 func TestNotificationStorePersistsAndReturnsNewestFirst(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "notifications.jsonl")
 	st := newStore(path)
-	first := Notification{ReceivedAt: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), RoutingKey: "time_entry.created", Event: json.RawMessage(`{"entryId":1}`)}
-	second := Notification{ReceivedAt: time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), RoutingKey: "timer.stopped", Event: json.RawMessage(`{"entryId":2}`)}
+	first := Notification{EventID: "event-1", ReceivedAt: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC), RoutingKey: "time_entry.created", Event: json.RawMessage(`{"event_id":"event-1","event_type":"time_entry.created","data":{"entryId":1}}`)}
+	second := Notification{EventID: "event-2", ReceivedAt: time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), RoutingKey: "timer.stopped", Event: json.RawMessage(`{"event_id":"event-2","event_type":"timer.stopped","data":{"entryId":2}}`)}
 	if err := st.add(first); err != nil {
 		t.Fatal(err)
 	}
@@ -36,7 +36,7 @@ func TestNotificationHTTPHandlersReturnHealthAndStoredEvents(t *testing.T) {
 	brokerUp.Store(false)
 	t.Cleanup(func() { brokerUp.Store(previous) })
 	st := newStore(filepath.Join(t.TempDir(), "notifications.jsonl"))
-	if err := st.add(Notification{ReceivedAt: time.Now().UTC(), RoutingKey: "timer.stopped", Event: json.RawMessage(`{"entryId":42}`)}); err != nil {
+	if err := st.add(Notification{EventID: "health-event", ReceivedAt: time.Now().UTC(), RoutingKey: "timer.stopped", Event: json.RawMessage(`{"event_id":"health-event","event_type":"timer.stopped","data":{"entryId":42}}`)}); err != nil {
 		t.Fatal(err)
 	}
 	handler := newHandler(st)
@@ -65,5 +65,39 @@ func TestNotificationHTTPHandlersReturnHealthAndStoredEvents(t *testing.T) {
 	}
 	if response.Code != http.StatusOK || body.Total != 1 || len(body.Items) != 1 || body.Items[0].RoutingKey != "timer.stopped" {
 		t.Fatalf("notifications response = %d %+v", response.Code, body)
+	}
+}
+
+func TestNotificationStoreDeduplicatesEventIDsAcrossRestart(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "notifications.jsonl")
+	st := newStore(path)
+	item := Notification{EventID: "event-42", ReceivedAt: time.Now().UTC(), RoutingKey: "timer.stopped", Event: json.RawMessage(`{"event_id":"event-42"}`)}
+	if err := st.add(item); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.add(item); err != nil {
+		t.Fatal(err)
+	}
+	reloaded := newStore(path)
+	if err := reloaded.add(item); err != nil {
+		t.Fatal(err)
+	}
+	total, items := reloaded.latest(10)
+	if total != 1 || len(items) != 1 || items[0].EventID != item.EventID {
+		t.Fatalf("duplicate event persisted: total=%d items=%+v", total, items)
+	}
+}
+
+func TestNotificationRejectsPoisonEventAndAcceptsEnvelope(t *testing.T) {
+	now := time.Date(2026, 11, 28, 12, 0, 0, 0, time.UTC)
+	if _, ok := notificationFromEvent("timer.stopped", []byte("not-json"), now); ok {
+		t.Fatal("malformed event was accepted")
+	}
+	if _, ok := notificationFromEvent("timer.stopped", []byte(`{"event_id":"e1","event_type":"time_entry.created"}`), now); ok {
+		t.Fatal("route mismatch was accepted")
+	}
+	notification, ok := notificationFromEvent("timer.stopped", []byte(`{"event_id":"e1","event_type":"timer.stopped"}`), now)
+	if !ok || notification.EventID != "e1" {
+		t.Fatalf("valid notification = %+v, accepted=%v", notification, ok)
 	}
 }

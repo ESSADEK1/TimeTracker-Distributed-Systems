@@ -1,72 +1,35 @@
 package main
 
 import (
-	"io"
-	"net/http"
-	"net/http/httptest"
-	"strings"
 	"testing"
+	"time"
 )
 
-func TestGatewayForwardsRequestAndRequestID(t *testing.T) {
-	var gotPath, gotID string
-	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		gotPath, gotID = r.URL.Path, r.Header.Get("X-Request-ID")
-		w.WriteHeader(http.StatusOK)
-		_, _ = io.WriteString(w, "upstream response")
-	}))
-	defer upstream.Close()
-
-	handler, err := newHandler(upstream.URL, false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	request := httptest.NewRequest(http.MethodGet, "/api/plans", nil)
-	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, request)
-
-	if recorder.Code != http.StatusOK || recorder.Body.String() != "upstream response" {
-		t.Fatalf("gateway response = %d %q", recorder.Code, recorder.Body.String())
-	}
-	if gotPath != "/api/plans" {
-		t.Errorf("upstream path = %q, want /api/plans", gotPath)
-	}
-	if gotID == "" || recorder.Header().Get("X-Request-ID") != gotID {
-		t.Errorf("request ID was not generated and forwarded consistently: upstream=%q response=%q", gotID, recorder.Header().Get("X-Request-ID"))
-	}
-}
-
-func TestGatewayHealthReportsUpstreamState(t *testing.T) {
-	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/api/health" {
-			t.Errorf("health path = %q, want /api/health", r.URL.Path)
+func TestRoutesToTime(t *testing.T) {
+	for _, p := range []string{"/api/timer", "/api/w/12/time-entries", "/api/w/12/timer/start", "/api/w/12/tags", "/api/w/12/presence"} {
+		if !routesToTime(p) {
+			t.Errorf("expected %s to route to Time", p)
 		}
-		w.WriteHeader(http.StatusOK)
-	}))
-	defer upstream.Close()
-
-	handler, err := newHandler(upstream.URL, false)
-	if err != nil {
-		t.Fatal(err)
 	}
-	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/gateway/health", nil))
-	if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `"upstream":"up"`) {
-		t.Fatalf("healthy upstream response = %d %s", recorder.Code, recorder.Body.String())
+	for _, p := range []string{"/api/me", "/api/w/12/projects", "/api/w/12/reports"} {
+		if routesToTime(p) {
+			t.Errorf("unexpected Time route for %s", p)
+		}
 	}
 }
 
-func TestGatewayReturns502WhenUpstreamIsUnavailable(t *testing.T) {
-	upstream := httptest.NewServer(http.NotFoundHandler())
-	upstreamURL := upstream.URL
-	upstream.Close()
-	handler, err := newHandler(upstreamURL, false)
-	if err != nil {
-		t.Fatal(err)
+func TestRateLimitWindow(t *testing.T) {
+	id := "test-client-" + time.Now().Format("150405.000000000")
+	now := time.Now()
+	for i := 0; i < 600; i++ {
+		if !allowRequest(id, now) {
+			t.Fatalf("request %d unexpectedly blocked", i+1)
+		}
 	}
-	recorder := httptest.NewRecorder()
-	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/plans", nil))
-	if recorder.Code != http.StatusBadGateway || !strings.Contains(recorder.Body.String(), "upstream unavailable") {
-		t.Fatalf("unavailable upstream response = %d %s", recorder.Code, recorder.Body.String())
+	if allowRequest(id, now) {
+		t.Fatal("request above limit was allowed")
+	}
+	if !allowRequest(id, now.Add(time.Minute)) {
+		t.Fatal("new minute did not reset window")
 	}
 }

@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph Host["Docker host - Docker Compose (single network)"]
+    subgraph Edge["Published on 127.0.0.1 only"]
+      web["web<br/>nginx :5173->80"]
+      gw["gateway :9090"]
+      rep["reporting :9200"]
+      notif["notifications :9100"]
+      mgmt["rabbitmq management :15672"]
+    end
+    subgraph Internal["Internal services"]
+      core["core-service :8080"]
+      time["time-service :8081<br/>(scalable: --scale time-service=N)"]
+      mq{{"rabbitmq :5672"}}
+    end
+    subgraph Data["Named volumes"]
+      cdb[("core-db-data")]
+      tdb[("time-db-data")]
+      rdb[("report-db-data")]
+      up[("uploads-data")]
+      mqv[("rabbitmq-data")]
+      nv[("notifications-data")]
+    end
+    web --> gw
+    gw --> core
+    gw --> time
+    core --- cdb
+    core --- up
+    time --- tdb
+    time --> mq
+    mq --> rep
+    mq --> notif
+    rep --- rdb
+    notif --- nv
+    mq --- mqv
+  end
+  User(["Browser / k6"]) --> web
+  User --> gw

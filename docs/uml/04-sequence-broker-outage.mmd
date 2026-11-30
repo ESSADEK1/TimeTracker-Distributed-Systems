@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant T as Time Service
+  participant D as Time DB
+  participant R as Outbox relay
+  participant Q as RabbitMQ
+  participant P as Reporting
+  Note over Q: RabbitMQ is stopped
+  B->>T: timer stop
+  T->>D: commit entry + outbox row
+  T-->>B: 200 (user is not blocked)
+  R->>Q: publish
+  Q--xR: connection refused
+  R->>R: keep row unsent, retry later
+  Note over Q: RabbitMQ restarts
+  R->>Q: publish pending event
+  Q-->>R: confirm
+  R->>D: set sent_at
+  Q->>P: deliver
+  P->>P: projection catches up

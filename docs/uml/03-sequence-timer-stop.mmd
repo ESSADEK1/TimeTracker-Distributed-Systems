@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant G as Gateway
+  participant T as Time Service
+  participant C as Core Service
+  participant D as Time DB
+  participant R as Outbox relay
+  participant Q as RabbitMQ
+  participant P as Reporting
+  participant N as Notifications
+  B->>G: POST /api/w/{id}/timer/stop
+  G->>T: proxy + X-Request-ID
+  T->>T: validate JWT
+  alt membership cached
+    T->>T: use cached membership
+  else cache miss or expired
+    T->>C: GET membership (X-Service-Token)
+    C-->>T: role
+  end
+  T->>D: BEGIN, update entry, insert outbox row, COMMIT
+  T-->>B: 200 entry
+  loop background relay
+    R->>D: read unsent outbox rows
+    R->>Q: publish persistent message
+    Q-->>R: publisher confirm
+    R->>D: set sent_at
+  end
+  Q->>P: deliver event
+  P->>P: insert event_id + update projection (one transaction)
+  P-->>Q: ack
+  Q->>N: deliver event
+  N->>N: persist event_id + envelope
+  N-->>Q: ack

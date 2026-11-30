@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -37,16 +38,11 @@ func TestRabbitMQEventProjectsIntoReportingDatabase(t *testing.T) {
 	if err := db.Ping(); err != nil {
 		t.Fatal(err)
 	}
-	_, err = db.Exec(`CREATE TABLE IF NOT EXISTS report_events (
-		id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-		event_type VARCHAR(80) NOT NULL, entry_id BIGINT NOT NULL, workspace_id BIGINT NOT NULL,
-		user_id BIGINT NOT NULL, project_id BIGINT NULL, minutes INT NOT NULL,
-		started_at DATETIME(6) NOT NULL, ended_at DATETIME(6) NOT NULL,
-		received_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-		UNIQUE KEY uq_report_event (event_type, entry_id),
-		KEY idx_report_workspace_project (workspace_id, project_id),
-		KEY idx_report_workspace_date (workspace_id, started_at)
-	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
+	schema, err := os.ReadFile("migrations/001_report_events.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Exec(string(schema))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -76,7 +72,8 @@ func TestRabbitMQEventProjectsIntoReportingDatabase(t *testing.T) {
 		t.Fatal(err)
 	}
 	projectID := int64(77)
-	message, err := json.Marshal(event{EntryID: entryID, WorkspaceID: entryID + 1, UserID: entryID + 2, ProjectID: &projectID, Minutes: 42, StartAt: time.Now().UTC().Add(-time.Hour), EndAt: time.Now().UTC()})
+	endAt := time.Now().UTC()
+	message, err := json.Marshal(event{EventID: fmt.Sprintf("test-%d", entryID), EventType: "time_entry.created", Data: eventData{EntryID: entryID, WorkspaceID: entryID + 1, UserID: entryID + 2, ProjectID: &projectID, Minutes: 42, StartAt: endAt.Add(-time.Hour), EndAt: &endAt}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,6 +89,61 @@ func TestRabbitMQEventProjectsIntoReportingDatabase(t *testing.T) {
 		time.Sleep(100 * time.Millisecond)
 	}
 	t.Fatal("event was not stored by the Reporting Service")
+}
+
+func TestValidReportEventRequiresCompletedStopAndRecognizedType(t *testing.T) {
+	start := time.Date(2026, 11, 28, 12, 0, 0, 0, time.UTC)
+	end := start.Add(time.Minute)
+	if validReportEvent(event{EventType: "timer.stopped", Data: eventData{StartAt: start}}) {
+		t.Fatal("timer stop without end time accepted")
+	}
+	if !validReportEvent(event{EventType: "timer.stopped", Data: eventData{StartAt: start, EndAt: &end}}) {
+		t.Fatal("valid timer stop rejected")
+	}
+	if validReportEvent(event{EventType: "unexpected", Data: eventData{StartAt: start, EndAt: &end}}) {
+		t.Fatal("unknown event accepted")
+	}
+}
+
+type fakeReportResult int64
+
+func (r fakeReportResult) LastInsertId() (int64, error) { return 1, nil }
+func (r fakeReportResult) RowsAffected() (int64, error) { return int64(r), nil }
+
+type fakeReportTransaction struct {
+	seenIDs          map[string]bool
+	eventInserts     int
+	projectionWrites int
+}
+
+func (tx *fakeReportTransaction) Exec(query string, args ...any) (sql.Result, error) {
+	if strings.HasPrefix(query, "INSERT IGNORE INTO report_events") {
+		tx.eventInserts++
+		id := args[0].(string)
+		if tx.seenIDs[id] {
+			return fakeReportResult(0), nil
+		}
+		tx.seenIDs[id] = true
+		return fakeReportResult(1), nil
+	}
+	tx.projectionWrites++
+	return fakeReportResult(1), nil
+}
+
+func (*fakeReportTransaction) Commit() error   { return nil }
+func (*fakeReportTransaction) Rollback() error { return nil }
+
+func TestReportingProjectionDeduplicatesEventID(t *testing.T) {
+	tx := &fakeReportTransaction{seenIDs: map[string]bool{}}
+	e := event{EventID: "stable-event-id", EventType: "timer.stopped", Data: eventData{EntryID: 9, WorkspaceID: 2, UserID: 3, Minutes: 5, StartAt: time.Now().UTC()}}
+	for i := 0; i < 2; i++ {
+		if err := persistReportEvent(tx, e.EventType, e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if tx.eventInserts != 2 || tx.projectionWrites != 1 {
+		t.Fatalf("event inserts=%d projection writes=%d, want 2 insert attempts and one projection write", tx.eventInserts, tx.projectionWrites)
+	}
 }
 
 func TestRangeQueryRejectsInvalidAndReversedWindows(t *testing.T) {

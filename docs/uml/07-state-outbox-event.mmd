@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Pending : outbox row committed with the entry
+  Pending --> Pending : broker unavailable, relay retries
+  Pending --> Published : broker confirm, sent_at set
+  Published --> Published : duplicate delivery ignored by event_id
+  Published --> Consumed : consumer persists event_id, then acks
+  Published --> DeadLettered : malformed, rejected without requeue
+  Consumed --> [*]
+  DeadLettered --> [*]

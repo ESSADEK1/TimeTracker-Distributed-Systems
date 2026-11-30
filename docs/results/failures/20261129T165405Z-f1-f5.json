@@ -1,0 +1,513 @@
+{
+  "runId": "20261129T165405Z",
+  "startedAt": "2026-11-29T16:54:05.9058830Z",
+  "completedAt": "2026-11-29T16:57:05.4446737Z",
+  "baseUrl": "http://127.0.0.1:9090",
+  "account": "failure-20261129T165405Z@example.test",
+  "workspaceId": 1307,
+  "projectionTimeoutSeconds": 120,
+  "httpRequests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "statusCode": 200,
+      "elapsedMs": 257.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "statusCode": 200,
+      "elapsedMs": 587.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspaces",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 18.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 24.8
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 132.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/time-entries?from=2026-11-28T16%3A54%3A10.7440980Z&to=2026-11-29T16%3A56%3A10.7490283Z",
+      "statusCode": 200,
+      "elapsedMs": 7.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 13.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2115.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 15.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2061.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 15.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2042.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 15.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2048.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 15.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2033.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 14.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2044.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 14.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2051.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 23.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2019.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 18.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2047.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 14.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2048.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 25.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2040.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2045.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2045.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 15.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2046.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 14.2
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 13.2
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 23.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/time-entries?from=2026-11-28T16%3A54%3A49.6162763Z&to=2026-11-29T16%3A56%3A49.6163193Z",
+      "statusCode": 200,
+      "elapsedMs": 6.9
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 20.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2042.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 17.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2048.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/time-entries?from=2026-11-28T16%3A55%3A41.3308532Z&to=2026-11-29T16%3A57%3A41.3315174Z",
+      "statusCode": 200,
+      "elapsedMs": 14.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 16.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 20.5
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/time-entries?from=2026-11-28T16%3A55%3A45.2943461Z&to=2026-11-29T16%3A57%3A45.2943813Z",
+      "statusCode": 200,
+      "elapsedMs": 7.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/time-entries?from=2026-11-28T16%3A56%3A28.3114288Z&to=2026-11-29T16%3A58%3A28.3117150Z",
+      "statusCode": 503,
+      "elapsedMs": 2010.7
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 21.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2040.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 12.7
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 18.8
+    },
+    {
+      "method": "GET",
+      "path": "/api/timer",
+      "statusCode": 200,
+      "elapsedMs": 21.1
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 19.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 12.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2047.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 13.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2058.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 17.3
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/start",
+      "statusCode": 201,
+      "elapsedMs": 15.4
+    },
+    {
+      "method": "POST",
+      "path": "/api/w/1307/timer/stop",
+      "statusCode": 200,
+      "elapsedMs": 17.5
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 13.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2047.3
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 12.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2046.1
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2038.0
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchanges/%2F/timetracker.events/publish",
+      "statusCode": 200,
+      "elapsedMs": 2076.6
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2040.4
+    },
+    {
+      "method": "GET",
+      "path": "/api/w/1307/distributed-report",
+      "statusCode": 200,
+      "elapsedMs": 14.2
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "statusCode": 200,
+      "elapsedMs": 2055.9
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "F1 RabbitMQ stopped",
+      "startedAt": "2026-11-29T16:54:07.0743617Z",
+      "recoveredAt": "2026-11-29T16:54:47.4627936Z",
+      "recoveryMs": 40388.5,
+      "entryId": 38830,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "passed": true
+    },
+    {
+      "scenario": "F2 Reporting stopped",
+      "startedAt": "2026-11-29T16:54:47.4818801Z",
+      "recoveredAt": "2026-11-29T16:54:55.2713453Z",
+      "recoveryMs": 7789.5,
+      "entryId": 38831,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "passed": true
+    },
+    {
+      "scenario": "F3 Core stopped before and after TTL",
+      "cacheTtlSeconds": 45,
+      "startedAt": "2026-11-29T16:55:41.3470190Z",
+      "recoveredAt": "2026-11-29T16:56:37.4230453Z",
+      "beforeExpiryStatus": 200,
+      "afterExpiryStatus": 503,
+      "afterExpiryBody": {
+        "error": "workspace_authorization_unavailable"
+      },
+      "entryId": 38832,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "passed": true
+    },
+    {
+      "scenario": "F4 Time Service killed during activity",
+      "startedAt": "2026-11-29T16:56:37.4231341Z",
+      "recoveredAt": "2026-11-29T16:56:47.0882532Z",
+      "recoveryMs": 9665.1,
+      "entryId": 38833,
+      "startStatus": 201,
+      "stopStatus": 200,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "zeroEventLoss": true,
+      "passed": true
+    },
+    {
+      "scenario": "F5 duplicate delivery",
+      "startedAt": "2026-11-29T16:56:48.2412858Z",
+      "completedAt": "2026-11-29T16:57:03.2746939Z",
+      "entryId": 38834,
+      "duplicateEventId": "6de1c0be-aa02-43d2-b8d7-4cb60e7bf398",
+      "duplicateRouted": true,
+      "entriesWritten": 1,
+      "eventsDelivered": 2,
+      "notificationCountBefore": 77580,
+      "notificationCountAfter": 77580,
+      "zeroEventLoss": true,
+      "duplicateIgnored": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "error": null
+}
