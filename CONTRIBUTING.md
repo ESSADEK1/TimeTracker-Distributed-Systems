@@ -1,8 +1,7 @@
 # Contributing
 
-This repository is developed by a team of 3-4 students. GitHub is mandatory for versioning, collaboration and
-tracking individual contributions, so history matters: it is part of the grade.
-
+This repository is developed by a team of 2 students Oussama Essadek & Mohamed Aderak . GitHub is mandatory for versioning, collaboration and
+tracking individual contributions
 ## Rules
 
 1. **Never commit directly to `main`.** Work on a branch and open a pull request.
